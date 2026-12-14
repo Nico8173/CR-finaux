@@ -696,21 +696,117 @@ input:focus-visible{outline:2px solid var(--pen);outline-offset:1px}
     unlocked.forEach(it => state.fresh.add(it.id));
     const newTitle = TITLES.find(t => before < t.min && state.points >= t.min);
     toast('+' + n + ' points · ' + why + (unlocked.length ? ' · Cadeau débloqué : ' + unlocked.map(u => u.name).join(', ') + ' !' : '') + (newTitle ? ' · Nouveau titre : ' + newTitle.name : ''));
+    saveProfile({ points:state.points });
     if (state.tab === 'motivation') renderMotivation();
   }
 
+  /* ---------- Serveur (Firebase) ----------
+     Colle ici la configuration de ton projet Firebase :
+     Console Firebase > Paramètres du projet > Vos applications > Application Web > firebaseConfig.
+     Tant que FIREBASE_CONFIG vaut null, le site tourne en mode maquette :
+     n'importe quel code marche et rien n'est partagé entre les appareils. */
+  const FIREBASE_CONFIG = {
+    apiKey: "AIzaSyCju2O9E-qtkayvXsiA9iRwrPEBsz_YzXU",
+    authDomain: "qg-finaux.firebaseapp.com",
+    projectId: "qg-finaux",
+    storageBucket: "qg-finaux.firebasestorage.app",
+    messagingSenderId: "241750283696",
+    appId: "1:241750283696:web:2dd7748da70e04d768f275"
+  };
+  const EMAIL_DOMAIN = 'qg-finaux.app';
+  const fb = { on:false };
+  let liveStops = [];
+  const slugName = n => n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  const capName = n => n.trim().replace(/\s+/g, ' ').replace(/(^|[\s-])(\p{L})/gu, (m, a, b) => a + b.toUpperCase());
+  async function initFirebase(){
+    if (!FIREBASE_CONFIG) return false;
+    try {
+      const base = 'https://www.gstatic.com/firebasejs/10.12.2/';
+      const [A0, A, F] = await Promise.all([import(base + 'firebase-app.js'), import(base + 'firebase-auth.js'), import(base + 'firebase-firestore.js')]);
+      const app = A0.initializeApp(FIREBASE_CONFIG);
+      Object.assign(fb, { on:true, A, F, auth:A.getAuth(app), db:F.getFirestore(app) });
+      return true;
+    } catch (e) { console.error('Firebase indisponible', e); return false; }
+  }
+  function saveProfile(data){
+    if (!fb.on || !state.uid) return;
+    fb.F.setDoc(fb.F.doc(fb.db, 'users', state.uid), data, { merge:true }).catch(e => console.error(e));
+  }
+  const fmtMsgTime = t => {
+    const d = new Date(t), n = new Date();
+    const hm = d.toLocaleTimeString('fr-FR', { hour:'2-digit', minute:'2-digit' });
+    return d.toDateString() === n.toDateString() ? hm : d.toLocaleDateString('fr-FR', { day:'numeric', month:'short' }) + ' ' + hm;
+  };
+  function startLive(){
+    stopLive();
+    liveStops.push(fb.F.onSnapshot(fb.F.collection(fb.db, 'users'), snap => {
+      state.players = snap.docs.map(x => ({ uid:x.id, name:x.data().name || '?', points:x.data().points || 0 }));
+      if (state.tab === 'motivation' && !$('#screen-app').hidden) renderMotivation();
+    }, e => console.error(e)));
+    const q = fb.F.query(fb.F.collection(fb.db, 'messages'), fb.F.orderBy('createdAt', 'desc'), fb.F.limit(150));
+    liveStops.push(fb.F.onSnapshot(q, snap => {
+      state.messages = snap.docs.map(x => {
+        const m = x.data(); const t = m.createdAt ? m.createdAt.toMillis() : Date.now();
+        return { from:m.name || '?', tag:m.tag || 'Général', text:m.text || '', ts:t, time:fmtMsgTime(t), me:m.uid === state.uid, unread:m.uid !== state.uid && t > (state.lastSeen || 0) };
+      }).reverse();
+      updateBadge();
+      if (state.tab === 'messages' && !$('#screen-app').hidden) renderMessages();
+    }, e => console.error(e)));
+  }
+  function stopLive(){ liveStops.forEach(u => u()); liveStops = []; }
+  async function loadProfile(user){
+    const ref = fb.F.doc(fb.db, 'users', user.uid);
+    let d = {};
+    try { const snap = await fb.F.getDoc(ref); if (snap.exists()) d = snap.data(); } catch (e) { console.error(e); }
+    state.uid = user.uid;
+    state.name = d.name || capName(state.pendingName || user.email.split('@')[0]);
+    state.points = d.points || 0;
+    if (d.levels) state.levels = { ...state.levels, ...d.levels };
+    if (d.equipped) state.equipped = { ...state.equipped, ...d.equipped };
+    if (d.color) state.color = d.color;
+    state.lastSeen = d.lastSeen || 0;
+    state.messages = []; state.players = [];
+    if (!d.name) saveProfile({ name:state.name, points:state.points });
+    startLive();
+    if (!d.levels){ state.levelFrom = 'login'; renderLevelForm(); show('level'); }
+    else enterApp();
+  }
+  function enterApp(){
+    $('#who').textContent = state.name;
+    $('#pts').textContent = state.points;
+    show('app');
+    selectTab(state.tab && state.tab !== 'jours' ? state.tab : 'jours');
+    updateBadge();
+    setTimeout(() => { const n = unreadCount(); if (n) toast(n + (n === 1 ? ' nouveau message' : ' nouveaux messages') + ' du groupe · onglet Messages'); }, 1200);
+  }
+
   /* ---------- Connexion ---------- */
-  $('#login-form').addEventListener('submit', e => {
+  function loginError(msg, field){ const er = $('#login-error'); er.textContent = msg; er.hidden = false; if (field) $(field).focus(); }
+  $('#login-form').addEventListener('submit', async e => {
     e.preventDefault();
+    const name = $('#login-name').value.trim();
     const code = $('#login-code').value.trim();
-    if (!code){ $('#login-error').hidden = false; $('#login-code').focus(); return; }
+    if (fb.on && !name) return loginError('Entre ton prénom.', '#login-name');
+    if (!code) return loginError('Entre ton code d\'accès pour continuer.', '#login-code');
     $('#login-error').hidden = true;
-    state.name = $('#login-name').value.trim() || 'Moi';
+    if (fb.on){
+      const btn = $('#login-form button[type=submit]');
+      btn.disabled = true; btn.textContent = 'Connexion…';
+      state.pendingName = name;
+      try { await fb.A.signInWithEmailAndPassword(fb.auth, slugName(name) + '@' + EMAIL_DOMAIN, code); }
+      catch (err) {
+        console.error(err);
+        loginError(err && err.code === 'auth/too-many-requests' ? 'Trop d\'essais. Attends quelques minutes puis réessaie.' : 'Prénom ou code incorrect. Vérifie avec l\'organisateur du groupe.', '#login-code');
+      }
+      btn.disabled = false; btn.textContent = 'Entrer';
+      return;
+    }
+    state.name = name || 'Moi';
     state.levelFrom = 'login';
     renderLevelForm();
     show('level');
   });
-  $('#logout').addEventListener('click', () => { pomoPause(); show('login'); });
+  $('#logout').addEventListener('click', () => { pomoPause(); if (fb.on){ stopLive(); state.uid = null; fb.A.signOut(fb.auth); } show('login'); });
 
   /* ---------- Niveau ---------- */
   function renderLevelForm(){
@@ -725,13 +821,9 @@ input:focus-visible{outline:2px solid var(--pen);outline-offset:1px}
   $('#level-form').addEventListener('submit', e => {
     e.preventDefault();
     SUBJECTS.forEach(s => { const r = $(`input[name="lvl-${s.id}"]:checked`); if (r) state.levels[s.id] = +r.value; });
-    $('#who').textContent = state.name;
-    $('#pts').textContent = state.points;
-    show('app');
-    selectTab('jours');
-    updateBadge();
-    const n = unreadCount();
-    if (n) setTimeout(() => toast(n + ' nouveaux messages du groupe · onglet Messages'), 400);
+    saveProfile({ levels:state.levels });
+    state.tab = 'jours';
+    enterApp();
   });
 
   /* ---------- Onglets ---------- */
@@ -1060,7 +1152,8 @@ input:focus-visible{outline:2px solid var(--pen);outline-offset:1px}
   }
   function renderMotivation(pop){
     const root = $('#tab-motivation');
-    const all = [...FRIENDS, { name:state.name, points:state.points, me:true }].sort((a,b) => b.points - a.points);
+    const others = fb.on ? (state.players || []).filter(p => p.uid !== state.uid) : FRIENDS;
+    const all = [...others, { name:state.name, points:state.points, me:true }].sort((a,b) => b.points - a.points);
     const myRank = all.findIndex(p => p.me) + 1;
     const next = allRewards().filter(x => x.unlock > state.points).sort((a,b) => a.unlock - b.unlock)[0];
     const prev = Math.max(0, ...allRewards().filter(x => x.unlock <= state.points).map(x => x.unlock));
@@ -1089,7 +1182,7 @@ input:focus-visible{outline:2px solid var(--pen);outline-offset:1px}
                 ${next ? `<div class="bar-top"><span>Prochain cadeau : <strong>${next.name}</strong></span><span class="bar-val">encore ${next.unlock - state.points} pts</span></div>
                 <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>` : '<strong>Tout est débloqué. Respect !</strong>'}
               </div>
-              <button class="btn ghost sm" type="button" id="demo-pts">+50 points (test de la maquette)</button>
+              ${fb.on ? '' : '<button class="btn ghost sm" type="button" id="demo-pts">+50 points (test de la maquette)</button>'}
             </div>
           </div>
           <div class="shop-cats" role="tablist" aria-label="Catégories de cadeaux">
@@ -1120,9 +1213,10 @@ input:focus-visible{outline:2px solid var(--pen);outline-offset:1px}
       state.fresh.delete(id);
       if (slot === 'couleur') state.color = id;
       else state.equipped[slot] = state.equipped[slot] === id ? null : id;
+      saveProfile({ equipped:state.equipped, color:state.color });
       renderMotivation(true);
     }));
-    $('#demo-pts').addEventListener('click', () => addPoints(50, 'bonus de test'));
+    if ($('#demo-pts')) $('#demo-pts').addEventListener('click', () => addPoints(50, 'bonus de test'));
   }
 
   /* ---------- Messages ---------- */
@@ -1135,11 +1229,15 @@ input:focus-visible{outline:2px solid var(--pen);outline-offset:1px}
   function updateBadge(){ const n = unreadCount(); const b = $('#msg-badge'); b.textContent = n; b.hidden = !n; }
   function renderMessages(){
     const root = $('#tab-messages');
+    const draft = $('#chat-input') ? $('#chat-input').value : '';
+    const draftTag = $('#chat-tag') ? $('#chat-tag').value : 'Général';
+    const hadFocus = document.activeElement && document.activeElement.id === 'chat-input';
+    const members = fb.on ? (state.players || []).length : 15;
     root.innerHTML = `
       <div class="sec-head"><h2>Messages</h2><p class="muted">Une question ? Écris-la ici. Tout le groupe la verra en arrivant sur le site.</p></div>
       <div class="chat">
-        <div class="chat-head"><h3>Tout le groupe</h3><span class="muted" style="font-size:.85rem">15 membres</span></div>
-        <div class="chat-list" id="chat-list">${state.messages.map(m => `<div class="msg${m.me ? ' me' : ''}${m.unread ? ' new' : ''}"><span class="msg-meta">${m.me ? 'Toi' : esc(m.from)}<span class="msg-tag">${esc(m.tag)}</span>${esc(m.time)}</span><div class="msg-body">${esc(m.text)}</div></div>`).join('')}</div>
+        <div class="chat-head"><h3>Tout le groupe</h3><span class="muted" style="font-size:.85rem">${members} membres</span></div>
+        <div class="chat-list" id="chat-list">${state.messages.length ? '' : '<p class="muted">Aucun message pour l\'instant. Lance la discussion !</p>'}${state.messages.map(m => `<div class="msg${m.me ? ' me' : ''}${m.unread ? ' new' : ''}"><span class="msg-meta">${m.me ? 'Toi' : esc(m.from)}<span class="msg-tag">${esc(m.tag)}</span>${esc(m.time)}</span><div class="msg-body">${esc(m.text)}</div></div>`).join('')}</div>
         <form class="chat-form" id="chat-form">
           <select id="chat-tag" aria-label="Sujet du message">${['Général', ...SUBJECTS.map(s => s.name)].map(t => `<option>${t}</option>`).join('')}</select>
           <input id="chat-input" type="text" placeholder="Écris ta question…" autocomplete="off" aria-label="Message">
@@ -1147,12 +1245,23 @@ input:focus-visible{outline:2px solid var(--pen);outline-offset:1px}
         </form>
       </div>`;
     const list = $('#chat-list'); list.scrollTop = list.scrollHeight;
-    state.messages.forEach(m => { m.unread = false; });
+    $('#chat-input').value = draft; $('#chat-tag').value = draftTag; if (hadFocus) $('#chat-input').focus();
+    if (state.messages.some(m => m.unread)){
+      state.messages.forEach(m => { m.unread = false; });
+      state.lastSeen = Date.now(); saveProfile({ lastSeen:state.lastSeen });
+    }
     updateBadge();
     $('#chat-form').addEventListener('submit', e => {
       e.preventDefault();
       const v = $('#chat-input').value.trim(); if (!v) return;
       const tag = $('#chat-tag').value;
+      if (fb.on){
+        $('#chat-input').value = '';
+        fb.F.addDoc(fb.F.collection(fb.db, 'messages'), { uid:state.uid, name:state.name, tag, text:v.slice(0, 1000), createdAt:fb.F.serverTimestamp() })
+          .then(() => toast('Message envoyé au groupe'))
+          .catch(err => { console.error(err); $('#chat-input').value = v; toast('Message non envoyé. Vérifie ta connexion.'); });
+        return;
+      }
       state.messages.push({ me:true, from:state.name, tag, text:v, time:new Date().toLocaleTimeString('fr-FR', { hour:'2-digit', minute:'2-digit' }), unread:false });
       renderMessages();
       $('#chat-tag').value = tag;
@@ -1242,6 +1351,17 @@ input:focus-visible{outline:2px solid var(--pen);outline-offset:1px}
 
   renderPomo();
   show('login');
+  initFirebase().then(ok => {
+    if (!ok) return;
+    $('.login-card .hint').textContent = 'Ton prénom et ton code te sont donnés par l\'organisateur du groupe. Une fois connecté, tu restes connecté sur cet appareil.';
+    $('#login-code').value = '';
+    $$('.tag').forEach(t => t.hidden = true);
+    $('.demo-note').textContent = 'Les quiz, flashcards et questions de CC sont encore des exemples, en attendant tes vrais cours.';
+    fb.A.onAuthStateChanged(fb.auth, user => {
+      if (user) loadProfile(user);
+      else { stopLive(); show('login'); }
+    });
+  });
 })();
 </script>
 </body>
