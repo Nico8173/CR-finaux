@@ -9,7 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
-<link rel="stylesheet" href="lib/cahier.css?v=5">
+<link rel="stylesheet" href="lib/cahier.css?v=6">
+<script>try{var qgT=localStorage.getItem("qg-theme");if(qgT==="dark"||qgT==="light")document.documentElement.setAttribute("data-theme",qgT)}catch(e){}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
 /* Layout : cahier à petits carreaux. En-tête collant (marque, points, 5 onglets), contenu sur 1080px max.
@@ -154,7 +155,7 @@ input:focus-visible{outline:2px solid var(--pen);outline-offset:1px}
 .tab:hover{color:var(--ink)}
 .tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--pen)}
 @media (max-width:520px){.who,.brand .tag{display:none}}
-@media (max-width:440px){.brand-mark{display:none}.brand-name{font-size:1.08rem!important}.appbar-right{gap:6px}.appbar-right .btn.sm{padding:5px 9px;font-size:.8rem}.pts-chip{padding:3px 7px}}
+@media (max-width:440px){.theme-btn{width:34px;height:34px}.theme-btn svg{width:18px;height:18px}.brand-mark{display:none}.brand-name{font-size:1.08rem!important}.appbar-right{gap:6px}.appbar-right .btn.sm{padding:5px 9px;font-size:.8rem}.pts-chip{padding:3px 7px}}
 
 .main{padding-block:28px 72px}
 .demo-note{font-size:.82rem;color:var(--muted);border:1px dashed var(--line);border-radius:8px;padding:8px 12px;margin-bottom:24px;background:var(--surface)}
@@ -599,6 +600,34 @@ details.demo summary{cursor:pointer;font-weight:700}
 .crew-pts{font-family:var(--font-mono);font-size:.78rem}
 .msg-av{width:26px;height:auto;vertical-align:middle;margin-right:4px}
 
+.if-choice{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 0;font-size:.95rem}
+.if-choice b{font-family:var(--font-display);font-weight:600;background:color-mix(in srgb,var(--s-if) 18%,var(--surface));border:2px solid var(--edge);border-radius:999px;padding:2px 12px}
+.if-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%}
+@media (max-width:420px){.if-opts{grid-template-columns:1fr}}
+.if-opt{display:flex;align-items:center;gap:12px;text-align:left;font:inherit;color:var(--ink);background:color-mix(in srgb,var(--s-if) 12%,var(--surface));border:2px solid var(--edge);border-radius:16px;padding:12px;box-shadow:3px 3px 0 var(--shadow);cursor:pointer;transition:transform .1s,box-shadow .1s;min-width:0}
+.if-opt:hover,.if-opt:focus-visible{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--shadow)}
+.if-opt b{display:block;font-family:var(--font-display);font-weight:600}
+.if-opt small{display:block;color:var(--muted);font-size:.78rem}
+.if-day{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:12px;border:2px solid var(--edge);background:var(--s-if);color:var(--on-subj);font-family:var(--font-display);font-weight:700;font-size:1.3rem}
+.fiesta-if{background:linear-gradient(125deg,#0F8F6A 0%,#1F7D35 40%,#3A5BD9 100%)}
+.theme-btn{display:inline-grid;place-items:center;width:38px;height:38px;padding:0;border-radius:50%;border:2px solid var(--edge);background:var(--fluo);color:#5B3A00;box-shadow:2px 2px 0 var(--shadow);cursor:pointer;transition:transform .15s}
+.theme-btn svg{width:20px;height:20px}
+.theme-btn:not(.is-dark){background:#2B2160;color:#FFE27A}
+.theme-btn:hover{transform:rotate(-15deg) scale(1.06)}
+.theme-float{position:fixed;z-index:5;top:calc(14px + env(safe-area-inset-top,0px));right:max(14px,env(safe-area-inset-right,0px))}
+.chime-pick{display:flex;align-items:center;gap:8px;font-weight:600;font-size:.9rem}
+.chime-pick select{font:inherit;font-weight:500;color:var(--ink);background:var(--surface);border:2px solid var(--edge);border-radius:10px;padding:6px 10px}
+#screen-login{background:radial-gradient(circle at 10% 15%,color-mix(in srgb,var(--c-travail) 40%,transparent),transparent 40%),radial-gradient(circle at 90% 20%,color-mix(in srgb,var(--c-moti) 40%,transparent),transparent 40%),radial-gradient(circle at 20% 90%,color-mix(in srgb,var(--c-pomo) 35%,transparent),transparent 45%),radial-gradient(circle at 85% 85%,color-mix(in srgb,var(--fluo) 40%,transparent),transparent 40%),var(--paper)}
+.login-card{overflow:hidden}
+.login-fiesta{margin:-32px -28px 0;padding:26px 28px 24px;gap:14px}
+.login-fiesta h1{font-size:clamp(2rem,7vw,2.6rem)}
+.login-fiesta .login-mark i{border-color:rgba(255,255,255,.85)}
+.login-fiesta .login-mark i.on{background:var(--fluo);border-color:var(--edge)}
+.login-lead{margin:0}
+.login-fiesta .sh4{display:none}
+.login-card .btn.wide{background:linear-gradient(110deg,#6C3BFF,#C2349E);border-color:var(--edge);color:#fff;box-shadow:3px 3px 0 var(--shadow);font-family:var(--font-display);font-size:1.05rem}
+.login-card input:focus{outline:3px solid color-mix(in srgb,var(--pen) 45%,transparent);outline-offset:1px}
+
 /* bienvenue et au revoir */
 .hello{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px max(16px,env(safe-area-inset-right,0px)) 20px max(16px,env(safe-area-inset-left,0px));background:radial-gradient(circle at 15% 20%,color-mix(in srgb,var(--c-moti) 55%,transparent),transparent 45%),radial-gradient(circle at 85% 25%,color-mix(in srgb,var(--c-travail) 55%,transparent),transparent 45%),radial-gradient(circle at 50% 90%,color-mix(in srgb,var(--c-pomo) 50%,transparent),transparent 50%),color-mix(in srgb,var(--ink) 35%,transparent)}
 .hello-card{position:relative;overflow:hidden;width:min(500px,100%);display:grid;background:var(--surface);border:3px solid var(--edge);box-shadow:8px 8px 0 var(--shadow);border-radius:24px;animation:hello-pop .45s cubic-bezier(.2,1.4,.4,1)}
@@ -648,13 +677,15 @@ details.demo summary{cursor:pointer;font-weight:700}
 <body>
 <!-- =============== ÉCRAN 1 : CODE D'ACCÈS =============== -->
 <section id="screen-login">
+  <button class="theme-btn theme-float" type="button" data-theme-btn aria-label="Changer de thème"></button>
   <div class="wrap login-wrap">
     <div class="login-card">
-      <div class="login-mark" aria-hidden="true"><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i></div>
-      <div style="display:grid;gap:8px">
+      <div class="fiesta login-fiesta">
+        <span class="sh sh1" aria-hidden="true"></span><span class="sh sh2" aria-hidden="true"></span><span class="sh sh3" aria-hidden="true"></span><span class="sh sh4" aria-hidden="true"></span>
+        <div class="login-mark" aria-hidden="true"><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i></div>
         <h1>QG des Finaux</h1>
-        <p class="muted">Espace réservé au groupe. Entre ton prénom et le code d'accès que tu as reçu.</p>
       </div>
+      <p class="muted login-lead">Espace réservé au groupe. Entre ton prénom et le code d'accès que tu as reçu.</p>
       <form id="login-form" novalidate>
         <div class="field">
           <label for="login-name">Prénom</label>
@@ -716,6 +747,7 @@ details.demo summary{cursor:pointer;font-weight:700}
       <div class="appbar-right">
         <span class="pts-chip"><span id="pts">0</span> pts</span>
         <span class="who" id="who"></span>
+        <button class="theme-btn" type="button" data-theme-btn aria-label="Changer de thème"></button>
         <button class="btn ghost sm" id="logout" type="button">Déconnexion</button>
       </div>
     </div>
@@ -787,6 +819,11 @@ details.demo summary{cursor:pointer;font-weight:700}
           </div>
           <div class="sound-row">
             <label class="check" for="pomo-sound"><input type="checkbox" id="pomo-sound" checked> Petite musique à la fin de chaque séance et de chaque pause</label>
+          </div>
+          <div class="sound-row">
+            <label class="chime-pick" for="pomo-chime">Musique de fin
+              <select id="pomo-chime"></select>
+            </label>
             <button class="btn ghost sm" type="button" id="pomo-test-sound">Écouter</button>
           </div>
           <label class="check" for="pomo-fast"><input type="checkbox" id="pomo-fast"> Mode test : une minute passe en une seconde</label>
@@ -798,6 +835,22 @@ details.demo summary{cursor:pointer;font-weight:700}
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="hello" id="ifask" hidden>
+  <div class="hello-card" role="dialog" aria-modal="true" aria-labelledby="ifask-t">
+    <div class="fiesta fiesta-if">
+      <span class="sh sh1" aria-hidden="true"></span><span class="sh sh2" aria-hidden="true"></span><span class="sh sh3" aria-hidden="true"></span><span class="sh sh4" aria-hidden="true"></span>
+      <p class="fiesta-chip">Une petite question</p>
+      <h2 id="ifask-t">Tu passes l’examen d’IF quel jour ?</h2>
+    </div>
+    <div class="fiesta-body">
+      <p>Ton calendrier, le compte à rebours et le planning de révision s’adaptent à ta date. Tu pourras la changer dans l’onglet Calendrier.</p>
+      <div class="if-opts">
+        <button class="if-opt" type="button" data-ifday="mar"><span class="if-day">5</span><span><b>Mardi 5 janvier</b><small>Informatique, IF1B</small></span></button>
+        <button class="if-opt" type="button" data-ifday="ven"><span class="if-day">8</span><span><b>Vendredi 8 janvier</b><small>Informatique, IF1B</small></span></button>
+      </div>
+    </div>
+  </div>
+</div>
 <div class="hello" id="hello" hidden>
   <div class="hello-card" role="dialog" aria-modal="true" aria-labelledby="hello-t">
     <div class="fiesta">
@@ -815,8 +868,8 @@ details.demo summary{cursor:pointer;font-weight:700}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script>window.QG_DATA_V = 2;</script>
-<script src="lib/cours-lib.js?v=5"></script>
-<script src="lib/cahier.js?v=5"></script>
+<script src="lib/cours-lib.js?v=6"></script>
+<script src="lib/cahier.js?v=6"></script>
 <script>
 (function(){
   const $ = (s, el) => (el || document).querySelector(s);
@@ -1017,6 +1070,7 @@ details.demo summary{cursor:pointer;font-weight:700}
     if (d.color) state.color = d.color;
     state.lastSeen = d.lastSeen || 0;
     state.prog = d.prog || {};
+    state.ifDay = IF_DAYS[d.ifDay] ? d.ifDay : null;
     if (d.cahier && window.CX){ try { CX.setState(JSON.parse(d.cahier)); } catch (e) { console.error(e); } }
     state.messages = []; state.players = [];
     if (!d.name) saveProfile({ name:state.name, points:state.points });
@@ -1025,21 +1079,58 @@ details.demo summary{cursor:pointer;font-weight:700}
     else enterApp();
   }
   function enterApp(){
+    applyIfDay();
     $('#who').textContent = state.name;
     $('#pts').textContent = state.points;
     show('app');
     selectTab(state.tab && state.tab !== 'jours' ? state.tab : 'jours');
     updateBadge();
-    if (state.justLogged){ state.justLogged = false; showHello(); }
+    if (state.justLogged){ state.justLogged = false; showHello(); } else maybeAskIf();
     setTimeout(() => { const n = unreadCount(); if (n) toast(n + (n === 1 ? ' nouveau message' : ' nouveaux messages') + ' du groupe · onglet Messages'); }, 1200);
   }
+  /* ---------- Date de l'examen d'IF (mardi 5 ou vendredi 8 janvier) ---------- */
+  const IF_DAYS = { mar:{ date:'2027-01-05', label:'mardi 5 janvier' }, ven:{ date:'2027-01-08', label:'vendredi 8 janvier' } };
+  function applyIfDay(){
+    const d = IF_DAYS[state.ifDay] || IF_DAYS.ven;
+    const s = SUBJECTS.find(x => x.id === 'if'); if (s) s.exam.date = d.date;
+    if (window.CX){ const u = CX.UE('if1b'); if (u){ u.exam.date = d.date; u.exam.label = 'Partiel B (' + d.label + ', horaire à confirmer)'; u.who = 'Partiel B sur machine · ' + d.label + ' (horaire à confirmer)'; } }
+  }
+  /* ---------- Thème clair / sombre ---------- */
+  const ICON_MOON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1Z" fill="currentColor"/></svg>';
+  const ICON_SUN = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6" fill="currentColor"/><g stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 2.2v2.6M12 19.2v2.6M2.2 12h2.6M19.2 12h2.6M5.1 5.1l1.8 1.8M17.1 17.1l1.8 1.8M5.1 18.9l1.8-1.8M17.1 6.9l1.8-1.8"/></g></svg>';
+  const themeNow = () => document.documentElement.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  function paintThemeBtns(){
+    const dark = themeNow() === 'dark';
+    $$('[data-theme-btn]').forEach(b => { b.innerHTML = dark ? ICON_SUN : ICON_MOON; const t = dark ? 'Passer en mode clair' : 'Passer en mode sombre'; b.title = t; b.setAttribute('aria-label', t); b.classList.toggle('is-dark', dark); });
+  }
+  $$('[data-theme-btn]').forEach(b => b.addEventListener('click', () => {
+    const next = themeNow() === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('qg-theme', next); } catch (e) {}
+    paintThemeBtns();
+  }));
+  try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paintThemeBtns); } catch (e) {}
+  paintThemeBtns();
+
+  function showIfAsk(){ $('#ifask').hidden = false; setTimeout(() => { const b = $('#ifask .if-opt'); if (b) b.focus(); }, 60); }
+  function chooseIfDay(k){
+    state.ifDay = k; applyIfDay();
+    if (fb.on && state.uid) saveProfile({ ifDay:k }); else { try { localStorage.setItem('qg-ifday', k); } catch (e) {} }
+    $('#ifask').hidden = true;
+    state.calMonth = null;
+    if (!$('#screen-app').hidden) selectTab(state.tab);
+    toast('Examen d’IF le ' + IF_DAYS[k].label + ' : calendrier et compte à rebours mis à jour');
+  }
+  $$('#ifask .if-opt').forEach(b => b.addEventListener('click', () => chooseIfDay(b.dataset.ifday)));
+  function maybeAskIf(){ if (!state.ifDay && $('#hello').hidden) showIfAsk(); }
+
   function showHello(){
     const h = $('#hello');
     $('#hello-t').textContent = 'Bienvenue sur le site de révision, ' + state.name + ' !';
     h.hidden = false;
     setTimeout(() => $('#hello-go').focus(), 50);
   }
-  function hideHello(){ $('#hello').hidden = true; }
+  function hideHello(){ const was = !$('#hello').hidden; $('#hello').hidden = true; if (was) maybeAskIf(); }
   $('#hello-go').addEventListener('click', hideHello);
   $('#hello').addEventListener('click', e => { if (e.target.id === 'hello') hideHello(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#hello').hidden) hideHello(); });
@@ -1056,6 +1147,7 @@ details.demo summary{cursor:pointer;font-weight:700}
     $('#login-error').hidden = true;
     state.justLogged = true;
     try { if (name) localStorage.setItem('qg-name', name); } catch (err) {}
+    if (!fb.on){ try { const k = localStorage.getItem('qg-ifday'); state.ifDay = IF_DAYS[k] ? k : null; } catch (err) {} }
     if (fb.on){
       const btn = $('#login-form button[type=submit]');
       btn.disabled = true; btn.textContent = 'Connexion…';
@@ -1075,7 +1167,7 @@ details.demo summary{cursor:pointer;font-weight:700}
     show('level');
   });
   $('#logout').addEventListener('click', () => {
-    pomoPause(); hideHello();
+    pomoPause(); $('#hello').hidden = true; $('#ifask').hidden = true;
     if (window.CX) CX.stopAll();
     $('#bye-sub').textContent = 'À bientôt ' + state.name + ' ! Bon courage pour les révisions, on lâche rien jusqu’aux finaux.';
     state.loggingOut = true;
@@ -1354,7 +1446,8 @@ details.demo summary{cursor:pointer;font-weight:700}
     for (let i = 0; i < trailing; i++) cells += '<div class="cal-cell blank"></div>';
 
     root.innerHTML = `
-      <div class="sec-head"><h2>Calendrier des examens</h2><p class="muted">Planning des finaux écrits, automne 2026. Horaires et salles de PM et IF à confirmer.</p></div>
+      <div class="sec-head"><h2>Calendrier des examens</h2><p class="muted">Planning des finaux écrits, automne 2026. Horaires et salles de PM et IF à confirmer.</p>
+        <p class="if-choice">Ton examen d’IF : <b>${(IF_DAYS[state.ifDay] || IF_DAYS.ven).label}</b>${state.ifDay ? '' : ' (pas encore choisi)'} <button class="btn ghost sm" type="button" id="if-change">Changer</button></p></div>
       <div class="cal-layout">
         <div class="cal">
           <div class="cal-head">
@@ -1373,7 +1466,7 @@ details.demo summary{cursor:pointer;font-weight:700}
             <span class="jchip">${jLabel(daysLeft(s))}</span>
           </li>`; }).join('')}</ol>
       </div>`;
-    $('#cal-prev').addEventListener('click', () => { state.calMonth = new Date(y, mo - 1, 1); renderCalendar(); });
+    $('#if-change').addEventListener('click', showIfAsk); $('#cal-prev').addEventListener('click', () => { state.calMonth = new Date(y, mo - 1, 1); renderCalendar(); });
     $('#cal-next').addEventListener('click', () => { state.calMonth = new Date(y, mo + 1, 1); renderCalendar(); });
   }
 
@@ -1708,23 +1801,34 @@ details.demo summary{cursor:pointer;font-weight:700}
       if (actx && actx.state === 'suspended') actx.resume();
     } catch (e) {}
   }
-  function playChime(kind){
-    if (!actx || !$('#pomo-sound').checked) return;
-    // [fréquence, début (s), durée (s)] : petit arpège sautillant qui finit en haut
-    const seq = kind === 'work'
-      ? [[523.25,0,.12],[659.25,.11,.12],[783.99,.22,.12],[1046.5,.33,.12],[783.99,.46,.1],[1046.5,.57,.12],[1318.51,.70,.55]]
-      : [[783.99,0,.1],[987.77,.11,.1],[1174.66,.22,.1],[1567.98,.35,.5]];
-    const t0 = actx.currentTime + 0.05;
+  /* musiques de fin : [fréquence, début (s), durée (s)] + timbre */
+  const CHIMES = {
+    joyeux:{ name:'Arpège joyeux', work:[[523.25,0,.12],[659.25,.11,.12],[783.99,.22,.12],[1046.5,.33,.12],[783.99,.46,.1],[1046.5,.57,.12],[1318.51,.70,.55]], brk:[[783.99,0,.1],[987.77,.11,.1],[1174.66,.22,.1],[1567.98,.35,.5]], voice:[[1,'triangle',.22],[2,'sine',.06]], tail:.25 },
+    carillon:{ name:'Carillon', work:[[1318.51,0,.8],[1046.5,.42,.8],[1174.66,.84,.8],[783.99,1.26,1.5]], brk:[[783.99,0,.7],[1174.66,.38,.7],[1046.5,.76,1.2]], voice:[[1,'sine',.24],[2.76,'sine',.05],[5.4,'sine',.02]], tail:.9 },
+    fanfare:{ name:'Fanfare', work:[[392,0,.13],[392,.16,.13],[392,.32,.13],[523.25,.5,.45],[392,.98,.15],[523.25,1.16,.8]], brk:[[523.25,0,.13],[659.25,.16,.13],[783.99,.32,.6]], voice:[[1,'sawtooth',.06],[1,'square',.035],[2,'triangle',.05]], tail:.12 },
+    marimba:{ name:'Marimba', work:[[523.25,0,.16],[587.33,.15,.16],[659.25,.3,.16],[783.99,.45,.16],[880,.6,.16],[1046.5,.78,.45]], brk:[[880,0,.16],[783.99,.15,.16],[1046.5,.32,.4]], voice:[[1,'sine',.3],[4,'sine',.05]], tail:.3 },
+    retro:{ name:'Rétro 8 bits', work:[[523.25,0,.07],[659.25,.07,.07],[783.99,.14,.07],[1046.5,.21,.07],[1318.51,.28,.07],[1567.98,.35,.3]], brk:[[1046.5,0,.07],[1318.51,.08,.07],[1567.98,.16,.25]], voice:[[1,'square',.06]], tail:.05 },
+    doux:{ name:'Réveil doux', work:[[261.63,0,1.5],[329.63,.25,1.35],[392,.5,1.2],[493.88,.75,1.3]], brk:[[392,0,1],[493.88,.3,1],[587.33,.6,1.2]], voice:[[1,'triangle',.12],[2,'sine',.03]], tail:.6, attack:.18 }
+  };
+  let chimeId = 'joyeux';
+  try { const c = localStorage.getItem('qg-chime'); if (CHIMES[c]) chimeId = c; } catch (e) {}
+  $('#pomo-chime').innerHTML = Object.entries(CHIMES).map(([k, c]) => `<option value="${k}"${k === chimeId ? ' selected' : ''}>${c.name}</option>`).join('');
+  $('#pomo-chime').addEventListener('change', e => { chimeId = e.target.value; try { localStorage.setItem('qg-chime', chimeId); } catch (err) {} ensureAudio(); playChime('work', true); });
+  function playChime(kind, force){
+    if (!actx || (!force && !$('#pomo-sound').checked)) return;
+    const C = CHIMES[chimeId] || CHIMES.joyeux;
+    const seq = kind === 'work' ? C.work : C.brk;
+    const t0 = actx.currentTime + 0.05, att = C.attack || 0.015, tail = C.tail || 0.25;
     seq.forEach(([f, start, dur]) => {
-      [[1,'triangle',.22],[2,'sine',.06]].forEach(([mult, type, vol]) => {
+      C.voice.forEach(([mult, type, vol]) => {
         const o = actx.createOscillator(), g = actx.createGain();
         o.type = type; o.frequency.value = f * mult;
         const t = t0 + start;
         g.gain.setValueAtTime(0, t);
-        g.gain.linearRampToValueAtTime(vol, t + 0.015);
-        g.gain.exponentialRampToValueAtTime(0.001, t + dur + 0.25);
+        g.gain.linearRampToValueAtTime(vol, t + att);
+        g.gain.exponentialRampToValueAtTime(0.001, t + dur + tail);
         o.connect(g); g.connect(actx.destination);
-        o.start(t); o.stop(t + dur + 0.3);
+        o.start(t); o.stop(t + dur + tail + 0.05);
       });
     });
   }
@@ -1756,7 +1860,7 @@ details.demo summary{cursor:pointer;font-weight:700}
   $('#pomo-work').addEventListener('change', e => { const v = Math.min(120, Math.max(1, Math.round(+e.target.value || 25))); setDurations(v, pomo.brk); });
   $('#pomo-break').addEventListener('change', e => { const v = Math.min(60, Math.max(1, Math.round(+e.target.value || 5))); setDurations(pomo.work, v); });
   $('#pomo-fast').addEventListener('change', () => { if (pomo.running) rebase(); });
-  $('#pomo-test-sound').addEventListener('click', () => { ensureAudio(); const s = $('#pomo-sound'); const was = s.checked; s.checked = true; playChime('work'); s.checked = was; });
+  $('#pomo-test-sound').addEventListener('click', () => { ensureAudio(); playChime('work', true); });
 
   renderPomo();
   show('login');
