@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
-<link rel="stylesheet" href="lib/cahier.css?v=3">
+<link rel="stylesheet" href="lib/cahier.css?v=4">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
 /* Layout : cahier à petits carreaux. En-tête collant (marque, points, 5 onglets), contenu sur 1080px max.
@@ -30,7 +30,7 @@
   --ok:#137A48; --ok-bg:#E2F4EA;
   --bad:#B3202D; --bad-bg:#FBE4E6;
   --s-maths:#3D6BFF; --s-physique:#FF6B1A; --s-chimie:#0FA37A; --s-biologie:#E0408E; --s-pm:#8B5CF6; --s-if:#0EA5E9; --s-ge0:#D97706;
-  --edge:#1E1640; --shadow:#1E1640;
+  --edge:#1E1640; --shadow:#1E1640; --on-subj:#FFFFFF;
   --c-travail:#5B8CFF; --c-cal:#FF8A3D; --c-jours:#FFD93D; --c-moti:#FF6FAE; --c-pomo:#2ED3A0; --c-msg:#B18CFF; --c-outils:#4FD1E8; --tc-ink:#1E1640;
   --av1:#7C8CFF; --av2:#FF9F6E; --av3:#3FBF9B; --av4:#EE79BB;
   --av-line:#151935; --av-shine:#FFFFFF; --av-cheek:rgba(255,90,120,.35);
@@ -48,7 +48,7 @@
     --fluo:#FFD93D; --fluo-ink:#2B2100;
     --ok:#5ED49B; --ok-bg:#12301F; --bad:#FF8C95; --bad-bg:#3A181D;
     --s-maths:#7FA0FF; --s-physique:#FF9A5C; --s-chimie:#3FD6A8; --s-biologie:#FF7BBE; --s-pm:#B79BFF; --s-if:#5CC8F5; --s-ge0:#F5B041;
-    --edge:#5B4C9E; --shadow:#06040F;
+    --edge:#5B4C9E; --shadow:#06040F; --on-subj:#140B2E;
     color-scheme:dark;
   }
 }
@@ -58,7 +58,7 @@
   --fluo:#FFD93D; --fluo-ink:#2B2100;
   --ok:#5ED49B; --ok-bg:#12301F; --bad:#FF8C95; --bad-bg:#3A181D;
   --s-maths:#7FA0FF; --s-physique:#FF9A5C; --s-chimie:#3FD6A8; --s-biologie:#FF7BBE; --s-pm:#B79BFF; --s-if:#5CC8F5; --s-ge0:#F5B041;
-  --edge:#5B4C9E; --shadow:#06040F;
+  --edge:#5B4C9E; --shadow:#06040F; --on-subj:#140B2E;
   color-scheme:dark;
 }
 
@@ -556,9 +556,39 @@ details.demo summary{cursor:pointer;font-weight:700}
 .subj-intro{margin:0 0 12px}
 
 .cx-panel{margin-top:6px;min-width:0}
+.pomo-task{display:inline-block;margin:10px 0 0;font-family:var(--font-display);font-weight:600;background:var(--fluo);color:var(--fluo-ink);border:2px solid var(--edge);border-radius:999px;padding:4px 14px;box-shadow:2px 2px 0 var(--shadow)}
+.chap-pills .pill[aria-selected="true"]{background:var(--subj);color:var(--on-subj);border-color:var(--edge);box-shadow:2px 2px 0 var(--shadow)}
 .tool-pills{margin-bottom:18px}
 .aap-box{margin:0 0 14px}
 .cx .modal{z-index:40}
+
+/* bienvenue et au revoir */
+.hello{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px max(16px,env(safe-area-inset-right,0px)) 20px max(16px,env(safe-area-inset-left,0px));background:color-mix(in srgb,var(--ink) 45%,transparent)}
+.hello-card{position:relative;overflow:hidden;width:min(480px,100%);display:grid;gap:12px;justify-items:start;background:var(--surface);border:2px solid var(--edge);box-shadow:6px 6px 0 var(--shadow);border-radius:20px;padding:34px 26px 24px;animation:hello-pop .35s cubic-bezier(.2,1.4,.4,1)}
+.hello-card h2{font-size:clamp(1.5rem,4.5vw,2rem)}
+.hello-card .eyebrow{margin:0}
+.hello-card .muted{margin:0}
+.bye-card h1{font-size:clamp(1.6rem,5vw,2.2rem)}
+.bye-card{position:relative;overflow:hidden}
+.credit{margin:0;padding:12px 14px;border:2px dashed var(--line);border-radius:14px;background:var(--sunken);font-size:.95rem}
+.credit b{font-family:var(--font-display);font-weight:600}
+.confetti{position:absolute;inset:0 0 auto;height:14px;display:flex}
+.confetti i{flex:1}
+.confetti i:nth-child(1){background:var(--s-maths)}.confetti i:nth-child(2){background:var(--s-physique)}.confetti i:nth-child(3){background:var(--fluo)}.confetti i:nth-child(4){background:var(--s-chimie)}.confetti i:nth-child(5){background:var(--s-pm)}.confetti i:nth-child(6){background:var(--c-moti)}.confetti i:nth-child(7){background:var(--s-if)}
+@keyframes hello-pop{from{transform:scale(.85) rotate(-2deg);opacity:0}to{transform:none;opacity:1}}
+
+/* badges */
+.badges-box{margin-top:22px}
+.badges-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:6px}
+.badges-count{font-family:var(--font-display);font-weight:700;font-size:1.1rem;background:var(--fluo);color:var(--fluo-ink);border:2px solid var(--edge);border-radius:999px;padding:2px 12px}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.bdg{display:grid;justify-items:center;align-content:start;text-align:center;gap:6px;padding:16px 10px 14px;border:2px dashed var(--line);border-radius:16px;color:var(--muted);min-width:0}
+.bdg b{font-family:var(--font-display);font-weight:600;color:var(--ink);line-height:1.2}
+.bdg small{font-size:.8rem;line-height:1.3}
+.bdg-ic{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;border:2px dashed var(--line);background:var(--sunken)}
+.bdg-ic svg{width:26px;height:26px}
+.bdg.got{border:2px solid var(--edge);box-shadow:4px 4px 0 var(--shadow);background:color-mix(in srgb,var(--bc) 12%,var(--surface));color:var(--ink)}
+.bdg.got .bdg-ic{border:3px solid var(--edge);background:var(--bc);color:var(--on-subj);transform:rotate(-8deg);box-shadow:2px 2px 0 var(--shadow)}
 
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{transition:none!important;animation:none!important}
@@ -579,16 +609,31 @@ details.demo summary{cursor:pointer;font-weight:700}
       <form id="login-form" novalidate>
         <div class="field">
           <label for="login-name">Prénom</label>
-          <input id="login-name" type="text" autocomplete="given-name" placeholder="Ex. Camille">
+          <input id="login-name" name="username" type="text" autocomplete="username" autocapitalize="words" placeholder="Ex. Camille">
         </div>
         <div class="field">
           <label for="login-code">Code d'accès</label>
-          <input id="login-code" type="text" autocomplete="off" value="FIN-4821">
+          <input id="login-code" name="password" type="password" autocomplete="current-password" value="FIN-4821">
         </div>
         <p class="error" id="login-error" hidden>Entre ton code d'accès pour continuer.</p>
         <button class="btn wide" type="submit">Entrer</button>
       </form>
       <p class="hint">Maquette : n'importe quel code fonctionne ici. Sur le vrai site, sans code valide, aucune page ne s'affiche.</p>
+    </div>
+  </div>
+</section>
+
+<!-- =============== AU REVOIR =============== -->
+<section id="screen-bye" hidden>
+  <div class="wrap login-wrap">
+    <div class="login-card bye-card">
+      <div class="confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div style="display:grid;gap:10px">
+        <h1>Merci d’avoir visité le QG des Finaux !</h1>
+        <p class="muted" id="bye-sub">À bientôt. Bon courage pour les révisions, on lâche rien jusqu’aux finaux.</p>
+      </div>
+      <p class="credit">Site écrit par <b>Nicolas</b> et <b>Timeo</b>, coécrit par <b>Claude</b> (IA).</p>
+      <button class="btn wide" type="button" id="bye-again">Se reconnecter</button>
     </div>
   </div>
 </section>
@@ -652,6 +697,7 @@ details.demo summary{cursor:pointer;font-weight:700}
       <div class="sec-head">
         <h2>Pomodoro</h2>
         <p class="muted">Choisis tes durées et lance le minuteur. Chaque séance de travail menée jusqu'au bout rapporte 10 points. Passer une séance ne rapporte rien.</p>
+        <p class="pomo-task" id="pomo-task" hidden></p>
       </div>
       <div class="pomo">
         <div class="pomo-dial">
@@ -700,11 +746,20 @@ details.demo summary{cursor:pointer;font-weight:700}
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="hello" id="hello" hidden>
+  <div class="hello-card" role="dialog" aria-modal="true" aria-labelledby="hello-t">
+    <div class="confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p class="eyebrow">Code accepté</p>
+    <h2 id="hello-t">Bienvenue sur le site de révision !</h2>
+    <p class="muted" id="hello-sub">Cours, exercices, quiz, examens blancs et tout le groupe pour s’entraider. On s’y met ?</p>
+    <button class="btn" type="button" id="hello-go">C’est parti</button>
+  </div>
+</div>
 <div class="cx"><div class="modal" id="modal" hidden><div class="modal-card" role="dialog" aria-modal="true" aria-label="Fenêtre"><div id="modalBody"></div></div></div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
-<script src="lib/cours-lib.js?v=3"></script>
-<script src="lib/cahier.js?v=3"></script>
+<script src="lib/cours-lib.js?v=4"></script>
+<script src="lib/cahier.js?v=4"></script>
 <script>
 (function(){
   const $ = (s, el) => (el || document).querySelector(s);
@@ -818,7 +873,7 @@ details.demo summary{cursor:pointer;font-weight:700}
 
   /* ---------- Écrans ---------- */
   function show(screen){
-    ['login','level','app'].forEach(k => { $('#screen-' + k).hidden = (k !== screen); });
+    ['login','level','app','bye'].forEach(k => { $('#screen-' + k).hidden = (k !== screen); });
     window.scrollTo(0, 0);
   }
 
@@ -879,7 +934,7 @@ details.demo summary{cursor:pointer;font-weight:700}
   function startLive(){
     stopLive();
     liveStops.push(fb.F.onSnapshot(fb.F.collection(fb.db, 'users'), snap => {
-      state.players = snap.docs.map(x => ({ uid:x.id, name:x.data().name || '?', points:x.data().points || 0 }));
+      state.players = snap.docs.map(x => ({ uid:x.id, name:x.data().name || '?', points:x.data().points || 0, badges:x.data().badges || 0 }));
       if (state.tab === 'motivation' && !$('#screen-app').hidden) renderMotivation();
     }, e => console.error(e)));
     const q = fb.F.query(fb.F.collection(fb.db, 'messages'), fb.F.orderBy('createdAt', 'desc'), fb.F.limit(150));
@@ -918,8 +973,20 @@ details.demo summary{cursor:pointer;font-weight:700}
     show('app');
     selectTab(state.tab && state.tab !== 'jours' ? state.tab : 'jours');
     updateBadge();
+    if (state.justLogged){ state.justLogged = false; showHello(); }
     setTimeout(() => { const n = unreadCount(); if (n) toast(n + (n === 1 ? ' nouveau message' : ' nouveaux messages') + ' du groupe · onglet Messages'); }, 1200);
   }
+  function showHello(){
+    const h = $('#hello');
+    $('#hello-t').textContent = 'Bienvenue sur le site de révision, ' + state.name + ' !';
+    h.hidden = false;
+    setTimeout(() => $('#hello-go').focus(), 50);
+  }
+  function hideHello(){ $('#hello').hidden = true; }
+  $('#hello-go').addEventListener('click', hideHello);
+  $('#hello').addEventListener('click', e => { if (e.target.id === 'hello') hideHello(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#hello').hidden) hideHello(); });
+  $('#bye-again').addEventListener('click', () => { show('login'); setTimeout(() => $($('#login-name').value ? '#login-code' : '#login-name').focus(), 50); });
 
   /* ---------- Connexion ---------- */
   function loginError(msg, field){ const er = $('#login-error'); er.textContent = msg; er.hidden = false; if (field) $(field).focus(); }
@@ -930,6 +997,8 @@ details.demo summary{cursor:pointer;font-weight:700}
     if (fb.on && !name) return loginError('Entre ton prénom.', '#login-name');
     if (!code) return loginError('Entre ton code d\'accès pour continuer.', '#login-code');
     $('#login-error').hidden = true;
+    state.justLogged = true;
+    try { if (name) localStorage.setItem('qg-name', name); } catch (err) {}
     if (fb.on){
       const btn = $('#login-form button[type=submit]');
       btn.disabled = true; btn.textContent = 'Connexion…';
@@ -937,6 +1006,7 @@ details.demo summary{cursor:pointer;font-weight:700}
       try { await fb.A.signInWithEmailAndPassword(fb.auth, slugName(name) + '@' + EMAIL_DOMAIN, code); }
       catch (err) {
         console.error(err);
+        state.justLogged = false;
         loginError(err && err.code === 'auth/too-many-requests' ? 'Trop d\'essais. Attends quelques minutes puis réessaie.' : 'Prénom ou code incorrect. Vérifie avec l\'organisateur du groupe.', '#login-code');
       }
       btn.disabled = false; btn.textContent = 'Entrer';
@@ -947,7 +1017,16 @@ details.demo summary{cursor:pointer;font-weight:700}
     renderLevelForm();
     show('level');
   });
-  $('#logout').addEventListener('click', () => { pomoPause(); if (fb.on){ stopLive(); state.uid = null; fb.A.signOut(fb.auth); } show('login'); });
+  $('#logout').addEventListener('click', () => {
+    pomoPause(); hideHello();
+    if (window.CX) CX.stopAll();
+    $('#bye-sub').textContent = 'À bientôt ' + state.name + ' ! Bon courage pour les révisions, on lâche rien jusqu’aux finaux.';
+    state.loggingOut = true;
+    if (fb.on){ stopLive(); state.uid = null; fb.A.signOut(fb.auth); }
+    $('#login-code').value = fb.on ? '' : $('#login-code').value;
+    show('bye');
+  });
+  try { const n = localStorage.getItem('qg-name'); if (n) $('#login-name').value = n; } catch (err) {}
 
   /* ---------- Niveau ---------- */
   function renderLevelForm(){
@@ -1006,7 +1085,20 @@ details.demo summary{cursor:pointer;font-weight:700}
     onSave(s){
       if (!fb.on || !state.uid) return;
       clearTimeout(cxTimer);
-      cxTimer = setTimeout(() => { try { saveProfile({ cahier: JSON.stringify(Object.assign({}, s, { chat: [] })) }); } catch (e) { console.error(e); } }, 2500);
+      cxTimer = setTimeout(() => { try { saveProfile({ cahier: JSON.stringify(Object.assign({}, s, { chat: [] })), badges: badgeList().filter(b => b.got).length }); } catch (e) { console.error(e); } }, 2500);
+    },
+    startPomo(label, link, min){
+      state.pomoLink = link || null; state.pomoLabel = label;
+      const t = $('#pomo-task'); t.textContent = 'Bloc du planning : ' + label; t.hidden = false;
+      if (min >= 5 && min <= 120) setDurations(Math.round(min), pomo.brk); else pomoReset();
+      selectTab('pomodoro'); window.scrollTo(0, 0); pomoStart();
+      toast('Pomodoro lancé : ' + label);
+    },
+    askGroup(ctx){
+      const s = SUBJECTS.find(x => x.id === state.subject);
+      state.chatDraft = { text:'Besoin d’aide · ' + ctx + ' : ', tag: state.tab === 'travail' && s ? s.name : 'Général' };
+      selectTab('messages'); window.scrollTo(0, 0);
+      toast('Termine ta question puis envoie-la au groupe');
     },
     onPoints(n, why){ addPoints(n, why, true); }
   };
@@ -1063,8 +1155,8 @@ details.demo summary{cursor:pointer;font-weight:700}
     const pr = CX.ueProgress(u);
     root.innerHTML = subjHead(s) + `
       <div class="chap-prog"><span class="bar-track"><span class="bar-fill" style="width:${Math.round(pr*100)}%;background:var(--s-${s.color})"></span></span><span class="chap-pct">${pctTxt(pr)} des onglets terminés</span></div>
-      ${D.intro ? `<details class="rappels subj-intro"><summary>À propos de cette matière et de son examen</summary><div class="cx"><div class="md read">${cxMd(D.intro)}</div></div></details>` : ''}
-      ${D.aaps ? `<div class="cx aap-box">${CX.aapPickerHTML(D)}</div>` : ''}
+      ${D.intro ? `<details class="rappels subj-intro"><summary>À propos de cette matière et de son examen</summary><div class="cx c-${u.id}"><div class="md read">${cxMd(D.intro)}</div></div></details>` : ''}
+      ${D.aaps ? `<div class="cx c-${u.id} aap-box">${CX.aapPickerHTML(D)}</div>` : ''}
       <div class="cahier-links">
         <button class="btn ghost sm" type="button" data-mock>Examen blanc chronométré</button>
         ${u.id === 'if1b' ? '<button class="btn ghost sm" type="button" data-lab>Atelier Excel et VBA</button>' : ''}
@@ -1100,7 +1192,7 @@ details.demo summary{cursor:pointer;font-weight:700}
         <div class="subj-title"><span class="chap-num sm">${esc(ch.num)}</span><h2>${esc(ch.title)}</h2></div>
         <div class="chap-prog"><span class="bar-track"><span class="bar-fill" style="width:${pct}%;background:var(--s-${s.color})"></span></span><span class="chap-pct">${pct} % des onglets terminés</span></div>
       </div>
-      <div class="pills" role="tablist" aria-label="Contenu du chapitre">
+      <div class="pills chap-pills" role="tablist" aria-label="Contenu du chapitre" style="--subj:var(--s-${s.color})">
         ${tabs.map(([k,l]) => `<button class="pill" role="tab" type="button" data-sub="${k}" aria-selected="${state.subTab === k}">${l}${CX.Store.is(u.id + '/' + ch.id + '/' + k) ? ' ✓' : ''}</button>`).join('')}
       </div>
       <div class="cx c-${u.id} cx-panel" id="cxpanel"></div>
@@ -1127,7 +1219,7 @@ details.demo summary{cursor:pointer;font-weight:700}
       <div class="pills tool-pills" role="tablist" aria-label="Outils">
         ${OUTILS.map(([k,l]) => `<button class="pill" role="tab" type="button" data-o="${k}" aria-selected="${state.outil === k}">${l}</button>`).join('')}
       </div>
-      <div class="cx cx-panel" id="cxtool"><p class="muted">Chargement…</p></div>`;
+      <div class="cx cx-panel${state.outil === 'atelier' ? ' c-if1b' : (state.outil === 'blanc' && state.outilArg ? ' c-' + state.outilArg : '')}" id="cxtool"><p class="muted">Chargement…</p></div>`;
     $$('[data-o]', root).forEach(b => b.addEventListener('click', () => { state.outil = b.dataset.o; state.outilArg = ''; renderOutils(); }));
     const v = $('#cxtool', root), o = state.outil, arg = state.outilArg;
     try {
@@ -1170,6 +1262,16 @@ details.demo summary{cursor:pointer;font-weight:700}
     if (handleOldHash(location.hash)) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
   });
 
+  /* pages du polycopié : les PDF ne sont pas sur le site */
+  document.addEventListener('click', e => {
+    const p = e.target.closest && e.target.closest('.cx [data-pdf], .cx [data-dl]');
+    if (!p) return;
+    e.preventDefault(); e.stopPropagation();
+    const where = (p.getAttribute('title') || '').replace(/^Ouvrir l’énoncé : /, '').replace(/ : télécharger$/, '');
+    toast('PDF pas encore sur le site · ' + (where || 'page ' + (p.dataset.page || '?')) + ' de ton polycopié');
+  }, true);
+
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') $$('.lightbox').forEach(x => x.remove()); });
   /* agrandir une figure */
   document.addEventListener('click', e => {
     const z = e.target.closest('[data-zoom]');
@@ -1334,7 +1436,9 @@ details.demo summary{cursor:pointer;font-weight:700}
   function renderMotivation(pop){
     const root = $('#tab-motivation');
     const others = fb.on ? (state.players || []).filter(p => p.uid !== state.uid) : FRIENDS;
-    const all = [...others, { name:state.name, points:state.points, me:true }].sort((a,b) => b.points - a.points);
+    if (window.CX) CX.checkBadges();
+    const myBadges = badgeList().filter(b => b.got).length;
+    const all = [...others, { name:state.name, points:state.points, badges:myBadges, me:true }].sort((a,b) => b.points - a.points);
     const myRank = all.findIndex(p => p.me) + 1;
     const next = allRewards().filter(x => x.unlock > state.points).sort((a,b) => a.unlock - b.unlock)[0];
     const prev = Math.max(0, ...allRewards().filter(x => x.unlock <= state.points).map(x => x.unlock));
@@ -1384,10 +1488,11 @@ details.demo summary{cursor:pointer;font-weight:700}
         </section>
         <section class="box">
           <h3>Classement du groupe</h3>
-          <ol class="rank">${all.map((p,i) => `<li class="${p.me ? 'me' : ''}"><span class="rank-pos">${i+1}</span><span class="rank-name">${esc(p.name)}${p.me ? ' (toi)' : ''}<small>${titleFor(p.points)}</small></span><span class="rank-pts">${p.points} pts</span></li>`).join('')}</ol>
+          <ol class="rank">${all.map((p,i) => `<li class="${p.me ? 'me' : ''}"><span class="rank-pos">${i+1}</span><span class="rank-name">${esc(p.name)}${p.me ? ' (toi)' : ''}<small>${titleFor(p.points)}${p.badges ? ' · ' + p.badges + ' badge' + (p.badges > 1 ? 's' : '') : ''}</small></span><span class="rank-pts">${p.points} pts</span></li>`).join('')}</ol>
           <p class="note">Les paliers de titres : Bosseur à 150 pts, Machine à réviser à 300, Cerveau en feu à 500, Légende du QG à 800.</p>
         </section>
-      </div>`;
+      </div>
+      ${badgesHTML()}`;
     $$('.shop-cats .pill', root).forEach(b => b.addEventListener('click', () => { state.shopCat = b.dataset.cat; renderMotivation(); }));
     $$('.gift', root).forEach(b => b.addEventListener('click', () => {
       const id = b.dataset.id, slot = b.dataset.slot;
@@ -1398,6 +1503,37 @@ details.demo summary{cursor:pointer;font-weight:700}
       renderMotivation(true);
     }));
     if ($('#demo-pts')) $('#demo-pts').addEventListener('click', () => addPoints(50, 'bonus de test'));
+  }
+
+  /* ---------- Badges (repris du cahier) ---------- */
+  const BADGE_TXT = {
+    depart:'Termine ton premier onglet de chapitre.',
+    focus5:'Cumule 5 h de Pomodoro.', focus20:'Cumule 20 h de Pomodoro.',
+    levetot:'Termine un Pomodoro commencé avant 8 h.',
+    ponctuel:'Coche 10 blocs de ton planning (Outils › Planning).',
+    blanc:'Va au bout d’un examen blanc (Outils › Examen blanc).',
+    labo:'Réussis 25 exercices du labo de calcul (Outils).',
+    eca:'Réussis 10 codages ECA (exercices, annales ou Outils).'
+  };
+  const BADGE_COL = ['s-maths','s-physique','s-pm','s-chimie','s-if','s-ge0','c-moti'];
+  function badgeList(){
+    if (!window.CX) return [];
+    const got = CX.Store.get('badges', {});
+    return CX.BADGES.filter(b => b[0] !== 'lecteur').map(([id, name, how, icn]) => ({ id, name, how:BADGE_TXT[id] || how, icn, got:got[id] || null }));
+  }
+  function badgesHTML(){
+    const L = badgeList(); if (!L.length) return '';
+    const n = L.filter(b => b.got).length;
+    const fmt = iso => { try { const [y,m,d] = iso.split('-').map(Number); return new Date(y, m-1, d).toLocaleDateString('fr-FR', { day:'numeric', month:'long' }); } catch (e) { return iso; } };
+    return `<section class="box badges-box">
+      <div class="badges-head"><h3>Tes badges</h3><span class="badges-count">${n} / ${L.length}</span></div>
+      <p class="muted" style="margin:0 0 14px">Ils se gagnent en travaillant partout sur le site : chapitres, quiz, exercices, Pomodoro, outils. Le groupe voit combien tu en as dans le classement.</p>
+      <div class="badges">${L.map((b, i) => `<div class="bdg${b.got ? ' got' : ''}" style="--bc:var(--${BADGE_COL[i % BADGE_COL.length]})">
+        <span class="bdg-ic">${CX.ic(b.got ? b.icn : 'lock')}</span>
+        <b>${esc(b.name)}</b>
+        <small>${b.got ? 'Gagné le ' + fmt(b.got) : esc(b.how)}</small>
+      </div>`).join('')}</div>
+    </section>`;
   }
 
   /* ---------- Messages ---------- */
@@ -1427,6 +1563,12 @@ details.demo summary{cursor:pointer;font-weight:700}
       </div>`;
     const list = $('#chat-list'); list.scrollTop = list.scrollHeight;
     $('#chat-input').value = draft; $('#chat-tag').value = draftTag; if (hadFocus) $('#chat-input').focus();
+    if (state.chatDraft){
+      const inp = $('#chat-input'); inp.value = state.chatDraft.text.slice(0, 1000);
+      if (state.chatDraft.tag) $('#chat-tag').value = state.chatDraft.tag;
+      state.chatDraft = null;
+      setTimeout(() => { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }, 60);
+    }
     if (state.messages.some(m => m.unread)){
       state.messages.forEach(m => { m.unread = false; });
       state.lastSeen = Date.now(); saveProfile({ lastSeen:state.lastSeen });
@@ -1507,7 +1649,11 @@ details.demo summary{cursor:pointer;font-weight:700}
   function nextPhase(finished){
     if (finished) playChime(pomo.phase);
     if (pomo.phase === 'work'){
-      if (finished){ pomo.cycles++; addPoints(10, 'Pomodoro terminé'); }
+      if (finished){
+        pomo.cycles++; addPoints(10, 'Pomodoro terminé');
+        if (window.CX){ CX.logFocus(pomo.work); if (state.pomoLink && CX.planDone(state.pomoLink)) setTimeout(() => toast('Bloc du planning coché : ' + state.pomoLabel), 2800); }
+        state.pomoLink = null; $('#pomo-task').hidden = true;
+      }
       pomo.phase = 'break';
     } else {
       pomo.phase = 'work';
@@ -1522,7 +1668,7 @@ details.demo summary{cursor:pointer;font-weight:700}
   function setDurations(w, b){ pomo.work = w; pomo.brk = b; $('#pomo-work').value = w; $('#pomo-break').value = b; pomoReset(); }
 
   $('#pomo-start').addEventListener('click', () => pomo.running ? pomoPause() : pomoStart());
-  $('#pomo-reset').addEventListener('click', pomoReset);
+  $('#pomo-reset').addEventListener('click', () => { pomoReset(); state.pomoLink = null; $('#pomo-task').hidden = true; });
   $('#pomo-skip').addEventListener('click', () => { nextPhase(false); renderPomo(); });
   $$('.preset').forEach(b => b.addEventListener('click', () => setDurations(+b.dataset.w, +b.dataset.b)));
   $('#pomo-work').addEventListener('change', e => { const v = Math.min(120, Math.max(1, Math.round(+e.target.value || 25))); setDurations(v, pomo.brk); });
@@ -1532,15 +1678,16 @@ details.demo summary{cursor:pointer;font-weight:700}
 
   renderPomo();
   show('login');
-  initFirebase().then(ok => {
+  initFirebase().then(async ok => {
     if (!ok) return;
-    $('.login-card .hint').textContent = 'Ton prénom et ton code te sont donnés par l\'organisateur du groupe. Une fois connecté, tu restes connecté sur cet appareil.';
+    $('.login-card .hint').textContent = 'Ton prénom et ton code te sont donnés par l\'organisateur du groupe. Ta session reste ouverte tant que le site est ouvert : en le fermant, il faudra remettre ton code (ton navigateur peut l’enregistrer pour toi).';
     $('#login-code').value = '';
     $$('.tag').forEach(t => t.hidden = true);
     $('.demo-note').hidden = true;
+    try { await fb.A.setPersistence(fb.auth, fb.A.browserSessionPersistence); } catch (err) { console.error(err); }
     fb.A.onAuthStateChanged(fb.auth, user => {
       if (user) loadProfile(user);
-      else { stopLive(); show('login'); }
+      else { stopLive(); if (state.loggingOut) state.loggingOut = false; else show('login'); }
     });
   });
 })();
