@@ -1241,3 +1241,24 @@
 .cx .stamp{border:2px dashed var(--line)}
 .cx .stamp.got{border:2px solid var(--edge);box-shadow:4px 4px 0 var(--shadow)}
 .cx .stampfx-in{border:2px solid var(--edge);box-shadow:5px 5px 0 var(--shadow);font-family:var(--font-display)}
+
+/* couleurs d’apprentissage : chaque type d’encadré garde la même couleur dans toutes les matières */
+.cx .blk{--kc:var(--c);--kf:var(--c);--ki:var(--on-c)}
+.cx .blk.def{--kc:var(--k-def);--kf:var(--k-def);--ki:var(--k-ink)}
+.cx .blk.method{--kc:var(--k-meth);--kf:var(--k-meth);--ki:var(--k-ink)}
+.cx .blk.ex,.cx .blk.demo{--kc:var(--k-ex);--kf:var(--k-ex);--ki:var(--k-ink)}
+.cx .blk.warn{--kc:var(--k-warn);--kf:var(--k-warn);--ki:var(--k-ink)}
+.cx .blk.tip{--kc:var(--k-tip);--kf:var(--k-tip-fill);--ki:var(--k-ink)}
+.cx .blk.rem{--kc:var(--k-rem);--kf:var(--k-rem);--ki:var(--k-ink)}
+.cx .blk.blk>.bt .k{background:var(--kc);color:var(--ki)}
+.cx .blk.def{background:color-mix(in srgb,var(--kf) 10%,var(--card));border:2px solid color-mix(in srgb,var(--kc) 60%,var(--card));box-shadow:4px 4px 0 color-mix(in srgb,var(--kc) 28%,transparent)}
+.cx .blk.thm,.cx .blk.prop,.cx .blk.cor,.cx .blk.law,.cx .blk.form{background:color-mix(in srgb,var(--c) 10%,var(--card));border:2px solid var(--c);box-shadow:5px 5px 0 color-mix(in srgb,var(--c) 45%,transparent)}
+.cx .blk.method{background:color-mix(in srgb,var(--kf) 8%,var(--card));border:2px dashed var(--kc);box-shadow:none}
+.cx .blk.ex,.cx .blk.demo{background:color-mix(in srgb,var(--kf) 9%,var(--card));border:2px solid color-mix(in srgb,var(--kc) 45%,var(--card))}
+.cx .blk.rem{background:color-mix(in srgb,var(--kf) 8%,var(--card));border:2px dotted color-mix(in srgb,var(--kc) 70%,var(--card))}
+.cx .blk.warn{background:color-mix(in srgb,var(--kf) 10%,var(--card));border:2px solid var(--kc);box-shadow:4px 4px 0 color-mix(in srgb,var(--kc) 30%,transparent)}
+.cx .blk.tip{background:color-mix(in srgb,var(--kf) 24%,var(--card));border:2px solid color-mix(in srgb,var(--kc) 55%,var(--card));box-shadow:4px 4px 0 color-mix(in srgb,var(--kf) 60%,transparent)}
+.cx .md h2,.cx .md h3{width:fit-content;max-width:100%;padding:0 6px;margin-left:-6px;background:linear-gradient(transparent 58%,color-mix(in srgb,var(--c) 24%,transparent) 58%);border-radius:3px}
+.cx .md strong{background:linear-gradient(transparent 60%,color-mix(in srgb,var(--fluo) 42%,transparent) 60%);padding:0 2px;border-radius:2px}
+.cx .blk>.bt strong,.cx .opt strong{background:none;padding:0}
+.cx .md ul>li::marker{color:var(--kc,var(--c))}
