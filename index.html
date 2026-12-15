@@ -543,6 +543,16 @@ details.demo summary{cursor:pointer;font-weight:700}
 .deck .face .prose{max-width:none}
 .deck-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
 
+.cahier-box{margin-top:22px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px 24px;align-items:start;background:color-mix(in srgb,var(--c-msg) 16%,var(--surface));border:2px solid var(--edge);box-shadow:4px 4px 0 var(--shadow);border-radius:16px;padding:18px 20px}
+@media (max-width:760px){.cahier-box{grid-template-columns:1fr}}
+.cahier-txt{display:grid;gap:8px}
+.cahier-txt h3{margin:0}
+.cahier-links{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 14px}
+.cahier-box .cahier-links{margin:0}
+.cahier-links a{text-decoration:none}
+.cahier-chip{justify-self:start;font-size:.85rem;font-weight:700;color:var(--pen);text-decoration:none;border-bottom:2px dashed currentColor}
+.subj-intro{margin:0 0 12px}
+
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
@@ -978,7 +988,13 @@ details.demo summary{cursor:pointer;font-weight:700}
     if (DATA[file]) return DATA[file];
     const r = await fetch('data/' + file + '.json');
     if (!r.ok) throw new Error('HTTP ' + r.status);
-    return (DATA[file] = await r.json());
+    const d = await r.json();
+    d.chapters.forEach(c => {
+      c.warmup = c.exorappels || c.warmup || [];
+      ['exos','annales','quiz','flash','videos','liens','objectifs'].forEach(k => { c[k] = c[k] || []; });
+      c.annalesNote = c.annalesNote || ''; c.short = c.short || ''; c.rappels = c.rappels || ''; c.cours = c.cours || '';
+    });
+    return (DATA[file] = d);
   }
   const SUBTABS = [['cours','Cours'],['exos','Exercices'],['videos','Vidéos'],['quiz','Quiz'],['cartes','Flashcards'],['cc','Anciens CC']];
   const md = s => (window.CL ? CL.md(s || '') : '<p>' + esc(s || '') + '</p>');
@@ -1065,7 +1081,24 @@ details.demo summary{cursor:pointer;font-weight:700}
           <span class="subj-top"><span class="subj-name"><span class="dot"></span>${s.name}</span><span class="jchip">${jLabel(daysLeft(s))}</span></span>
           <span class="subj-meta">Examen ${fmtDay(d)}${s.exam.start ? ' · ' + fmtRange(s.exam) : ''}</span>
           <span class="subj-foot"><span class="mini">${s.data ? s.nch + ' chapitres' : 'Cours à venir'}</span>${n ? `<span class="mini">${n} réussis</span>` : ''}<span class="mini lvl">${levelLabel(state.levels[s.id])}</span></span>
-        </button>`; }).join('')}</div>`;
+        </button>`; }).join('')}</div>
+      <section class="cahier-box">
+        <div class="cahier-txt">
+          <h3>Le cahier complet</h3>
+          <p class="muted">Tout ton fichier de révision, en entier : le plan de métro, le planning jour par jour, la révision du jour (répétition espacée), les examens blancs chronométrés, l’atelier Excel et VBA de l’IF, le labo de calcul, l’entraînement au codage ECA, la feuille blanche, le cours en audio et en vidéo animée, la liste de tous les exercices des TD et des annales avec leur texte d’origine.</p>
+          <p class="note">Dans le cahier, ta progression reste sur cet appareil. Les polycopiés PDF s’afficheront dès qu’ils seront ajoutés au dossier « polys » du site.</p>
+        </div>
+        <div class="cahier-links">
+          <a class="btn" href="cahier.html#accueil">Ouvrir le cahier</a>
+          <a class="btn ghost sm" href="cahier.html#planning">Planning</a>
+          <a class="btn ghost sm" href="cahier.html#revision">Révision du jour</a>
+          <a class="btn ghost sm" href="cahier.html#coder">Coder une réponse ECA</a>
+          <a class="btn ghost sm" href="cahier.html#labo">Labo de calcul</a>
+          <a class="btn ghost sm" href="cahier.html#if1b-lab">Atelier Excel et VBA</a>
+          <a class="btn ghost sm" href="cahier.html#progres">Progrès</a>
+          <a class="btn ghost sm" href="cahier.html#polys">Polycopiés</a>
+        </div>
+      </section>`;
     $$('.subj-card', root).forEach(b => b.addEventListener('click', () => { state.subject = b.dataset.id; state.chapter = null; renderTravail(); window.scrollTo(0,0); }));
   }
   function subjHead(s, withBack){
@@ -1081,6 +1114,12 @@ details.demo summary{cursor:pointer;font-weight:700}
   function renderChapters(root, s, D){
     root.innerHTML = subjHead(s, true) + `
       <p class="muted chap-intro">${esc(D.title)} · ${D.chapters.length} chapitres. Chaque bonne réponse fait avancer ta barre et te rapporte des points.</p>
+      ${D.intro ? `<details class="rappels subj-intro"><summary>À propos de cette matière et de son examen</summary><div class="prose">${md(D.intro)}</div></details>` : ''}
+      <div class="cahier-links">
+        <a class="btn ghost sm" href="cahier.html#${esc(D.id)}-blanc">Examen blanc chronométré</a>
+        <a class="btn ghost sm" href="cahier.html#${esc(D.id)}">Cette matière dans le cahier complet</a>
+        ${D.id === 'if1b' ? '<a class="btn ghost sm" href="cahier.html#if1b-lab">Atelier Excel et VBA</a>' : ''}
+      </div>
       <div class="chap-list" style="--subj:var(--s-${s.color})">${D.chapters.map((ch,i) => {
         const pct = chapPct(s, ch);
         return `<button class="chap" type="button" data-c="${i}">
@@ -1105,6 +1144,7 @@ details.demo summary{cursor:pointer;font-weight:700}
         <button class="back-link" type="button" id="chap-back">← ${s.name} : tous les chapitres</button>
         <div class="subj-title"><span class="chap-num sm">${esc(ch.num)}</span><h2>${esc(ch.title)}</h2></div>
         <div class="chap-prog"><span class="bar-track"><span class="bar-fill" style="width:${pct}%"></span></span><span class="chap-pct">${pct} % réussi</span></div>
+        <a class="cahier-chip" href="cahier.html#${esc(D.id)}-${esc(ch.id)}">Ce chapitre dans le cahier complet : audio, vidéo animée, feuille blanche, tous les exercices du TD →</a>
       </div>
       <div class="pills" role="tablist" aria-label="Contenu du chapitre">
         ${SUBTABS.map(([k,l]) => `<button class="pill" role="tab" type="button" data-sub="${k}" aria-selected="${state.subTab === k}">${l}${badgeFor(ch,k)}</button>`).join('')}
