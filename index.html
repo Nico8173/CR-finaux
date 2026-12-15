@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
-<link rel="stylesheet" href="lib/cahier.css?v=6">
+<link rel="stylesheet" href="lib/cahier.css?v=7">
 <script>try{var qgT=localStorage.getItem("qg-theme");if(qgT==="dark"||qgT==="light")document.documentElement.setAttribute("data-theme",qgT)}catch(e){}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
@@ -33,7 +33,7 @@
   --s-maths:#3A5BD9; --s-physique:#D33A44; --s-chimie:#C42A78; --s-biologie:#E0408E; --s-pm:#0B7F77; --s-if:#1F7D35; --s-ge0:#A35F00;
   --k-def:#2F6FE4; --k-meth:#0B7F5A; --k-ex:#A86200; --k-warn:#D93A3F; --k-tip:#8A6D00; --k-tip-fill:#FFD93D; --k-rem:#6F6596; --k-ink:#FFFFFF;
   --edge:#1E1640; --shadow:#1E1640; --on-subj:#FFFFFF;
-  --c-travail:#5B8CFF; --c-cal:#FF8A3D; --c-jours:#FFD93D; --c-moti:#FF6FAE; --c-pomo:#2ED3A0; --c-msg:#B18CFF; --c-outils:#4FD1E8; --tc-ink:#1E1640;
+  --c-travail:#5B8CFF; --c-cal:#FF8A3D; --c-jours:#FFD93D; --c-moti:#FF6FAE; --c-pomo:#2ED3A0; --c-msg:#B18CFF; --c-outils:#4FD1E8; --c-exam:#FF7A6B; --tc-ink:#1E1640;
   --av1:#7C8CFF; --av2:#FF9F6E; --av3:#3FBF9B; --av4:#EE79BB;
   --av-line:#151935; --av-shine:#FFFFFF; --av-cheek:rgba(255,90,120,.35);
   --item-cap:#2D46E0; --item-scarf:#E2453C; --item-gold:#F2B705;
@@ -382,8 +382,9 @@ input:focus-visible{outline:2px solid var(--pen);outline-offset:1px}
 .tabs{gap:6px;padding-block:4px 10px}
 .tab{border:2px solid transparent;border-radius:12px;padding:7px 14px;font-family:var(--font-display);font-size:1rem;font-weight:600}
 .tab[data-tab="travail"]{--tc:var(--c-travail)}
-.tab[data-tab="outils"]{--tc:var(--c-outils)}
-.tab[data-tab="calendrier"]{--tc:var(--c-cal)}
+.tab[data-tab="revision"]{--tc:var(--c-cal)}
+.tab[data-tab="labo"]{--tc:var(--c-outils)}
+.tab[data-tab="examens"]{--tc:var(--c-exam)}
 .tab[data-tab="jours"]{--tc:var(--c-jours)}
 .tab[data-tab="motivation"]{--tc:var(--c-moti)}
 .tab[data-tab="pomodoro"]{--tc:var(--c-pomo)}
@@ -584,6 +585,50 @@ details.demo summary{cursor:pointer;font-weight:700}
 .chap-list .chap-num{background:var(--subj);color:var(--on-subj)}
 .subj-card{background:linear-gradient(180deg,color-mix(in srgb,var(--subj) 22%,var(--surface)),color-mix(in srgb,var(--subj) 6%,var(--surface)));border-top:8px solid var(--subj)}
 
+/* grosses flèches de navigation */
+.chap-bar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:stretch;margin:0 0 14px}
+.chap-bar.top{position:sticky;top:calc(var(--appbar-h,0px) + env(safe-area-inset-top,0px));z-index:4;padding:8px 0;background:linear-gradient(var(--paper) 75%,transparent)}
+.chap-bar.bottom{margin:18px 0 0}
+.nav-big{display:flex;align-items:center;gap:10px;min-height:58px;padding:8px 14px;font:inherit;color:var(--ink);background:color-mix(in srgb,var(--subj,var(--pen)) 14%,var(--surface));border:2px solid var(--edge);border-radius:18px;box-shadow:3px 3px 0 var(--shadow);cursor:pointer;text-align:left;min-width:0;transition:transform .1s,box-shadow .1s}
+.nav-big svg{flex:none;width:30px;height:30px;padding:4px;border-radius:50%;background:var(--subj,var(--pen));color:var(--on-subj)}
+.nav-big span{display:grid;min-width:0;font-family:var(--font-display);font-weight:700;font-size:1.05rem;line-height:1.15}
+.nav-big small{font-family:var(--font-body);font-weight:600;font-size:.76rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav-big.next{justify-content:flex-end;text-align:right}
+.nav-big.exit{justify-content:center;background:var(--fluo);color:var(--fluo-ink)}
+.nav-big.exit svg{background:var(--ink);color:var(--paper)}
+.nav-big.exit small{color:color-mix(in srgb,var(--fluo-ink) 75%,transparent)}
+.nav-big:hover:not(:disabled){transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--shadow)}
+.nav-big:active:not(:disabled){transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow)}
+.nav-big:disabled{opacity:.45;cursor:default;box-shadow:none}
+@media (max-width:560px){.nav-big{min-height:52px;padding:6px 10px;gap:6px}.nav-big small{display:none}.nav-big span{font-size:.95rem}.nav-big svg{width:26px;height:26px}}
+html.pv-open, html.pv-open body{overflow:hidden}
+.cx .pv{z-index:120}
+.lib-panel .crumb{display:none}
+.subj-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:14px 0}
+.act-card{display:flex;align-items:center;gap:14px;padding:14px 16px;font:inherit;color:var(--ink);text-align:left;background:color-mix(in srgb,var(--ac) 14%,var(--surface));border:2px solid var(--edge);border-radius:18px;box-shadow:4px 4px 0 var(--shadow);cursor:pointer;min-width:0;transition:transform .1s,box-shadow .1s}
+.act-card:hover{transform:translate(-1px,-1px);box-shadow:6px 6px 0 var(--shadow)}
+.act-card>span:not(.act-ic){display:grid;gap:2px;min-width:0;flex:1}
+.act-card b{font-family:var(--font-display);font-weight:700;font-size:1.1rem}
+.act-card small{color:var(--muted);font-size:.85rem}
+.act-card svg{flex:none;width:26px;height:26px}
+.act-ic{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:14px;border:2px solid var(--edge);background:var(--ac);color:#fff;font-family:var(--font-mono);font-weight:700}
+.act-lab{grid-column:1/-1}
+.view-pills{margin-bottom:16px}
+.exam-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.exam-card{display:grid;gap:14px;padding:16px;font:inherit;color:var(--ink);text-align:left;border:2px solid var(--edge);border-top:8px solid var(--subj);border-radius:18px;background:color-mix(in srgb,var(--subj) 12%,var(--surface));box-shadow:4px 4px 0 var(--shadow);cursor:pointer;transition:transform .1s,box-shadow .1s}
+.exam-card:hover{transform:translate(-1px,-1px);box-shadow:6px 6px 0 var(--shadow)}
+.exam-card-top{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.exam-card-top b{font-family:var(--font-display);font-weight:700}
+.exam-card-go{font-family:var(--font-display);font-weight:600;color:var(--subj)}
+.exam-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:12px}
+.exam-bar .nav-big{min-height:50px}
+.seg{display:inline-flex;border:2px solid var(--edge);border-radius:14px;overflow:hidden;box-shadow:3px 3px 0 var(--shadow)}
+.seg button{font:inherit;font-family:var(--font-display);font-weight:600;padding:10px 16px;border:0;background:var(--surface);color:var(--ink);cursor:pointer}
+.seg button+button{border-left:2px solid var(--edge)}
+.seg button.on{background:var(--subj);color:var(--on-subj)}
+#moti-prog h1,#moti-prog .stamps,#moti-prog h2:has(+ .stamps){display:none}
+.moti-prog-box{margin-top:22px}
+
 /* personnages du groupe */
 .rank li{grid-template-columns:34px 40px minmax(0,1fr) auto}
 .rank-av{width:40px;height:auto}
@@ -754,8 +799,9 @@ details.demo summary{cursor:pointer;font-weight:700}
     <nav class="wrap tabs-wrap" aria-label="Sections du site">
       <div class="tabs" role="tablist">
         <button class="tab" role="tab" id="tabbtn-travail" aria-controls="tab-travail" data-tab="travail">Travail</button>
-        <button class="tab" role="tab" id="tabbtn-outils" aria-controls="tab-outils" data-tab="outils">Outils</button>
-        <button class="tab" role="tab" id="tabbtn-calendrier" aria-controls="tab-calendrier" data-tab="calendrier">Calendrier</button>
+        <button class="tab" role="tab" id="tabbtn-revision" aria-controls="tab-revision" data-tab="revision">Révision du jour</button>
+        <button class="tab" role="tab" id="tabbtn-labo" aria-controls="tab-labo" data-tab="labo">Labo de calcul</button>
+        <button class="tab" role="tab" id="tabbtn-examens" aria-controls="tab-examens" data-tab="examens">Examens</button>
         <button class="tab" role="tab" id="tabbtn-jours" aria-controls="tab-jours" data-tab="jours">Jours restants <span class="jchip" id="tab-j"></span></button>
         <button class="tab" role="tab" id="tabbtn-motivation" aria-controls="tab-motivation" data-tab="motivation">Motivation</button>
         <button class="tab" role="tab" id="tabbtn-pomodoro" aria-controls="tab-pomodoro" data-tab="pomodoro">Pomodoro</button>
@@ -769,9 +815,10 @@ details.demo summary{cursor:pointer;font-weight:700}
 
     <section id="tab-travail" role="tabpanel" aria-labelledby="tabbtn-travail" hidden></section>
 
-    <section id="tab-outils" role="tabpanel" aria-labelledby="tabbtn-outils" hidden></section>
+    <section id="tab-revision" role="tabpanel" aria-labelledby="tabbtn-revision" hidden></section>
+    <section id="tab-labo" role="tabpanel" aria-labelledby="tabbtn-labo" hidden></section>
+    <section id="tab-examens" role="tabpanel" aria-labelledby="tabbtn-examens" hidden></section>
 
-    <section id="tab-calendrier" role="tabpanel" aria-labelledby="tabbtn-calendrier" hidden></section>
 
     <section id="tab-jours" role="tabpanel" aria-labelledby="tabbtn-jours" hidden></section>
 
@@ -843,7 +890,7 @@ details.demo summary{cursor:pointer;font-weight:700}
       <h2 id="ifask-t">Tu passes l’examen d’IF quel jour ?</h2>
     </div>
     <div class="fiesta-body">
-      <p>Ton calendrier, le compte à rebours et le planning de révision s’adaptent à ta date. Tu pourras la changer dans l’onglet Calendrier.</p>
+      <p>Ton calendrier, le compte à rebours et le planning de révision s’adaptent à ta date. Tu pourras la changer dans Jours restants › Calendrier.</p>
       <div class="if-opts">
         <button class="if-opt" type="button" data-ifday="mar"><span class="if-day">5</span><span><b>Mardi 5 janvier</b><small>Informatique, IF1B</small></span></button>
         <button class="if-opt" type="button" data-ifday="ven"><span class="if-day">8</span><span><b>Vendredi 8 janvier</b><small>Informatique, IF1B</small></span></button>
@@ -867,9 +914,9 @@ details.demo summary{cursor:pointer;font-weight:700}
 <div class="cx"><div class="modal" id="modal" hidden><div class="modal-card" role="dialog" aria-modal="true" aria-label="Fenêtre"><div id="modalBody"></div></div></div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
-<script>window.QG_DATA_V = 2;</script>
-<script src="lib/cours-lib.js?v=6"></script>
-<script src="lib/cahier.js?v=6"></script>
+<script>window.QG_DATA_V = 3;</script>
+<script src="lib/cours-lib.js?v=7"></script>
+<script src="lib/cahier.js?v=7"></script>
 <script>
 (function(){
   const $ = (s, el) => (el || document).querySelector(s);
@@ -1196,7 +1243,7 @@ details.demo summary{cursor:pointer;font-weight:700}
   });
 
   /* ---------- Onglets ---------- */
-  const TABS = ['travail','outils','calendrier','jours','motivation','pomodoro','messages'];
+  const TABS = ['travail','revision','labo','examens','jours','motivation','pomodoro','messages'];
   function selectTab(t){
     state.tab = t;
     TABS.forEach(k => {
@@ -1208,10 +1255,11 @@ details.demo summary{cursor:pointer;font-weight:700}
     });
     const first = byExam().find(s => daysLeft(s) >= 0);
     $('#tab-j').textContent = first ? jLabel(daysLeft(first)) : '';
-    if (window.CX && t !== 'travail' && t !== 'outils') CX.stopAll();
+    if (window.CX) CX.stopAll();
     if (t === 'travail') renderTravail();
-    if (t === 'outils') renderOutils();
-    if (t === 'calendrier') renderCalendar();
+    if (t === 'revision') renderRevision();
+    if (t === 'labo') renderLabo();
+    if (t === 'examens') renderExamens();
     if (t === 'jours') renderJours();
     if (t === 'motivation') renderMotivation();
     if (t === 'pomodoro') renderPomo();
@@ -1230,7 +1278,7 @@ details.demo summary{cursor:pointer;font-weight:700}
   const NEW = Object.fromEntries(Object.entries(OLD).map(([a,b]) => [b,a]));
   let cxTimer;
   window.QGcx = {
-    rerender(){ if (state.tab === 'travail') renderTravail(); else if (state.tab === 'outils') renderOutils(); },
+    rerender(){ if (state.tab === 'travail') renderTravail(); },
     onSave(s){
       if (!fb.on || !state.uid) return;
       clearTimeout(cxTimer);
@@ -1249,7 +1297,8 @@ details.demo summary{cursor:pointer;font-weight:700}
       selectTab('messages'); window.scrollTo(0, 0);
       toast('Termine ta question puis envoie-la au groupe');
     },
-    onPoints(n, why){ addPoints(n, why, true); }
+    onPoints(n, why){ addPoints(n, why, true); },
+    onPolys(){ if (state.tab === 'travail' && !$('html').classList.contains('pv-open')) renderTravail(); }
   };
   const cxMd = s => (window.CX ? CX.md(s || '') : esc(s || ''));
   const pctTxt = x => Math.round((x || 0) * 100) + ' %';
@@ -1258,6 +1307,7 @@ details.demo summary{cursor:pointer;font-weight:700}
     const root = $('#tab-travail');
     if (!window.CX){ root.innerHTML = '<p class="muted">Chargement des cours…</p>'; return; }
     CX.stopAll(); CX.init();
+    if (!state.subject && state.library) return renderLibrary(root, null, null);
     if (!state.subject) return renderSubjects(root);
     const s = SUBJECTS.find(x => x.id === state.subject);
     const u = CX.UE(OLD[s.id]);
@@ -1271,6 +1321,8 @@ details.demo summary{cursor:pointer;font-weight:700}
         .catch(() => { root.innerHTML = subjHead(s) + '<div class="box"><p>Le cours n’a pas pu être chargé. Vérifie ta connexion puis recharge la page.</p></div>'; bindBack(root); });
       return;
     }
+    if (s.id === 'if' && state.atelier) return renderAtelier(root, s);
+    if (state.library) return renderLibrary(root, s, u);
     const D = CX.DATA[u.id];
     const ch = state.chapterId ? (D.chapters.find(c => c.id === state.chapterId) || (D.all || []).find(c => c.id === state.chapterId)) : null;
     if (!ch) return renderChapters(root, s, u, D);
@@ -1279,7 +1331,7 @@ details.demo summary{cursor:pointer;font-weight:700}
 
   function renderSubjects(root){
     root.innerHTML = `
-      <div class="sec-head"><h2>Matières</h2><p class="muted">Choisis une matière, puis un chapitre : rappels, cours, cours audio, vidéo, flashcards, quiz, exercices corrigés et annales. Le planning, la révision du jour, les examens blancs, le labo de calcul, le codage ECA et l’atelier Excel et VBA sont dans l’onglet <b>Outils</b>.</p></div>
+      <div class="sec-head"><h2>Matières</h2><p class="muted">Choisis une matière, puis un chapitre : rappels, cours, cours audio, vidéo, flashcards, quiz, exercices corrigés et annales. Chaque chapitre a aussi son onglet <b>PDF du cours</b> qui ouvre le fascicule à la bonne page. La révision du jour, le labo de calcul et les examens ont chacun leur onglet ; le planning est dans <b>Jours restants</b>.</p></div>
       <div class="subj-grid">${SUBJECTS.map(s => {
         const d = parseDate(s.exam.date); const u = CX.UE(OLD[s.id]);
         const pr = u && u.content ? CX.ueProgress(u) : 0;
@@ -1298,7 +1350,40 @@ details.demo summary{cursor:pointer;font-weight:700}
       <p class="muted">Examen ${fmtLong(d)}${s.exam.start ? ', ' + fmtRange(s.exam) : ''} · ${s.exam.room}</p>
     </div>`;
   }
-  function bindBack(root){ const b = $('#back-btn', root); if (b) b.addEventListener('click', () => { state.subject = null; state.chapterId = null; renderTravail(); window.scrollTo(0,0); }); }
+  function bindBack(root){ const b = $('#back-btn', root); if (b) b.addEventListener('click', () => { state.subject = null; state.chapterId = null; state.atelier = false; state.library = false; renderTravail(); window.scrollTo(0,0); }); }
+
+  /* grosses flèches de navigation */
+  const ICON_L = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const ICON_R = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const ICON_X = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>';
+  function syncBarTop(){ const a = $('.appbar'); if (a) document.documentElement.style.setProperty('--appbar-h', a.offsetHeight + 'px'); }
+  window.addEventListener('resize', syncBarTop);
+
+  function renderAtelier(root, s){
+    syncBarTop();
+    root.innerHTML = `<nav class="chap-bar top" aria-label="Navigation" style="--subj:var(--s-${s.color})">
+        <button class="nav-big exit" type="button" data-exit>${ICON_X}<span>Sortir<small>Chapitres d’IF</small></span></button>
+      </nav>
+      <div class="subj-head chap-banner" style="--subj:var(--s-${s.color})">
+        <div class="subj-title"><span class="chap-num sm">IF</span><h2>Atelier Excel et VBA</h2></div>
+        <p class="muted">Formules, recherches, macros, UserForm : tout l’entraînement pour l’examen sur machine, avec le classeur Vendée Globe.</p>
+      </div>
+      <div class="cx c-if1b cx-panel" id="cxpanel"><p class="muted">Chargement…</p></div>`;
+    $('[data-exit]', root).addEventListener('click', () => { state.atelier = false; renderTravail(); window.scrollTo(0,0); });
+    try { CX.Lab.view($('#cxpanel'), state.atelierSub || ''); }
+    catch (e) { console.error(e); $('#cxpanel').innerHTML = '<p class="muted">L’atelier n’a pas pu s’afficher.</p>'; }
+  }
+
+  function renderLibrary(root, s, u){
+    syncBarTop();
+    root.innerHTML = `<nav class="chap-bar top" aria-label="Navigation" ${s ? `style="--subj:var(--s-${s.color})"` : ''}>
+        <button class="nav-big exit" type="button" data-exit>${ICON_X}<span>Sortir<small>${s ? esc(s.name.split(' · ')[0]) + ' : chapitres' : 'Toutes les matières'}</small></span></button>
+      </nav>
+      <div class="cx cx-panel lib-panel" id="cxpanel"><p class="muted">Chargement des PDF…</p></div>`;
+    $('[data-exit]', root).addEventListener('click', () => { state.library = false; renderTravail(); window.scrollTo(0,0); });
+    CX.viewPolys($('#cxpanel'), u ? u.id : '').catch(e => { console.error(e); $('#cxpanel').innerHTML = '<p class="muted">La bibliothèque n’a pas pu s’afficher.</p>'; });
+  }
+  function polyCount(u){ const P = CX.Polys && CX.Polys.data; if (!P) return 0; const o = CX.Polys.ofUe(u.id); return o.cours.length + o.exos.length; }
 
   function renderChapters(root, s, u, D){
     const pr = CX.ueProgress(u);
@@ -1306,9 +1391,10 @@ details.demo summary{cursor:pointer;font-weight:700}
       <div class="chap-prog"><span class="bar-track"><span class="bar-fill" style="width:${Math.round(pr*100)}%;background:var(--s-${s.color})"></span></span><span class="chap-pct">${pctTxt(pr)} des onglets terminés</span></div>
       ${D.intro ? `<details class="rappels subj-intro"><summary>À propos de cette matière et de son examen</summary><div class="cx c-${u.id}"><div class="md read">${cxMd(D.intro)}</div></div></details>` : ''}
       ${D.aaps ? `<div class="cx c-${u.id} aap-box">${CX.aapPickerHTML(D)}</div>` : ''}
-      <div class="cahier-links">
-        <button class="btn ghost sm" type="button" data-mock>Examen blanc chronométré</button>
-        ${u.id === 'if1b' ? '<button class="btn ghost sm" type="button" data-lab>Atelier Excel et VBA</button>' : ''}
+      <div class="subj-actions">
+        ${u.id === 'if1b' ? `<button class="act-card act-lab" type="button" data-lab style="--ac:var(--s-${s.color})"><span class="act-ic" aria-hidden="true">XL</span><span><b>Atelier Excel et VBA</b><small>Formules, recherches, macros et UserForm : l’entraînement sur machine pour ton examen</small></span>${ICON_R}</button>` : ''}
+        <button class="act-card" type="button" data-mock style="--ac:var(--c-exam)"><span class="act-ic" aria-hidden="true">20</span><span><b>Examen blanc</b><small>Un sujet généré à partir du cours et des annales, chronométré</small></span>${ICON_R}</button>
+        ${polyCount(u) ? `<button class="act-card" type="button" data-lib style="--ac:var(--s-${s.color})"><span class="act-ic" aria-hidden="true">PDF</span><span><b>Fascicules et annales en PDF</b><small>${polyCount(u)} documents qui s’ouvrent ici, directement à la bonne page</small></span>${ICON_R}</button>` : ''}
       </div>
       <div class="chap-list" style="--subj:var(--s-${s.color})">${D.chapters.map(ch => {
         const pct = Math.round(CX.chapProgress(u.id, ch) * 100);
@@ -1324,20 +1410,35 @@ details.demo summary{cursor:pointer;font-weight:700}
         </button>`; }).join('')}</div>`;
     bindBack(root);
     const aap = $('.aap-box', root); if (aap) CX.bindAapPicker(aap, u);
-    $('[data-mock]', root).addEventListener('click', () => openOutil('blanc', u.id));
-    const lab = $('[data-lab]', root); if (lab) lab.addEventListener('click', () => openOutil('atelier', ''));
+    $('[data-mock]', root).addEventListener('click', () => openExam(u.id, 'gen'));
+    const lib = $('[data-lib]', root); if (lib) lib.addEventListener('click', () => { state.library = true; renderTravail(); window.scrollTo(0,0); });
+    const lab = $('[data-lab]', root); if (lab) lab.addEventListener('click', () => { state.atelier = true; state.atelierSub = ''; renderTravail(); window.scrollTo(0,0); });
     $$('.chap', root).forEach(b => b.addEventListener('click', () => { state.chapterId = b.dataset.c; state.subTab = 'cours'; renderTravail(); window.scrollTo(0,0); }));
   }
 
-  function chapTabs(u){ return CX.TABS.concat(u.id === 'if1b' ? [['atelier','Atelier']] : []); }
+  document.addEventListener('keydown', e => {
+    if (state.tab !== 'travail' || !state.chapterId || $('#screen-app').hidden) return;
+    const t = e.target; if (t && t.closest && t.closest('input,textarea,select,[contenteditable]')) return;
+    if (!e.altKey) return;
+    const b = e.key === 'ArrowLeft' ? $('.chap-bar.top .nav-big:not(.exit):not(.next)') : e.key === 'ArrowRight' ? $('.chap-bar.top .nav-big.next') : null;
+    if (b && !b.disabled){ e.preventDefault(); b.click(); }
+  });
+  function hasPoly(u, ch){ const P = CX.Polys && CX.Polys.data; const secs = P && P.chap[u.id] && P.chap[u.id][ch.id]; return !!(secs && secs.some(x => x.items.some(i => CX.Polys.doc(i.d)))); }
+  function chapTabs(u, ch){ return CX.TABS.concat(ch && hasPoly(u, ch) ? [['poly','PDF du cours']] : []).concat(u.id === 'if1b' ? [['atelier','Atelier']] : []); }
   function renderChapter(root, s, u, D, ch){
-    const tabs = chapTabs(u);
+    const tabs = chapTabs(u, ch);
     if (!tabs.some(t => t[0] === state.subTab)) state.subTab = 'cours';
     const list = D.chapters, i = list.indexOf(ch);
     const pct = Math.round(CX.chapProgress(u.id, ch) * 100);
-    root.innerHTML = `
+    const prev = i > 0 ? list[i-1] : null, next = i >= 0 && i < list.length - 1 ? list[i+1] : null;
+    const bar = pos => `<nav class="chap-bar ${pos}" aria-label="Navigation entre chapitres" style="--subj:var(--s-${s.color})">
+        <button class="nav-big" type="button" ${prev ? `data-go="${esc(prev.id)}"` : 'disabled'} aria-label="Chapitre précédent">${ICON_L}<span>Précédent<small>${prev ? esc(prev.short || prev.title) : 'Premier chapitre'}</small></span></button>
+        <button class="nav-big exit" type="button" data-exit aria-label="Sortir du chapitre">${ICON_X}<span>Sortir<small>${esc(s.name.split(' · ')[0])} : chapitres</small></span></button>
+        <button class="nav-big next" type="button" ${next ? `data-go="${esc(next.id)}"` : 'disabled'} aria-label="Chapitre suivant"><span>Suivant<small>${next ? esc(next.short || next.title) : 'Dernier chapitre'}</small></span>${ICON_R}</button>
+      </nav>`;
+    syncBarTop();
+    root.innerHTML = `${bar('top')}
       <div class="subj-head chap-banner" style="--subj:var(--s-${s.color})">
-        <button class="back-link" type="button" id="chap-back">← ${s.name} : tous les chapitres</button>
         <div class="subj-title"><span class="chap-num sm">${esc(ch.num)}</span><h2>${esc(ch.title)}</h2></div>
         <div class="chap-prog"><span class="bar-track"><span class="bar-fill" style="width:${pct}%;background:var(--s-${s.color})"></span></span><span class="chap-pct">${pct} % des onglets terminés</span></div>
       </div>
@@ -1345,63 +1446,83 @@ details.demo summary{cursor:pointer;font-weight:700}
         ${tabs.map(([k,l]) => `<button class="pill" role="tab" type="button" data-sub="${k}" aria-selected="${state.subTab === k}">${l}${CX.Store.is(u.id + '/' + ch.id + '/' + k) ? ' ✓' : ''}</button>`).join('')}
       </div>
       <div class="cx c-${u.id} cx-panel" id="cxpanel"></div>
-      <div class="chap-nav">
-        ${i > 0 ? `<button class="btn ghost" type="button" data-go="${esc(list[i-1].id)}">← ${esc(list[i-1].title)}</button>` : '<span></span>'}
-        ${i >= 0 && i < list.length - 1 ? `<button class="btn ghost" type="button" data-go="${esc(list[i+1].id)}">${esc(list[i+1].title)} →</button>` : ''}
-      </div>`;
-    $('#chap-back').addEventListener('click', () => { state.chapterId = null; renderTravail(); window.scrollTo(0,0); });
-    $$('.pill', root).forEach(b => b.addEventListener('click', () => { state.subTab = b.dataset.sub; renderTravail(); }));
+      ${bar('bottom')}`;
+    $$('[data-exit]', root).forEach(b => b.addEventListener('click', () => { state.chapterId = null; renderTravail(); window.scrollTo(0,0); }));
+    $$('.chap-pills .pill', root).forEach(b => b.addEventListener('click', () => { state.subTab = b.dataset.sub; renderTravail(); }));
     $$('[data-go]', root).forEach(b => b.addEventListener('click', () => { state.chapterId = b.dataset.go; state.subTab = 'cours'; renderTravail(); window.scrollTo(0,0); }));
     try { CX.renderTab($('#cxpanel'), u, ch, state.subTab); }
     catch (e) { console.error(e); $('#cxpanel').innerHTML = '<p class="muted">Cet onglet n’a pas pu s’afficher.</p>'; }
   }
 
-  /* ---------- Outils ---------- */
-  const OUTILS = [['planning','Planning'],['revision','Révision du jour'],['blanc','Examen blanc'],['labo','Labo de calcul'],['coder','Coder une réponse ECA'],['atelier','Atelier Excel et VBA'],['progres','Progrès']];
-  state.outil = 'planning'; state.outilArg = '';
-  function openOutil(name, arg){ state.outil = name; state.outilArg = arg || ''; selectTab('outils'); window.scrollTo(0,0); }
-  async function renderOutils(){
-    const root = $('#tab-outils');
-    if (!window.CX){ root.innerHTML = '<p class="muted">Chargement…</p>'; return; }
-    CX.stopAll(); CX.init();
-    root.innerHTML = `
-      <div class="pills tool-pills" role="tablist" aria-label="Outils">
-        ${OUTILS.map(([k,l]) => `<button class="pill" role="tab" type="button" data-o="${k}" aria-selected="${state.outil === k}">${l}</button>`).join('')}
-      </div>
-      <div class="cx cx-panel${state.outil === 'atelier' ? ' c-if1b' : (state.outil === 'blanc' && state.outilArg ? ' c-' + state.outilArg : '')}" id="cxtool"><p class="muted">Chargement…</p></div>`;
-    $$('[data-o]', root).forEach(b => b.addEventListener('click', () => { state.outil = b.dataset.o; state.outilArg = ''; renderOutils(); }));
-    const v = $('#cxtool', root), o = state.outil, arg = state.outilArg;
-    try {
-      if (o === 'planning') await CX.viewPlanning(v);
-      else if (o === 'revision') await CX.viewReview(v);
-      else if (o === 'labo') CX.viewLabo(v);
-      else if (o === 'coder') CX.viewCoder(v);
-      else if (o === 'progres') await CX.viewProgress(v);
-      else if (o === 'atelier') { await CX.loadUE('if1b'); CX.Lab.view(v, arg); }
-      else if (o === 'blanc'){
-        if (!arg){
-          v.innerHTML = `<section class="band"><div class="wrap"><h1>Examen blanc</h1><p class="big read">Des sujets tirés au hasard dans tes annales, chronométrés comme le jour J. Choisis la matière :</p>
-            <div class="row">${CX.UES.filter(x => x.content).map(x => `<button class="btn c-${x.id}" type="button" data-u="${x.id}">${esc(x.code)}</button>`).join('')}</div></div></section>`;
-          $$('[data-u]', v).forEach(b => b.addEventListener('click', () => { state.outilArg = b.dataset.u; renderOutils(); }));
-        } else await CX.viewMock(v, CX.UE(arg));
+  /* ---------- Révision du jour, Labo, Examens ---------- */
+  state.revView = 'defi'; state.examView = 'blanc'; state.examU = null; state.examMode = 'gen';
+  function cxReady(root){ if (!window.CX){ root.innerHTML = '<p class="muted">Chargement…</p>'; return false; } CX.stopAll(); CX.init(); return true; }
+  function viewPills(list, cur, attr, label){ return `<div class="pills view-pills" role="tablist" aria-label="${label}">${list.map(([k,l]) => `<button class="pill" role="tab" type="button" ${attr}="${k}" aria-selected="${cur === k}">${l}</button>`).join('')}</div>`; }
+  async function renderRevision(){
+    const root = $('#tab-revision'); if (!cxReady(root)) return;
+    root.innerHTML = viewPills([['defi','Défi du jour'],['cartes','Cartes à revoir']], state.revView, 'data-rv', 'Révision du jour') + '<div class="cx cx-panel" id="rvpanel"><p class="muted">Chargement…</p></div>';
+    $$('[data-rv]', root).forEach(b => b.addEventListener('click', () => { state.revView = b.dataset.rv; renderRevision(); }));
+    const v = $('#rvpanel', root);
+    try { if (state.revView === 'cartes') await CX.viewReview(v); else await CX.viewDaily(v); }
+    catch (e) { console.error(e); v.innerHTML = '<p class="muted">La révision n’a pas pu s’afficher. Recharge la page.</p>'; }
+  }
+  function renderLabo(){
+    const root = $('#tab-labo'); if (!cxReady(root)) return;
+    root.innerHTML = '<div class="cx cx-panel" id="labopanel"></div>';
+    try { CX.viewLaboQG($('#labopanel', root)); } catch (e) { console.error(e); }
+  }
+  function openExam(uid, mode){ state.examView = 'blanc'; state.examU = uid || null; state.examMode = mode || 'gen'; selectTab('examens'); window.scrollTo(0,0); }
+  async function renderExamens(){
+    const root = $('#tab-examens'); if (!cxReady(root)) return;
+    let html = viewPills([['blanc','Examen blanc'],['coder','Coder une réponse ECA']], state.examView, 'data-ev', 'Examens');
+    if (state.examView === 'blanc'){
+      const list = CX.UES.filter(x => x.content);
+      if (!state.examU){
+        html += `<div class="sec-head"><h2>Examen blanc</h2><p class="muted">Choisis une matière : le site génère un sujet neuf à partir des questions de cours, des exercices et des annales, chronométré comme le jour J. Tu peux aussi tirer un sujet d’annales.</p></div>
+          <div class="exam-pick">${list.map(x => { const s = SUBJECTS.find(k => OLD[k.id] === x.id); return `<button class="exam-card" type="button" data-eu="${x.id}" style="--subj:var(--s-${s ? s.color : 'maths'})">
+            <span class="exam-card-top"><b>${esc(s ? s.name : x.code)}</b>${s ? `<span class="jchip">${jLabel(daysLeft(s))}</span>` : ''}</span>
+            <span class="exam-card-go">Générer un sujet →</span></button>`; }).join('')}</div>`;
+      } else {
+        const s = SUBJECTS.find(k => OLD[k.id] === state.examU);
+        html += `<div class="exam-bar" style="--subj:var(--s-${s ? s.color : 'maths'})">
+          <button class="nav-big exit" type="button" id="exam-back" aria-label="Changer de matière">${ICON_X}<span>Matières</span></button>
+          <div class="seg" role="group" aria-label="Type d’examen blanc">
+            <button type="button" class="${state.examMode === 'gen' ? 'on' : ''}" data-em="gen">Sujet généré</button>
+            <button type="button" class="${state.examMode === 'mock' ? 'on' : ''}" data-em="mock">Tirage d’annales</button>
+          </div></div>
+          <div class="cx cx-panel c-${state.examU}" id="exampanel"><p class="muted">Chargement…</p></div>`;
       }
-    } catch (e) { console.error(e); v.innerHTML = '<p class="muted">Cet outil n’a pas pu s’afficher. Recharge la page.</p>'; }
+    } else html += '<div class="cx cx-panel" id="exampanel"></div>';
+    root.innerHTML = html;
+    $$('[data-ev]', root).forEach(b => b.addEventListener('click', () => { state.examView = b.dataset.ev; renderExamens(); }));
+    $$('[data-eu]', root).forEach(b => b.addEventListener('click', () => { state.examU = b.dataset.eu; state.examMode = 'gen'; renderExamens(); window.scrollTo(0,0); }));
+    $$('[data-em]', root).forEach(b => b.addEventListener('click', () => { state.examMode = b.dataset.em; renderExamens(); }));
+    const back = $('#exam-back', root); if (back) back.addEventListener('click', () => { state.examU = null; renderExamens(); });
+    const v = $('#exampanel', root); if (!v) return;
+    try {
+      if (state.examView === 'coder') CX.viewCoder(v);
+      else if (state.examMode === 'mock') await CX.viewMock(v, CX.UE(state.examU));
+      else await CX.viewExamGen(v, CX.UE(state.examU));
+    } catch (e) { console.error(e); v.innerHTML = '<p class="muted">L’examen n’a pas pu s’afficher. Recharge la page.</p>'; }
   }
 
   /* liens internes du cahier (#planning, #mt1d-c1-quiz…) */
   function handleOldHash(h){
     h = decodeURIComponent(String(h || '').replace(/^#/, ''));
     if (!h) return false;
-    const tools = { planning:'planning', revision:'revision', progres:'progres', coder:'coder', labo:'labo' };
-    if (tools[h]){ openOutil(tools[h]); return true; }
+    if (h === 'planning'){ state.joursView = 'plan'; selectTab('jours'); return true; }
+    if (h === 'revision'){ selectTab('revision'); return true; }
+    if (h === 'labo'){ selectTab('labo'); return true; }
+    if (h === 'progres'){ selectTab('motivation'); setTimeout(() => { const el = $('#moti-prog'); if (el) el.scrollIntoView({ behavior:'smooth' }); }, 400); return true; }
+    if (h === 'coder'){ state.examView = 'coder'; selectTab('examens'); return true; }
     if (h === 'minuteur'){ selectTab('pomodoro'); return true; }
     if (h === 'accueil'){ state.subject = null; state.chapterId = null; selectTab('travail'); return true; }
-    if (h.startsWith('polys')){ toast('Les polycopiés PDF ne sont pas encore sur le site.'); return true; }
-    if (h === 'if1b-lab' || h.startsWith('if1b-lab-')){ openOutil('atelier', h.slice(9)); return true; }
+    if (h === 'polys' || h.startsWith('polys-')){ const uid = h.slice(6); state.subject = NEW[uid] || state.subject || null; state.chapterId = null; state.atelier = false; state.library = true; selectTab('travail'); window.scrollTo(0,0); return true; }
+    if (h === 'if1b-lab' || h.startsWith('if1b-lab-')){ state.subject = 'if'; state.chapterId = null; state.atelier = true; state.atelierSub = h.slice(9); selectTab('travail'); window.scrollTo(0,0); return true; }
     const [uid, cid, tab] = h.split('-');
     if (NEW[uid]){
-      if (cid === 'blanc'){ openOutil('blanc', uid); return true; }
-      state.subject = NEW[uid]; state.chapterId = cid || null; state.subTab = tab || 'cours';
+      if (cid === 'blanc'){ openExam(uid, 'gen'); return true; }
+      state.subject = NEW[uid]; state.chapterId = cid || null; state.subTab = tab || 'cours'; state.library = false; state.atelier = false;
       selectTab('travail'); window.scrollTo(0,0); return true;
     }
     return false;
@@ -1411,25 +1532,12 @@ details.demo summary{cursor:pointer;font-weight:700}
     if (handleOldHash(location.hash)) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
   });
 
-  /* pages du polycopié : les PDF ne sont pas sur le site */
-  document.addEventListener('click', e => {
-    const p = e.target.closest && e.target.closest('.cx [data-pdf], .cx [data-dl]');
-    if (!p) return;
-    e.preventDefault(); e.stopPropagation();
-    const where = (p.getAttribute('title') || '').replace(/^Ouvrir l’énoncé : /, '').replace(/ : télécharger$/, '');
-    toast('PDF pas encore sur le site · ' + (where || 'page ' + (p.dataset.page || '?')) + ' de ton polycopié');
-  }, true);
-
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') $$('.lightbox').forEach(x => x.remove()); });
-  /* agrandir une figure */
-  document.addEventListener('click', e => {
-    const z = e.target.closest('[data-zoom]');
-    if (z){ const o = document.createElement('div'); o.className = 'lightbox'; o.innerHTML = '<img alt="" src="' + esc(z.dataset.zoom) + '"><button class="btn" type="button">Fermer</button>'; o.addEventListener('click', () => o.remove()); document.body.appendChild(o); }
-  });
+  /* les PDF (data-pdf) et les figures (data-zoom) s’ouvrent dans le lecteur intégré du cahier (CX.init) */
 
   /* ---------- Calendrier ---------- */
-  function renderCalendar(){
-    const root = $('#tab-calendrier');
+  function renderCalendar(root){
+    root = root || $('#jours-view');
+    if (!root) return;
     if (!state.calMonth){ const f = parseDate(byExam()[0].exam.date); state.calMonth = new Date(f.getFullYear(), f.getMonth(), 1); }
     const m = state.calMonth, y = m.getFullYear(), mo = m.getMonth();
     const firstDow = (new Date(y, mo, 1).getDay() + 6) % 7;
@@ -1482,9 +1590,23 @@ details.demo summary{cursor:pointer;font-weight:700}
     }
     return { totals, today };
   }
+  state.joursView = 'count';
   function renderJours(){
     const root = $('#tab-jours');
-    if (!root.dataset.built){
+    root.innerHTML = viewPills([['count','Compte à rebours'],['cal','Calendrier'],['plan','Planning de révision']], state.joursView, 'data-jv', 'Jours restants') + '<div id="jours-view"></div>';
+    $$('[data-jv]', root).forEach(b => b.addEventListener('click', () => { state.joursView = b.dataset.jv; renderJours(); }));
+    const v = $('#jours-view', root);
+    if (state.joursView === 'cal') return renderCalendar(v);
+    if (state.joursView === 'plan'){
+      v.className = 'cx cx-panel';
+      if (!window.CX){ v.innerHTML = '<p class="muted">Chargement…</p>'; return; }
+      CX.init(); CX.viewPlanning(v).catch(e => { console.error(e); v.innerHTML = '<p class="muted">Le planning n’a pas pu s’afficher.</p>'; });
+      return;
+    }
+    renderCountdown(v);
+  }
+  function renderCountdown(root){
+    {
       root.innerHTML = `
         <div id="jours-hero"></div>
         <div class="jours-grid">
@@ -1504,7 +1626,6 @@ details.demo summary{cursor:pointer;font-weight:700}
             <p class="note">Plus une matière te pose problème, plus elle reçoit de temps. Une matière sort du programme le jour de son examen.</p>
           </section>
         </div>`;
-      root.dataset.built = '1';
       $('#hours-per-day').addEventListener('input', e => { const v = parseFloat(e.target.value); if (v >= 0.5 && v <= 16){ state.hoursPerDay = v; fillJours(); } });
       $('#edit-level').addEventListener('click', () => { state.levelFrom = 'app'; renderLevelForm(); show('level'); });
     }
@@ -1663,7 +1784,9 @@ details.demo summary{cursor:pointer;font-weight:700}
         </section>
       </div>
       ${groupHTML(all)}
-      ${badgesHTML()}`;
+      ${badgesHTML()}
+      <section class="box moti-prog-box"><div class="badges-head"><h3>Ta progression</h3></div><div class="cx" id="moti-prog"><p class="muted">Chargement…</p></div></section>`;
+    if (window.CX){ CX.init(); CX.viewProgress($('#moti-prog')).catch(e => console.error(e)); }
     $$('.shop-cats .pill', root).forEach(b => b.addEventListener('click', () => { state.shopCat = b.dataset.cat; renderMotivation(); }));
     $$('.gift', root).forEach(b => b.addEventListener('click', () => {
       const id = b.dataset.id, slot = b.dataset.slot;
