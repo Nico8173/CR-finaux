@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="lib/cahier.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
 /* Layout : cahier à petits carreaux. En-tête collant (marque, points, 5 onglets), contenu sur 1080px max.
@@ -30,7 +31,7 @@
   --bad:#B3202D; --bad-bg:#FBE4E6;
   --s-maths:#3D6BFF; --s-physique:#FF6B1A; --s-chimie:#0FA37A; --s-biologie:#E0408E; --s-pm:#8B5CF6; --s-if:#0EA5E9; --s-ge0:#D97706;
   --edge:#1E1640; --shadow:#1E1640;
-  --c-travail:#5B8CFF; --c-cal:#FF8A3D; --c-jours:#FFD93D; --c-moti:#FF6FAE; --c-pomo:#2ED3A0; --c-msg:#B18CFF; --tc-ink:#1E1640;
+  --c-travail:#5B8CFF; --c-cal:#FF8A3D; --c-jours:#FFD93D; --c-moti:#FF6FAE; --c-pomo:#2ED3A0; --c-msg:#B18CFF; --c-outils:#4FD1E8; --tc-ink:#1E1640;
   --av1:#7C8CFF; --av2:#FF9F6E; --av3:#3FBF9B; --av4:#EE79BB;
   --av-line:#151935; --av-shine:#FFFFFF; --av-cheek:rgba(255,90,120,.35);
   --item-cap:#2D46E0; --item-scarf:#E2453C; --item-gold:#F2B705;
@@ -377,6 +378,7 @@ input:focus-visible{outline:2px solid var(--pen);outline-offset:1px}
 .tabs{gap:6px;padding-block:4px 10px}
 .tab{border:2px solid transparent;border-radius:12px;padding:7px 14px;font-family:var(--font-display);font-size:1rem;font-weight:600}
 .tab[data-tab="travail"]{--tc:var(--c-travail)}
+.tab[data-tab="outils"]{--tc:var(--c-outils)}
 .tab[data-tab="calendrier"]{--tc:var(--c-cal)}
 .tab[data-tab="jours"]{--tc:var(--c-jours)}
 .tab[data-tab="motivation"]{--tc:var(--c-moti)}
@@ -553,6 +555,11 @@ details.demo summary{cursor:pointer;font-weight:700}
 .cahier-chip{justify-self:start;font-size:.85rem;font-weight:700;color:var(--pen);text-decoration:none;border-bottom:2px dashed currentColor}
 .subj-intro{margin:0 0 12px}
 
+.cx-panel{margin-top:6px;min-width:0}
+.tool-pills{margin-bottom:18px}
+.aap-box{margin:0 0 14px}
+.cx .modal{z-index:40}
+
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
@@ -618,6 +625,7 @@ details.demo summary{cursor:pointer;font-weight:700}
     <nav class="wrap tabs-wrap" aria-label="Sections du site">
       <div class="tabs" role="tablist">
         <button class="tab" role="tab" id="tabbtn-travail" aria-controls="tab-travail" data-tab="travail">Travail</button>
+        <button class="tab" role="tab" id="tabbtn-outils" aria-controls="tab-outils" data-tab="outils">Outils</button>
         <button class="tab" role="tab" id="tabbtn-calendrier" aria-controls="tab-calendrier" data-tab="calendrier">Calendrier</button>
         <button class="tab" role="tab" id="tabbtn-jours" aria-controls="tab-jours" data-tab="jours">Jours restants <span class="jchip" id="tab-j"></span></button>
         <button class="tab" role="tab" id="tabbtn-motivation" aria-controls="tab-motivation" data-tab="motivation">Motivation</button>
@@ -631,6 +639,8 @@ details.demo summary{cursor:pointer;font-weight:700}
     <p class="demo-note">Mode démo : n’importe quel code ouvre le site et ta progression reste sur cet appareil.</p>
 
     <section id="tab-travail" role="tabpanel" aria-labelledby="tabbtn-travail" hidden></section>
+
+    <section id="tab-outils" role="tabpanel" aria-labelledby="tabbtn-outils" hidden></section>
 
     <section id="tab-calendrier" role="tabpanel" aria-labelledby="tabbtn-calendrier" hidden></section>
 
@@ -690,9 +700,11 @@ details.demo summary{cursor:pointer;font-weight:700}
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="cx"><div class="modal" id="modal" hidden><div class="modal-card" role="dialog" aria-modal="true" aria-label="Fenêtre"><div id="modalBody"></div></div></div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="lib/cours-lib.js"></script>
+<script src="lib/cahier.js"></script>
 <script>
 (function(){
   const $ = (s, el) => (el || document).querySelector(s);
@@ -786,7 +798,7 @@ details.demo summary{cursor:pointer;font-weight:700}
   const state = {
     name:'Moi', points:180, hoursPerDay:5,
     levels:{ mt:4, ps:3, cm:2, pm:4, if:3, ge0:2 },
-    tab:'jours', subject:null, chapter:null, subTab:'cours', calMonth:null, levelFrom:'login',
+    tab:'jours', subject:null, chapterId:null, subTab:'cours', calMonth:null, levelFrom:'login',
     quizDone:{}, ccDone:{}, cardsSeen:{},
     equipped:{ tete:'cap', yeux:null, cou:null }, color:'av1'
   };
@@ -815,14 +827,14 @@ details.demo summary{cursor:pointer;font-weight:700}
     const t = $('#toast'); t.textContent = msg; t.classList.add('show');
     clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
   }
-  function addPoints(n, why){
+  function addPoints(n, why, silent){
     const before = state.points;
     state.points += n;
     $('#pts').textContent = state.points;
     const unlocked = allRewards().filter(it => before < it.unlock && state.points >= it.unlock);
     unlocked.forEach(it => state.fresh.add(it.id));
     const newTitle = TITLES.find(t => before < t.min && state.points >= t.min);
-    toast('+' + n + ' points · ' + why + (unlocked.length ? ' · Cadeau débloqué : ' + unlocked.map(u => u.name).join(', ') + ' !' : '') + (newTitle ? ' · Nouveau titre : ' + newTitle.name : ''));
+    if (!silent || unlocked.length || newTitle) toast('+' + n + ' points · ' + why + (unlocked.length ? ' · Cadeau débloqué : ' + unlocked.map(u => u.name).join(', ') + ' !' : '') + (newTitle ? ' · Nouveau titre : ' + newTitle.name : ''));
     saveProfile({ points:state.points });
     if (state.tab === 'motivation') renderMotivation();
   }
@@ -893,6 +905,7 @@ details.demo summary{cursor:pointer;font-weight:700}
     if (d.color) state.color = d.color;
     state.lastSeen = d.lastSeen || 0;
     state.prog = d.prog || {};
+    if (d.cahier && window.CX){ try { CX.setState(JSON.parse(d.cahier)); } catch (e) { console.error(e); } }
     state.messages = []; state.players = [];
     if (!d.name) saveProfile({ name:state.name, points:state.points });
     startLive();
@@ -955,7 +968,7 @@ details.demo summary{cursor:pointer;font-weight:700}
   });
 
   /* ---------- Onglets ---------- */
-  const TABS = ['travail','calendrier','jours','motivation','pomodoro','messages'];
+  const TABS = ['travail','outils','calendrier','jours','motivation','pomodoro','messages'];
   function selectTab(t){
     state.tab = t;
     TABS.forEach(k => {
@@ -967,7 +980,9 @@ details.demo summary{cursor:pointer;font-weight:700}
     });
     const first = byExam().find(s => daysLeft(s) >= 0);
     $('#tab-j').textContent = first ? jLabel(daysLeft(first)) : '';
+    if (window.CX && t !== 'travail' && t !== 'outils') CX.stopAll();
     if (t === 'travail') renderTravail();
+    if (t === 'outils') renderOutils();
     if (t === 'calendrier') renderCalendar();
     if (t === 'jours') renderJours();
     if (t === 'motivation') renderMotivation();
@@ -982,367 +997,178 @@ details.demo summary{cursor:pointer;font-weight:700}
     selectTab(n); $('#tabbtn-' + n).focus();
   });
 
-  /* ---------- Travail : cours, exercices, vidéos, quiz, flashcards, anciens CC ---------- */
-  const DATA = {};
-  async function loadData(file){
-    if (DATA[file]) return DATA[file];
-    const r = await fetch('data/' + file + '.json');
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    const d = await r.json();
-    d.chapters.forEach(c => {
-      c.warmup = c.exorappels || c.warmup || [];
-      ['exos','annales','quiz','flash','videos','liens','objectifs'].forEach(k => { c[k] = c[k] || []; });
-      c.annalesNote = c.annalesNote || ''; c.short = c.short || ''; c.rappels = c.rappels || ''; c.cours = c.cours || '';
-    });
-    return (DATA[file] = d);
-  }
-  const SUBTABS = [['cours','Cours'],['exos','Exercices'],['videos','Vidéos'],['quiz','Quiz'],['cartes','Flashcards'],['cc','Anciens CC']];
-  const md = s => (window.CL ? CL.md(s || '') : '<p>' + esc(s || '') + '</p>');
-  const mdInline = s => md(s).replace(/^<p>([\s\S]*)<\/p>$/, '$1');
-
-  /* progression : une clé par question réussie, flashcard vue, grille ECA juste ou exercice réussi */
-  function progLoad(){ try { return JSON.parse(localStorage.getItem('qg-prog') || '{}') || {}; } catch (e) { return {}; } }
-  state.prog = progLoad();
-  let progTimer;
-  function progSave(){
-    clearTimeout(progTimer);
-    progTimer = setTimeout(() => {
-      if (fb.on && state.uid) saveProfile({ prog:state.prog });
-      else { try { localStorage.setItem('qg-prog', JSON.stringify(state.prog)); } catch (e) {} }
-    }, 800);
-  }
-  function award(key, n, why){
-    if (state.prog[key]) return false;
-    state.prog[key] = 1; progSave(); addPoints(n, why); return true;
-  }
-  const exoList = ch => [...ch.warmup, ...ch.exos, ...ch.annales];
-  function chapKeys(s, ch){
-    const p = s.id + ':' + ch.id + ':', k = [];
-    ch.quiz.forEach((q,i) => k.push(p + 'q' + i));
-    ch.flash.forEach((f,i) => k.push(p + 'f' + i));
-    exoList(ch).forEach(e => { if (e.eca && e.eca.length) e.eca.forEach((x,j) => k.push(p + e.id + ':' + j)); else k.push(p + e.id + ':fait'); });
-    return k;
-  }
-  const chapPct = (s, ch) => { const k = chapKeys(s, ch); return k.length ? Math.round(k.filter(x => state.prog[x]).length / k.length * 100) : 0; };
-  const doneIn = s => Object.keys(state.prog).filter(k => k.startsWith(s.id + ':')).length;
-
-  /* lecture à voix haute (voix de l'appareil) */
-  const TTS = { playing:false, paused:false };
-  function pickVoice(){
-    try {
-      const v = speechSynthesis.getVoices().filter(x => /^fr/i.test(x.lang));
-      const score = x => (/natural|neural|online|premium|enhanced|google|amélie|thomas|denise|henri|vivienne|eloise/i.test(x.name) ? 0 : 1) + (/fr-FR/i.test(x.lang) ? 0 : .5);
-      return v.sort((a,b) => score(a) - score(b))[0];
-    } catch (e) { return null; }
-  }
-  function stopSpeak(){ TTS.playing = false; TTS.paused = false; try { speechSynthesis.cancel(); } catch (e) {} }
-  function speak(text, rate, onEnd){
-    stopSpeak();
-    if (!('speechSynthesis' in window)) { toast('La lecture à voix haute n’est pas disponible sur cet appareil.'); return; }
-    const parts = CL.toSentences(text, 200); let i = 0; const v = pickVoice();
-    const next = () => {
-      if (!TTS.playing) return;
-      if (i >= parts.length){ TTS.playing = false; onEnd && onEnd(); return; }
-      const u = new SpeechSynthesisUtterance(parts[i++]);
-      if (v) u.voice = v; u.lang = v ? v.lang : 'fr-FR'; u.rate = rate;
-      u.onend = () => setTimeout(next, 120); u.onerror = () => next();
-      speechSynthesis.speak(u);
-    };
-    TTS.playing = true; next();
-  }
+  /* ---------- Travail et Outils : ton cahier des finaux, intégré au QG ---------- */
+  const OLD = { mt:'mt1d', ps:'ps1b', pm:'pm1b', if:'if1b', cm:'cm1b', ge0:'ge00' };
+  const NEW = Object.fromEntries(Object.entries(OLD).map(([a,b]) => [b,a]));
+  let cxTimer;
+  window.QGcx = {
+    rerender(){ if (state.tab === 'travail') renderTravail(); else if (state.tab === 'outils') renderOutils(); },
+    onSave(s){
+      if (!fb.on || !state.uid) return;
+      clearTimeout(cxTimer);
+      cxTimer = setTimeout(() => { try { saveProfile({ cahier: JSON.stringify(Object.assign({}, s, { chat: [] })) }); } catch (e) { console.error(e); } }, 2500);
+    },
+    onPoints(n, why){ addPoints(n, why, true); }
+  };
+  const cxMd = s => (window.CX ? CX.md(s || '') : esc(s || ''));
+  const pctTxt = x => Math.round((x || 0) * 100) + ' %';
 
   function renderTravail(){
-    stopSpeak();
     const root = $('#tab-travail');
+    if (!window.CX){ root.innerHTML = '<p class="muted">Chargement des cours…</p>'; return; }
+    CX.stopAll(); CX.init();
     if (!state.subject) return renderSubjects(root);
     const s = SUBJECTS.find(x => x.id === state.subject);
-    if (!s.data){
-      root.innerHTML = subjHead(s, true) + `<div class="box empty"><h3>Le cours de ${esc(s.name)} n’est pas encore là</h3><p class="muted">Envoie-moi ton support (poly, diapos, anciens CC) et je remplis cette matière comme les autres : cours, exercices corrigés, vidéos, quiz et flashcards.</p></div>`;
+    const u = CX.UE(OLD[s.id]);
+    if (!u || !u.content){
+      root.innerHTML = subjHead(s) + `<div class="box empty"><h3>Le cours de ${esc(s.name)} n’est pas encore là</h3><p class="muted">Envoie-moi ton support (poly, diapos, anciens CC) et je remplis cette matière comme les autres.</p></div>`;
       bindBack(root); return;
     }
-    if (!DATA[s.data]){
-      root.innerHTML = subjHead(s, true) + '<p class="muted">Chargement du cours…</p>';
-      bindBack(root);
-      loadData(s.data).then(() => { if (state.tab === 'travail' && state.subject === s.id) renderTravail(); })
-        .catch(() => { root.innerHTML = subjHead(s, true) + '<div class="box"><p>Le cours n’a pas pu être chargé. Vérifie ta connexion puis recharge la page.</p></div>'; bindBack(root); });
+    if (!CX.DATA[u.id]){
+      root.innerHTML = subjHead(s) + '<p class="muted">Chargement du cours…</p>'; bindBack(root);
+      CX.loadUE(u.id).then(() => { if (state.tab === 'travail' && state.subject === s.id) renderTravail(); })
+        .catch(() => { root.innerHTML = subjHead(s) + '<div class="box"><p>Le cours n’a pas pu être chargé. Vérifie ta connexion puis recharge la page.</p></div>'; bindBack(root); });
       return;
     }
-    const D = DATA[s.data];
-    if (state.chapter == null) return renderChapters(root, s, D);
-    renderChapter(root, s, D, D.chapters[state.chapter]);
+    const D = CX.DATA[u.id];
+    const ch = state.chapterId ? (D.chapters.find(c => c.id === state.chapterId) || (D.all || []).find(c => c.id === state.chapterId)) : null;
+    if (!ch) return renderChapters(root, s, u, D);
+    renderChapter(root, s, u, D, ch);
   }
 
   function renderSubjects(root){
     root.innerHTML = `
-      <div class="sec-head"><h2>Matières</h2><p class="muted">Choisis une matière, puis un chapitre : cours, exercices corrigés, vidéos, quiz, flashcards et anciens CC.</p></div>
+      <div class="sec-head"><h2>Matières</h2><p class="muted">Choisis une matière, puis un chapitre : rappels, cours, cours audio, vidéo, flashcards, quiz, exercices corrigés et annales. Le planning, la révision du jour, les examens blancs, le labo de calcul, le codage ECA et l’atelier Excel et VBA sont dans l’onglet <b>Outils</b>.</p></div>
       <div class="subj-grid">${SUBJECTS.map(s => {
-        const d = parseDate(s.exam.date); const n = doneIn(s);
+        const d = parseDate(s.exam.date); const u = CX.UE(OLD[s.id]);
+        const pr = u && u.content ? CX.ueProgress(u) : 0;
         return `<button class="subj-card" type="button" data-id="${s.id}" style="--subj:var(--s-${s.color})">
           <span class="subj-top"><span class="subj-name"><span class="dot"></span>${s.name}</span><span class="jchip">${jLabel(daysLeft(s))}</span></span>
           <span class="subj-meta">Examen ${fmtDay(d)}${s.exam.start ? ' · ' + fmtRange(s.exam) : ''}</span>
-          <span class="subj-foot"><span class="mini">${s.data ? s.nch + ' chapitres' : 'Cours à venir'}</span>${n ? `<span class="mini">${n} réussis</span>` : ''}<span class="mini lvl">${levelLabel(state.levels[s.id])}</span></span>
-        </button>`; }).join('')}</div>
-      <section class="cahier-box">
-        <div class="cahier-txt">
-          <h3>Le cahier complet</h3>
-          <p class="muted">Tout ton fichier de révision, en entier : le plan de métro, le planning jour par jour, la révision du jour (répétition espacée), les examens blancs chronométrés, l’atelier Excel et VBA de l’IF, le labo de calcul, l’entraînement au codage ECA, la feuille blanche, le cours en audio et en vidéo animée, la liste de tous les exercices des TD et des annales avec leur texte d’origine.</p>
-          <p class="note">Dans le cahier, ta progression reste sur cet appareil. Les polycopiés PDF s’afficheront dès qu’ils seront ajoutés au dossier « polys » du site.</p>
-        </div>
-        <div class="cahier-links">
-          <a class="btn" href="cahier.html#accueil">Ouvrir le cahier</a>
-          <a class="btn ghost sm" href="cahier.html#planning">Planning</a>
-          <a class="btn ghost sm" href="cahier.html#revision">Révision du jour</a>
-          <a class="btn ghost sm" href="cahier.html#coder">Coder une réponse ECA</a>
-          <a class="btn ghost sm" href="cahier.html#labo">Labo de calcul</a>
-          <a class="btn ghost sm" href="cahier.html#if1b-lab">Atelier Excel et VBA</a>
-          <a class="btn ghost sm" href="cahier.html#progres">Progrès</a>
-          <a class="btn ghost sm" href="cahier.html#polys">Polycopiés</a>
-        </div>
-      </section>`;
-    $$('.subj-card', root).forEach(b => b.addEventListener('click', () => { state.subject = b.dataset.id; state.chapter = null; renderTravail(); window.scrollTo(0,0); }));
+          <span class="subj-foot"><span class="mini">${u && u.content ? (s.nch + ' chapitres' + (CX.DATA[u.id] ? ' · ' + pctTxt(pr) : '')) : 'Cours à venir'}</span><span class="mini lvl">${levelLabel(state.levels[s.id])}</span></span>
+        </button>`; }).join('')}</div>`;
+    $$('.subj-card', root).forEach(b => b.addEventListener('click', () => { state.subject = b.dataset.id; state.chapterId = null; renderTravail(); window.scrollTo(0,0); }));
   }
-  function subjHead(s, withBack){
+  function subjHead(s){
     const d = parseDate(s.exam.date);
     return `<div class="subj-head" style="--subj:var(--s-${s.color})">
-      ${withBack ? '<button class="back-link" type="button" id="back-btn">← Toutes les matières</button>' : ''}
+      <button class="back-link" type="button" id="back-btn">← Toutes les matières</button>
       <div class="subj-title"><span class="dot"></span><h2>${s.name}</h2><span class="jchip">${jLabel(daysLeft(s))}</span></div>
       <p class="muted">Examen ${fmtLong(d)}${s.exam.start ? ', ' + fmtRange(s.exam) : ''} · ${s.exam.room}</p>
     </div>`;
   }
-  function bindBack(root){ const b = $('#back-btn', root); if (b) b.addEventListener('click', () => { state.subject = null; state.chapter = null; renderTravail(); window.scrollTo(0,0); }); }
+  function bindBack(root){ const b = $('#back-btn', root); if (b) b.addEventListener('click', () => { state.subject = null; state.chapterId = null; renderTravail(); window.scrollTo(0,0); }); }
 
-  function renderChapters(root, s, D){
-    root.innerHTML = subjHead(s, true) + `
-      <p class="muted chap-intro">${esc(D.title)} · ${D.chapters.length} chapitres. Chaque bonne réponse fait avancer ta barre et te rapporte des points.</p>
-      ${D.intro ? `<details class="rappels subj-intro"><summary>À propos de cette matière et de son examen</summary><div class="prose">${md(D.intro)}</div></details>` : ''}
+  function renderChapters(root, s, u, D){
+    const pr = CX.ueProgress(u);
+    root.innerHTML = subjHead(s) + `
+      <div class="chap-prog"><span class="bar-track"><span class="bar-fill" style="width:${Math.round(pr*100)}%;background:var(--s-${s.color})"></span></span><span class="chap-pct">${pctTxt(pr)} des onglets terminés</span></div>
+      ${D.intro ? `<details class="rappels subj-intro"><summary>À propos de cette matière et de son examen</summary><div class="cx"><div class="md read">${cxMd(D.intro)}</div></div></details>` : ''}
+      ${D.aaps ? `<div class="cx aap-box">${CX.aapPickerHTML(D)}</div>` : ''}
       <div class="cahier-links">
-        <a class="btn ghost sm" href="cahier.html#${esc(D.id)}-blanc">Examen blanc chronométré</a>
-        <a class="btn ghost sm" href="cahier.html#${esc(D.id)}">Cette matière dans le cahier complet</a>
-        ${D.id === 'if1b' ? '<a class="btn ghost sm" href="cahier.html#if1b-lab">Atelier Excel et VBA</a>' : ''}
+        <button class="btn ghost sm" type="button" data-mock>Examen blanc chronométré</button>
+        ${u.id === 'if1b' ? '<button class="btn ghost sm" type="button" data-lab>Atelier Excel et VBA</button>' : ''}
       </div>
-      <div class="chap-list" style="--subj:var(--s-${s.color})">${D.chapters.map((ch,i) => {
-        const pct = chapPct(s, ch);
-        return `<button class="chap" type="button" data-c="${i}">
+      <div class="chap-list" style="--subj:var(--s-${s.color})">${D.chapters.map(ch => {
+        const pct = Math.round(CX.chapProgress(u.id, ch) * 100);
+        return `<button class="chap" type="button" data-c="${esc(ch.id)}">
           <span class="chap-num">${esc(ch.num)}</span>
           <span class="chap-body">
             <span class="chap-title">${esc(ch.title)}</span>
             ${ch.short ? `<span class="chap-short">${esc(ch.short)}</span>` : ''}
-            <span class="chap-meta">${ch.exos.length + ch.warmup.length} exercices · ${ch.quiz.length} questions · ${ch.flash.length} flashcards${ch.annales.length ? ' · ' + ch.annales.length + ' de CC' : ''}</span>
+            <span class="chap-meta">${(ch.exos || []).length + (ch.exorappels || []).length} exercices · ${(ch.quiz || []).length} questions · ${(ch.flash || []).length} flashcards${(ch.annales || []).length ? ' · ' + ch.annales.length + ' d’annales' : ''}</span>
             <span class="bar-track"><span class="bar-fill" style="width:${pct}%"></span></span>
-            <span class="chap-pct">${pct} % réussi</span>
+            <span class="chap-pct">${pct} % des onglets terminés</span>
           </span>
         </button>`; }).join('')}</div>`;
     bindBack(root);
-    $$('.chap', root).forEach(b => b.addEventListener('click', () => { state.chapter = +b.dataset.c; state.subTab = 'cours'; renderTravail(); window.scrollTo(0,0); }));
+    const aap = $('.aap-box', root); if (aap) CX.bindAapPicker(aap, u);
+    $('[data-mock]', root).addEventListener('click', () => openOutil('blanc', u.id));
+    const lab = $('[data-lab]', root); if (lab) lab.addEventListener('click', () => openOutil('atelier', ''));
+    $$('.chap', root).forEach(b => b.addEventListener('click', () => { state.chapterId = b.dataset.c; state.subTab = 'cours'; renderTravail(); window.scrollTo(0,0); }));
   }
 
-  function renderChapter(root, s, D, ch){
-    const i = state.chapter, n = D.chapters.length;
-    const pct = chapPct(s, ch);
+  function chapTabs(u){ return CX.TABS.concat(u.id === 'if1b' ? [['atelier','Atelier']] : []); }
+  function renderChapter(root, s, u, D, ch){
+    const tabs = chapTabs(u);
+    if (!tabs.some(t => t[0] === state.subTab)) state.subTab = 'cours';
+    const list = D.chapters, i = list.indexOf(ch);
+    const pct = Math.round(CX.chapProgress(u.id, ch) * 100);
     root.innerHTML = `
       <div class="subj-head" style="--subj:var(--s-${s.color})">
         <button class="back-link" type="button" id="chap-back">← ${s.name} : tous les chapitres</button>
         <div class="subj-title"><span class="chap-num sm">${esc(ch.num)}</span><h2>${esc(ch.title)}</h2></div>
-        <div class="chap-prog"><span class="bar-track"><span class="bar-fill" style="width:${pct}%"></span></span><span class="chap-pct">${pct} % réussi</span></div>
-        <a class="cahier-chip" href="cahier.html#${esc(D.id)}-${esc(ch.id)}">Ce chapitre dans le cahier complet : audio, vidéo animée, feuille blanche, tous les exercices du TD →</a>
+        <div class="chap-prog"><span class="bar-track"><span class="bar-fill" style="width:${pct}%;background:var(--s-${s.color})"></span></span><span class="chap-pct">${pct} % des onglets terminés</span></div>
       </div>
       <div class="pills" role="tablist" aria-label="Contenu du chapitre">
-        ${SUBTABS.map(([k,l]) => `<button class="pill" role="tab" type="button" data-sub="${k}" aria-selected="${state.subTab === k}">${l}${badgeFor(ch,k)}</button>`).join('')}
+        ${tabs.map(([k,l]) => `<button class="pill" role="tab" type="button" data-sub="${k}" aria-selected="${state.subTab === k}">${l}${CX.Store.is(u.id + '/' + ch.id + '/' + k) ? ' ✓' : ''}</button>`).join('')}
       </div>
-      <div class="panel" id="subpanel" role="tabpanel" style="--subj:var(--s-${s.color})"></div>
+      <div class="cx c-${u.id} cx-panel" id="cxpanel"></div>
       <div class="chap-nav">
-        ${i > 0 ? `<button class="btn ghost" type="button" data-go="${i-1}">← ${esc(D.chapters[i-1].title)}</button>` : '<span></span>'}
-        ${i < n-1 ? `<button class="btn ghost" type="button" data-go="${i+1}">${esc(D.chapters[i+1].title)} →</button>` : ''}
+        ${i > 0 ? `<button class="btn ghost" type="button" data-go="${esc(list[i-1].id)}">← ${esc(list[i-1].title)}</button>` : '<span></span>'}
+        ${i >= 0 && i < list.length - 1 ? `<button class="btn ghost" type="button" data-go="${esc(list[i+1].id)}">${esc(list[i+1].title)} →</button>` : ''}
       </div>`;
-    $('#chap-back').addEventListener('click', () => { state.chapter = null; renderTravail(); window.scrollTo(0,0); });
+    $('#chap-back').addEventListener('click', () => { state.chapterId = null; renderTravail(); window.scrollTo(0,0); });
     $$('.pill', root).forEach(b => b.addEventListener('click', () => { state.subTab = b.dataset.sub; renderTravail(); }));
-    $$('[data-go]', root).forEach(b => b.addEventListener('click', () => { state.chapter = +b.dataset.go; state.subTab = 'cours'; renderTravail(); window.scrollTo(0,0); }));
-    renderSubPanel(s, ch);
-  }
-  function badgeFor(ch, k){
-    const c = { exos:ch.exos.length + ch.warmup.length, videos:ch.videos.length, quiz:ch.quiz.length, cartes:ch.flash.length, cc:ch.annales.length }[k];
-    return c ? ` <span class="pill-n">${c}</span>` : '';
+    $$('[data-go]', root).forEach(b => b.addEventListener('click', () => { state.chapterId = b.dataset.go; state.subTab = 'cours'; renderTravail(); window.scrollTo(0,0); }));
+    try { CX.renderTab($('#cxpanel'), u, ch, state.subTab); }
+    catch (e) { console.error(e); $('#cxpanel').innerHTML = '<p class="muted">Cet onglet n’a pas pu s’afficher.</p>'; }
   }
 
-  function renderSubPanel(s, ch){
-    const p = $('#subpanel'), t = state.subTab, key = s.id + ':' + ch.id + ':';
-    if (t === 'cours'){
-      p.innerHTML = `
-        ${ch.objectifs.length ? `<section class="objs"><h3>Ce qu’il faut savoir faire</h3><ul>${ch.objectifs.map(o => `<li>${mdInline(o)}</li>`).join('')}</ul></section>` : ''}
-        <div class="listen">
-          <button class="btn sm" type="button" id="tts-play">Écouter le cours</button>
-          <button class="btn ghost sm" type="button" id="tts-pause" hidden>Pause</button>
-          <button class="btn ghost sm" type="button" id="tts-stop" hidden>Arrêter</button>
-          <label class="tts-rate" for="tts-rate">Vitesse <select id="tts-rate"><option value="0.85">lente</option><option value="1" selected>normale</option><option value="1.2">rapide</option><option value="1.4">très rapide</option></select></label>
-          <span class="muted tts-note">Voix de ton appareil. Sur ordinateur, Edge a les voix françaises les plus naturelles.</span>
-        </div>
-        ${ch.rappels ? `<details class="rappels"><summary>Rappels de base avant de commencer</summary><div class="prose">${md(ch.rappels)}</div></details>` : ''}
-        <div class="prose">${md(ch.cours)}</div>
-        ${ch.liens.length ? `<section class="links-box"><h3>Pour aller plus loin</h3><ul>${ch.liens.map(l => `<li><a href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])}</a></li>`).join('')}</ul></section>` : ''}`;
-      const sync = () => { $('#tts-play').hidden = TTS.playing; $('#tts-pause').hidden = !TTS.playing; $('#tts-stop').hidden = !TTS.playing; $('#tts-pause').textContent = TTS.paused ? 'Reprendre' : 'Pause'; };
-      $('#tts-play').addEventListener('click', () => { speak(CL.speakable('Objectifs. ' + ch.objectifs.join('. ') + '.\n' + ch.cours), +$('#tts-rate').value, sync); sync(); });
-      $('#tts-pause').addEventListener('click', () => { try { if (TTS.paused){ speechSynthesis.resume(); TTS.paused = false; } else { speechSynthesis.pause(); TTS.paused = true; } } catch (e) {} sync(); });
-      $('#tts-stop').addEventListener('click', () => { stopSpeak(); sync(); });
-    }
-    else if (t === 'exos'){
-      p.innerHTML = (ch.warmup.length ? `<h3 class="part-h">Échauffement : les rappels utiles</h3>${ch.warmup.map(e => exoHTML(e, key)).join('')}` : '')
-        + `<h3 class="part-h">Exercices du chapitre</h3>` + (ch.exos.length ? ch.exos.map(e => exoHTML(e, key)).join('') : '<p class="muted">Pas d’exercice pour ce chapitre.</p>');
-    }
-    else if (t === 'cc'){
-      p.innerHTML = (ch.annalesNote ? `<div class="note-box prose">${md(ch.annalesNote)}</div>` : '')
-        + `<div class="note-box"><p><strong>Format ECA.</strong> Fais le calcul au brouillon, puis colorie une case par ligne : le signe, chaque chiffre (avec les zéros de tête), la virgule est déjà placée. <strong>Vérifier</strong> te dit si la machine accepterait ton codage. Chaque grille juste rapporte 15 points.</p></div>`
-        + (ch.annales.length ? ch.annales.map(e => exoHTML(e, key)).join('') : '<p class="muted">Pas de sujet d’ancien CC rattaché à ce chapitre.</p>');
-    }
-    else if (t === 'videos'){
-      p.innerHTML = `<div class="video-list">${ch.videos.map(v => {
-          const m = String(v[2]).match(/[?&]v=([\w-]{11})/);
-          return `<a class="video" href="${esc(v[2])}" target="_blank" rel="noopener">
-            <span class="thumb">${m ? `<img src="https://i.ytimg.com/vi/${m[1]}/mqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">` : ''}<span class="${m ? 'play' : 'doc-ic'}" aria-hidden="true"></span></span>
-            <span class="video-txt"><span class="video-title">${esc(v[0])}</span><span class="video-src">${esc(v[1])}${v[3] ? ' · ' + esc(v[3]) : ''}</span>${v[4] ? `<span class="video-note">${esc(v[4])}</span>` : ''}</span>
-          </a>`; }).join('')}</div>
-        <p class="note">Les vidéos s’ouvrent sur YouTube dans un nouvel onglet.</p>`;
-    }
-    else if (t === 'quiz'){
-      let score = 0, answered = 0;
-      p.innerHTML = `<div class="quiz-head"><span>Score : <b id="qz-score">0</b> / ${ch.quiz.length}</span><span class="muted">+5 points par bonne réponse du premier coup</span></div>`
-        + ch.quiz.map((q,i) => `<article class="box qz" data-i="${i}">
-            <p class="q-label">Question ${i+1}${state.prog[key + 'q' + i] ? ' · déjà réussie' : ''}</p>
-            <div class="prose">${md(q.q)}</div>
-            <div class="options">${q.opts.map((o,j) => `<button class="opt" type="button" data-j="${j}">${mdInline(o)}</button>`).join('')}</div>
-            <div class="qz-exp prose" hidden></div>
-          </article>`).join('');
-      p.addEventListener('click', e => {
-        const b = e.target.closest('.opt'); if (!b) return;
-        const art = b.closest('.qz'), i = +art.dataset.i, q = ch.quiz[i], j = +b.dataset.j;
-        if (art.dataset.done) return;
-        art.dataset.done = '1'; answered++;
-        const ok = q.ok.includes(j);
-        $$('.opt', art).forEach(x => { x.disabled = true; if (q.ok.includes(+x.dataset.j)) x.classList.add('ok'); });
-        if (!ok) b.classList.add('bad'); else score++;
-        $('#qz-score').textContent = score;
-        const ex = $('.qz-exp', art); ex.hidden = false;
-        ex.innerHTML = `<p class="${ok ? 'feedback ok' : 'feedback bad'}">${ok ? 'Bonne réponse !' : 'Raté.'}</p>${md(q.exp)}`;
-        if (ok) award(key + 'q' + i, 5, 'bonne réponse au quiz');
-        if (answered === ch.quiz.length) toast('Quiz terminé : ' + score + ' / ' + ch.quiz.length);
-      });
-    }
-    else if (t === 'cartes'){
-      const order = ch.flash.map((_,i) => i); let pos = 0, known = 0;
-      const draw = () => {
-        if (pos >= order.length){
-          p.innerHTML = `<div class="deck box"><h3>Paquet terminé</h3><p>${known} carte${known > 1 ? 's' : ''} sue${known > 1 ? 's' : ''} du premier coup sur ${ch.flash.length}.</p><button class="btn" type="button" id="fc-restart">Recommencer</button></div>`;
-          $('#fc-restart').addEventListener('click', () => { pos = 0; known = 0; order.splice(0, order.length, ...ch.flash.map((_,i) => i)); draw(); });
-          return;
-        }
-        const i = order[pos], [f, b] = ch.flash[i];
-        p.innerHTML = `<div class="deck">
-          <div class="deck-top"><span>Carte ${pos+1} / ${order.length}</span><span class="muted">Clique sur la carte pour la retourner</span></div>
-          <button class="flash big" type="button" aria-pressed="false" id="fc-card">
-            <span class="flash-inner"><span class="face"><span class="face-label">Question</span><span class="prose">${md(f)}</span></span><span class="face face-back"><span class="face-label">Réponse</span><span class="prose">${md(b)}</span></span></span>
-          </button>
-          <div class="deck-actions">
-            <button class="btn ghost" type="button" id="fc-again">À revoir</button>
-            <button class="btn" type="button" id="fc-know">Je savais</button>
-          </div>
-        </div>`;
-        $('#fc-card').addEventListener('click', e => {
-          const c = e.currentTarget; const on = c.getAttribute('aria-pressed') !== 'true';
-          c.setAttribute('aria-pressed', on ? 'true' : 'false');
-          if (on) award(key + 'f' + i, 1, 'flashcard révisée');
-        });
-        $('#fc-know').addEventListener('click', () => { known++; pos++; draw(); });
-        $('#fc-again').addEventListener('click', () => { order.push(i); pos++; draw(); });
-      };
-      draw();
-    }
-    if (t === 'exos' || t === 'cc') bindExos(p, ch, key);
-  }
-
-  function exoHTML(e, key){
-    const lvl = Math.max(1, Math.min(3, e.level || 1));
-    const hasEca = e.eca && e.eca.length;
-    const done = !hasEca && state.prog[key + e.id + ':fait'];
-    return `<article class="exo" data-exo="${esc(e.id)}">
-      <header><span class="lvl" title="Difficulté ${lvl} sur 3">${'●'.repeat(lvl)}${'○'.repeat(3-lvl)}</span><h4>${mdInline(e.title || '')}</h4>${e.src ? `<span class="src">${esc(e.src)}</span>` : ''}</header>
-      <div class="prose">${md(e.stmt)}</div>
-      ${hasEca ? e.eca.map((x,j) => ecaHTML(x, key + e.id + ':' + j)).join('') : ''}
-      <div class="exo-actions">
-        ${e.hints && e.hints.length ? `<button class="btn ghost sm" type="button" data-hint>Un indice (${e.hints.length})</button>` : ''}
-        <button class="btn ghost sm" type="button" data-sol>Voir la correction</button>
-        ${hasEca ? '' : `<button class="btn sm" type="button" data-done ${done ? 'disabled' : ''}>${done ? 'Réussi' : 'Je l’ai réussi (+5)'}</button>`}
+  /* ---------- Outils ---------- */
+  const OUTILS = [['planning','Planning'],['revision','Révision du jour'],['blanc','Examen blanc'],['labo','Labo de calcul'],['coder','Coder une réponse ECA'],['atelier','Atelier Excel et VBA'],['progres','Progrès']];
+  state.outil = 'planning'; state.outilArg = '';
+  function openOutil(name, arg){ state.outil = name; state.outilArg = arg || ''; selectTab('outils'); window.scrollTo(0,0); }
+  async function renderOutils(){
+    const root = $('#tab-outils');
+    if (!window.CX){ root.innerHTML = '<p class="muted">Chargement…</p>'; return; }
+    CX.stopAll(); CX.init();
+    root.innerHTML = `
+      <div class="pills tool-pills" role="tablist" aria-label="Outils">
+        ${OUTILS.map(([k,l]) => `<button class="pill" role="tab" type="button" data-o="${k}" aria-selected="${state.outil === k}">${l}</button>`).join('')}
       </div>
-      <ol class="hints"></ol>
-      <div class="sol prose" hidden></div>
-    </article>`;
-  }
-  const ECA_LAB = id => ({ s:'signe', ms:'signe', es:'signe exp.', vf:'', q:'' })[id] ?? (/^d/.test(id) ? 'chiffre ' + (+id.slice(1) + 1) : /^i/.test(id) ? 'avant virgule' : /^f/.test(id) ? 'après virgule' : id === 'm0' ? 'mantisse' : /^m/.test(id) ? 'décimale' : /^e/.test(id) ? 'exposant' : '');
-  function ecaHTML(parts, k){
-    let spec, ex;
-    try { spec = CL.ecaParse(parts); ex = CL.ecaExpected(spec); } catch (err) { return ''; }
-    const multi = ex.rows.some(r => r.multi && r.multi.length > 1);
-    let h = `<div class="eca" data-key="${esc(k)}" data-spec="${esc(JSON.stringify(parts))}"${multi ? ' data-multi="1"' : ''}>
-      <p class="eca-q">${mdInline(spec.label)}${state.prog[k] ? ' <span class="mini">déjà réussie</span>' : ''}</p><div class="eca-grid">`;
-    const boxes = r => r.choices.map(c => `<button type="button" class="eca-box" data-r="${r.id}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
-    for (let i = 0; i < ex.rows.length; i++){
-      const r = ex.rows[i];
-      if (r.comma){ h += '<div class="eca-sep">virgule</div>'; continue; }
-      if (r.x10){ h += '<div class="eca-sep">× 10 puissance</div>'; continue; }
-      if (r.unit){ const nx = ex.rows[i+1]; h += `<div class="eca-row"><span class="eca-lab">${esc(r.unit)}</span><div class="eca-boxes">${boxes(r)}<span class="eca-gap"></span>${boxes(nx)}</div></div>`; i++; continue; }
-      h += `<div class="eca-row"><span class="eca-lab">${esc(ECA_LAB(r.id))}</span><div class="eca-boxes">${boxes(r)}</div></div>`;
-    }
-    return h + `</div><div class="exo-actions"><button class="btn sm" type="button" data-eca-check>Vérifier</button><button class="btn ghost sm" type="button" data-eca-show>Voir le bon codage</button><button class="btn ghost sm" type="button" data-eca-clear>Effacer</button></div><p class="eca-res" aria-live="polite"></p></div>`;
-  }
-  function bindExos(p, ch, key){
-    const byId = {}; exoList(ch).forEach(e => byId[e.id] = e);
-    p.addEventListener('click', ev => {
-      const box = ev.target.closest('.eca');
-      if (box) return ecaClick(ev, box);
-      const art = ev.target.closest('.exo'); if (!art) return;
-      const e = byId[art.dataset.exo]; if (!e) return;
-      if (ev.target.closest('[data-hint]')){
-        const ol = $('.hints', art), n = ol.children.length;
-        if (n < e.hints.length){ const li = document.createElement('li'); li.className = 'prose'; li.innerHTML = '<b>Indice ' + (n+1) + '.</b> ' + mdInline(e.hints[n]); ol.appendChild(li); }
-        const b = ev.target.closest('[data-hint]'); const left = e.hints.length - ol.children.length;
-        b.textContent = left ? 'Un autre indice (' + left + ')' : 'Plus d’indice'; b.disabled = !left;
+      <div class="cx cx-panel" id="cxtool"><p class="muted">Chargement…</p></div>`;
+    $$('[data-o]', root).forEach(b => b.addEventListener('click', () => { state.outil = b.dataset.o; state.outilArg = ''; renderOutils(); }));
+    const v = $('#cxtool', root), o = state.outil, arg = state.outilArg;
+    try {
+      if (o === 'planning') await CX.viewPlanning(v);
+      else if (o === 'revision') await CX.viewReview(v);
+      else if (o === 'labo') CX.viewLabo(v);
+      else if (o === 'coder') CX.viewCoder(v);
+      else if (o === 'progres') await CX.viewProgress(v);
+      else if (o === 'atelier') { await CX.loadUE('if1b'); CX.Lab.view(v, arg); }
+      else if (o === 'blanc'){
+        if (!arg){
+          v.innerHTML = `<section class="band"><div class="wrap"><h1>Examen blanc</h1><p class="big read">Des sujets tirés au hasard dans tes annales, chronométrés comme le jour J. Choisis la matière :</p>
+            <div class="row">${CX.UES.filter(x => x.content).map(x => `<button class="btn c-${x.id}" type="button" data-u="${x.id}">${esc(x.code)}</button>`).join('')}</div></div></section>`;
+          $$('[data-u]', v).forEach(b => b.addEventListener('click', () => { state.outilArg = b.dataset.u; renderOutils(); }));
+        } else await CX.viewMock(v, CX.UE(arg));
       }
-      if (ev.target.closest('[data-sol]')){
-        const sol = $('.sol', art), b = ev.target.closest('[data-sol]');
-        if (!sol.innerHTML) sol.innerHTML = '<p class="q-label">Correction</p>' + md(e.sol);
-        sol.hidden = !sol.hidden; b.textContent = sol.hidden ? 'Voir la correction' : 'Cacher la correction';
-      }
-      if (ev.target.closest('[data-done]')){
-        const b = ev.target.closest('[data-done]');
-        award(key + e.id + ':fait', 5, 'exercice réussi'); b.disabled = true; b.textContent = 'Réussi';
-      }
-    });
+    } catch (e) { console.error(e); v.innerHTML = '<p class="muted">Cet outil n’a pas pu s’afficher. Recharge la page.</p>'; }
   }
-  function ecaClick(ev, box){
-    const b = ev.target.closest('.eca-box'), res = $('.eca-res', box);
-    if (b){
-      if (!box.dataset.multi) $$('.eca-box[data-r="' + b.dataset.r + '"]', box).forEach(x => { if (x !== b) x.classList.remove('on'); });
-      b.classList.toggle('on');
-      $$('.eca-box', box).forEach(x => x.classList.remove('good','miss')); res.textContent = ''; res.className = 'eca-res';
-      return;
+
+  /* liens internes du cahier (#planning, #mt1d-c1-quiz…) */
+  function handleOldHash(h){
+    h = decodeURIComponent(String(h || '').replace(/^#/, ''));
+    if (!h) return false;
+    const tools = { planning:'planning', revision:'revision', progres:'progres', coder:'coder', labo:'labo' };
+    if (tools[h]){ openOutil(tools[h]); return true; }
+    if (h === 'minuteur'){ selectTab('pomodoro'); return true; }
+    if (h === 'accueil'){ state.subject = null; state.chapterId = null; selectTab('travail'); return true; }
+    if (h.startsWith('polys')){ toast('Les polycopiés PDF ne sont pas encore sur le site.'); return true; }
+    if (h === 'if1b-lab' || h.startsWith('if1b-lab-')){ openOutil('atelier', h.slice(9)); return true; }
+    const [uid, cid, tab] = h.split('-');
+    if (NEW[uid]){
+      if (cid === 'blanc'){ openOutil('blanc', uid); return true; }
+      state.subject = NEW[uid]; state.chapterId = cid || null; state.subTab = tab || 'cours';
+      selectTab('travail'); window.scrollTo(0,0); return true;
     }
-    const spec = CL.ecaParse(JSON.parse(box.dataset.spec)), ex = CL.ecaExpected(spec);
-    if (ev.target.closest('[data-eca-clear]')){ $$('.eca-box', box).forEach(x => x.classList.remove('on','good','miss')); res.textContent = ''; return; }
-    if (ev.target.closest('[data-eca-show]')){
-      $$('.eca-box', box).forEach(x => x.classList.remove('on','good','miss'));
-      ex.rows.forEach(r => { if (!r.id) return; (r.multi || [r.ans]).forEach(a => { const x = $('.eca-box[data-r="' + r.id + '"][data-c="' + CSS.escape(a) + '"]', box); if (x) x.classList.add('on','good'); }); });
-      res.className = 'eca-res'; res.textContent = 'Codage attendu : ' + ex.desc; return;
-    }
-    if (ev.target.closest('[data-eca-check]')){
-      const sel = r => new Set($$('.eca-box.on[data-r="' + r.id + '"]', box).map(x => x.dataset.c));
-      const match = X => X.rows.every(r => { if (!r.id) return true; const want = new Set(r.multi || [r.ans]); const s = sel(r); return s.size === want.size && [...want].every(w => s.has(w)); });
-      let ok = match(ex);
-      const altOk = !ok && (spec.o.alt ? String(spec.o.alt).split(';') : []).some(v => { try { return match(CL.ecaExpected(Object.assign({}, spec, { value:v }))); } catch (e) { return false; } });
-      if (altOk){ ok = true; $$('.eca-box', box).forEach(x => { x.classList.remove('miss'); x.classList.toggle('good', x.classList.contains('on')); }); }
-      else ex.rows.forEach(r => { if (!r.id) return; const want = new Set(r.multi || [r.ans]); $$('.eca-box[data-r="' + r.id + '"]', box).forEach(x => { const on = x.classList.contains('on'), w = want.has(x.dataset.c); x.classList.toggle('miss', on !== w); x.classList.toggle('good', on && w); }); });
-      res.className = 'eca-res ' + (ok ? 'ok' : 'ko');
-      res.textContent = altOk ? 'Accepté : c’est la valeur retenue par la correction officielle.' : ok ? 'Tout juste : la machine accepterait ce codage.' : 'Codage refusé. Les cases entourées de rouge sont à corriger.';
-      if (ok) award(box.dataset.key, 15, 'question de CC juste');
-    }
+    return false;
   }
+  window.addEventListener('hashchange', () => {
+    if ($('#screen-app').hidden) return;
+    if (handleOldHash(location.hash)) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+  });
 
   /* agrandir une figure */
   document.addEventListener('click', e => {
@@ -1522,9 +1348,9 @@ details.demo summary{cursor:pointer;font-weight:700}
       <div class="sec-head"><h2>Motivation</h2><p class="muted">Tu es <strong>${myRank}<sup>e</sup></strong> sur ${all.length} avec <strong class="mono">${state.points} points</strong>. Chaque palier de points débloque un cadeau pour ton perso. Rien ne se dépense : tes points restent dans le classement.</p></div>
       <div class="rules">
         <div class="rule"><span class="rule-pts">+10</span><span class="rule-txt">Pomodoro de travail terminé</span></div>
-        <div class="rule"><span class="rule-pts">+15</span><span class="rule-txt">Grille de CC juste</span></div>
-        <div class="rule"><span class="rule-pts">+5</span><span class="rule-txt">Bonne réponse au quiz ou exercice réussi</span></div>
-        <div class="rule"><span class="rule-pts">+1</span><span class="rule-txt">Flashcard révisée</span></div>
+        <div class="rule"><span class="rule-pts">+30</span><span class="rule-txt">Examen blanc ou exercice d’Excel/VBA réussi</span></div>
+        <div class="rule"><span class="rule-pts">+20</span><span class="rule-txt">Onglet d’un chapitre terminé</span></div>
+        <div class="rule"><span class="rule-pts">+15</span><span class="rule-txt">Exercice réussi seul, +2 par flashcard ou question</span></div>
       </div>
       <div class="moti-grid">
         <section class="box">
