@@ -1,4 +1,4 @@
-.cx{--bg:var(--paper);--soft:var(--sunken);--card:var(--surface);--board:var(--ink);--on-board:var(--paper);--mt:var(--s-maths);--ps:var(--s-physique);--pm:var(--s-pm);--ge:var(--s-ge0);--cm:var(--s-chimie);--if:var(--s-if);--c:var(--ink);--on-c:var(--paper);--ct:var(--ink);font-size:16px;line-height:1.6;color:var(--ink)}
+.cx{--bg:var(--paper);--soft:var(--sunken);--card:var(--surface);--board:var(--ink);--on-board:var(--paper);--mt:var(--s-maths);--ps:var(--s-physique);--pm:var(--s-pm);--ge:var(--s-ge0);--cm:var(--s-chimie);--if:var(--s-if);--c:var(--pen);--on-c:var(--pen-ink);--ct:var(--pen);font-size:16px;line-height:1.6;color:var(--ink)}
 .cx .c-mt1d{--c:var(--mt);--on-c:#fff}
 .cx .c-ps1b{--c:var(--ps);--on-c:#fff}
 .cx .c-pm1b{--c:var(--pm);--on-c:#fff}
@@ -1187,3 +1187,57 @@
 .cx .crumb{display:none}
 .cx .katex .vlist{display:table-cell;gap:0}
 .cx{background:none}
+.cx .band.ueband{background:var(--c);color:var(--on-c);padding:22px 24px;border:2px solid var(--edge);box-shadow:5px 5px 0 var(--shadow);border-radius:20px;margin-bottom:22px}
+
+/* ambiance fun du QG : bords épais, ombres décalées, couleur de la matière */
+.cx.c-mt1d,.cx .c-mt1d{--c:var(--s-maths)}
+.cx.c-ps1b,.cx .c-ps1b{--c:var(--s-physique)}
+.cx.c-pm1b,.cx .c-pm1b{--c:var(--s-pm)}
+.cx.c-if1b,.cx .c-if1b{--c:var(--s-if)}
+.cx.c-cm1b,.cx .c-cm1b{--c:var(--s-chimie)}
+.cx.c-ge00,.cx .c-ge00{--c:var(--s-ge0)}
+.cx.c-mt1d,.cx .c-mt1d,.cx.c-ps1b,.cx .c-ps1b,.cx.c-pm1b,.cx .c-pm1b,.cx.c-if1b,.cx .c-if1b,.cx.c-cm1b,.cx .c-cm1b,.cx.c-ge00,.cx .c-ge00{--on-c:var(--on-subj);--ct:color-mix(in srgb,var(--c) 72%,var(--ink))}
+.cx h1,.cx h2,.cx h3,.cx h4{font-family:var(--font-display);font-weight:700;letter-spacing:0}
+.cx .md h2,.cx .md h3,.cx .md h4{color:var(--ct)}
+.cx .card{border:2px solid var(--edge);box-shadow:4px 4px 0 var(--shadow);border-radius:16px}
+.cx .exo{border:2px solid var(--edge);box-shadow:4px 4px 0 var(--shadow);border-radius:16px;background:color-mix(in srgb,var(--c) 5%,var(--card));border-top:7px solid var(--c)}
+.cx .exo .eh h3{font-size:20px}
+.cx .btn,.cx .primary{border:2px solid var(--edge);box-shadow:3px 3px 0 var(--shadow);font-family:var(--font-display);font-weight:600;letter-spacing:.01em;transition:transform .1s,box-shadow .1s}
+.cx .btn{background:var(--card)}
+.cx .primary{border-color:var(--edge)}
+.cx .btn:hover,.cx .primary:hover{filter:none;transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--shadow);border-color:var(--edge)}
+.cx .btn:active,.cx .primary:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow)}
+.cx .ghost{font-family:var(--font-display);font-weight:600;color:var(--ct)}
+.cx .ghost:hover{background:color-mix(in srgb,var(--c) 14%,transparent)}
+.cx .blk{border-radius:16px}
+.cx .blk>.bt .k{border-radius:999px;padding:3px 11px;font-family:var(--font-display);font-weight:600;font-size:12.5px;box-shadow:2px 2px 0 var(--shadow)}
+.cx .blk.def{background:color-mix(in srgb,var(--c) 12%,var(--card));border:2px solid color-mix(in srgb,var(--c) 55%,var(--edge))}
+.cx .blk.thm,.cx .blk.prop,.cx .blk.cor,.cx .blk.law,.cx .blk.form{background:color-mix(in srgb,var(--c) 5%,var(--card));border:2px solid var(--c);box-shadow:5px 5px 0 color-mix(in srgb,var(--c) 45%,transparent)}
+.cx .blk.method{border:2px dashed var(--c);background:var(--card)}
+.cx .blk.warn{border:2px solid #ffb400}
+.cx .blk.tip{border:2px solid #00a05a}
+.cx .blk.ex,.cx .blk.rem{background:var(--sunken);border:2px dashed var(--line)}
+.cx .blk.fiche{border:2px solid var(--edge);box-shadow:4px 4px 0 var(--shadow)}
+.cx .blk .say{border:2px solid var(--edge);box-shadow:2px 2px 0 var(--shadow);font-family:var(--font-display);font-weight:700}
+.cx .blk .say:hover{border-color:var(--edge);background:color-mix(in srgb,var(--c) 15%,var(--card))}
+.cx .hint{border:2px solid #ffb400;border-radius:14px}
+.cx .status button{border:2px solid var(--edge);font-family:var(--font-display);font-weight:600}
+.cx .status button.on{background:var(--c);color:var(--on-c);border-color:var(--edge)}
+.cx .opt{border:2px solid var(--edge);box-shadow:3px 3px 0 var(--shadow);transition:transform .1s,box-shadow .1s}
+.cx .opt:hover{border-color:var(--edge);transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--shadow)}
+.cx .opt .l{background:color-mix(in srgb,var(--c) 22%,var(--card));font-family:var(--font-display);border:2px solid var(--edge)}
+.cx .opt.picked{border-color:var(--edge);background:color-mix(in srgb,var(--c) 14%,var(--card))}
+.cx .opt.right{border-color:var(--ok);box-shadow:3px 3px 0 var(--ok)}
+.cx .opt.wrong{border-color:var(--bad);box-shadow:3px 3px 0 var(--bad)}
+.cx .fc{border:2px solid var(--edge);box-shadow:7px 7px 0 var(--c);background:color-mix(in srgb,var(--c) 7%,var(--card));font-family:var(--font-display)}
+.cx .fc.flip{background:color-mix(in srgb,var(--c) 16%,var(--card))}
+.cx .pchip{border:2px solid var(--edge);background:color-mix(in srgb,var(--c) 12%,var(--card));font-family:var(--font-display);font-weight:600}
+.cx .pchip[data-pdf]{cursor:help}
+.cx .tdi{border:2px solid var(--edge);box-shadow:3px 3px 0 var(--shadow);background:var(--card)}
+.cx .eca{border:2px dashed color-mix(in srgb,var(--c) 60%,var(--line));background:color-mix(in srgb,var(--c) 4%,var(--card))}
+.cx .ebox{border-width:2px;border-radius:8px}
+.cx .ebox.on{background:var(--c);color:var(--on-c);border-color:var(--edge)}
+.cx .badge{font-family:var(--font-display);font-weight:600}
+.cx .stamp{border:2px dashed var(--line)}
+.cx .stamp.got{border:2px solid var(--edge);box-shadow:4px 4px 0 var(--shadow)}
+.cx .stampfx-in{border:2px solid var(--edge);box-shadow:5px 5px 0 var(--shadow);font-family:var(--font-display)}
