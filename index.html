@@ -8,6 +8,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
 /* Layout : cahier à petits carreaux. En-tête collant (marque, points, 5 onglets), contenu sur 1080px max.
@@ -149,6 +150,7 @@ input:focus-visible{outline:2px solid var(--pen);outline-offset:1px}
 .tab:hover{color:var(--ink)}
 .tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--pen)}
 @media (max-width:520px){.who,.tag{display:none}}
+@media (max-width:440px){.brand-mark{display:none}.brand-name{font-size:1.08rem!important}.appbar-right{gap:6px}.appbar-right .btn.sm{padding:5px 9px;font-size:.8rem}.pts-chip{padding:3px 7px}}
 
 .main{padding-block:28px 72px}
 .demo-note{font-size:.82rem;color:var(--muted);border:1px dashed var(--line);border-radius:8px;padding:8px 12px;margin-bottom:24px;background:var(--surface)}
@@ -428,6 +430,119 @@ input:focus-visible{outline:2px solid var(--pen);outline-offset:1px}
 .avatar.pop{animation:pop .45s ease}
 @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.12) rotate(-4deg)}100%{transform:scale(1)}}
 
+/* ---------- Cours ---------- */
+.chap-intro{margin:-6px 0 16px}
+.chap-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:720px){.chap-list{grid-template-columns:1fr}}
+.chap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;text-align:left;background:var(--surface);border:2px solid var(--edge);box-shadow:3px 3px 0 var(--shadow);border-radius:16px;padding:14px;cursor:pointer;transition:transform .1s}
+.chap:hover{transform:translate(-1px,-2px)}
+.chap-num{min-width:44px;height:44px;padding:0 6px;border-radius:22px;display:grid;place-items:center;background:color-mix(in srgb,var(--subj) 30%,var(--surface));border:2px solid var(--edge);font-family:var(--font-display);font-weight:700;font-size:1.05rem;color:var(--ink)}
+.chap-num.sm{min-width:38px;height:38px}
+.chap-body{display:grid;gap:5px;min-width:0}
+.chap-title{font-family:var(--font-display);font-weight:700;font-size:1.12rem;line-height:1.2}
+.chap-short{font-size:.86rem;color:var(--muted)}
+.chap-meta{font-size:.76rem;color:var(--muted)}
+.chap-pct{font-size:.75rem;font-family:var(--font-mono);color:var(--muted)}
+.chap .bar-fill,.chap-prog .bar-fill{background:var(--subj)}
+.chap-prog{display:grid;grid-template-columns:minmax(0,260px) auto;gap:10px;align-items:center}
+.pill-n{font-family:var(--font-mono);font-size:.72rem;opacity:.75}
+.chap-nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:28px}
+.chap-nav .btn{max-width:100%;white-space:normal;text-align:left}
+.empty{max-width:640px}
+.part-h{margin:8px 0 0}
+.panel{gap:18px}
+.prose{line-height:1.65;max-width:80ch;min-width:0;overflow-wrap:break-word}
+.prose h2,.prose h3{font-size:1.35rem;margin:1.4em 0 .4em}
+.prose h4{font-size:1.12rem;margin:1.1em 0 .3em}
+.prose p{margin:.55em 0}
+.prose ul,.prose ol{padding-left:1.4em;margin:.5em 0;list-style:revert}
+.prose li{margin:.25em 0}
+.prose code{font-family:var(--font-mono);font-size:.88em;background:var(--sunken);padding:1px 5px;border-radius:4px}
+.prose pre.code{background:var(--sunken);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;margin:10px 0}
+.prose pre.code code{background:none;padding:0;font-size:.85rem}
+.prose .cpy{display:none}
+.prose a{color:var(--pen)}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.blk{--bc:var(--c-travail);border:2px solid var(--edge);background:color-mix(in srgb,var(--bc) 13%,var(--surface));border-radius:14px;padding:12px 16px;margin:14px 0}
+.blk .bt{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-weight:800;margin-bottom:2px}
+.blk .bt .k{font-family:var(--font-display);font-weight:600;font-size:.78rem;background:var(--bc);color:var(--tc-ink);border:2px solid var(--edge);border-radius:999px;padding:1px 10px}
+.blk>p:last-child{margin-bottom:0}
+.blk.def{--bc:var(--c-travail)}.blk.thm,.blk.cor{--bc:var(--c-msg)}.blk.prop,.blk.law{--bc:var(--c-pomo)}.blk.method,.blk.ex{--bc:var(--c-cal)}.blk.warn{--bc:var(--c-moti)}.blk.tip,.blk.fiche{--bc:var(--c-jours)}.blk.rem{--bc:var(--c-travail)}
+details.demo{border:2px dashed var(--line);border-radius:12px;padding:8px 14px;margin:12px 0}
+details.demo summary{cursor:pointer;font-weight:700}
+.tw{overflow-x:auto;margin:12px 0}
+.tw table{border-collapse:collapse;min-width:100%;font-size:.92rem}
+.tw th,.tw td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.tw th{background:var(--sunken)}
+.mfig{margin:14px 0}
+.mfig-b{border:0;background:none;padding:0;cursor:zoom-in;max-width:100%}
+.mfig img{max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff}
+.mfig figcaption{font-size:.82rem;color:var(--muted);margin-top:4px}
+.fig{--card:var(--surface);--c:var(--pen);margin:12px 0;overflow-x:auto}
+.fig svg{max-width:100%;height:auto;color:var(--ink)}
+.lightbox{position:fixed;inset:0;z-index:30;background:rgba(10,8,20,.82);display:grid;place-items:center;gap:12px;padding:20px;padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+.lightbox img{max-width:min(100%,1000px);max-height:80vh;background:#fff;border-radius:12px}
+.objs{background:color-mix(in srgb,var(--c-pomo) 16%,var(--surface));border:2px solid var(--edge);border-radius:16px;padding:12px 18px}
+.objs h3{margin:0 0 6px}
+.objs ul{margin:0;padding-left:1.2em;display:grid;gap:4px;list-style:disc}
+.listen{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;background:var(--sunken);border-radius:14px;padding:10px 12px}
+.tts-rate{font-size:.85rem;display:flex;gap:6px;align-items:center}
+.tts-rate select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:4px 6px}
+.tts-note{font-size:.78rem}
+.rappels{border:2px solid var(--edge);border-radius:16px;background:var(--surface);padding:10px 16px}
+.rappels summary{cursor:pointer;font-family:var(--font-display);font-weight:600;font-size:1.05rem}
+.links-box{border-top:2px dashed var(--line);padding-top:8px}
+.links-box ul{padding-left:1.2em;display:grid;gap:4px}
+.links-box a{color:var(--pen)}
+.note-box{background:var(--sunken);border-radius:14px;padding:10px 14px;font-size:.92rem;max-width:80ch}
+.exo{background:var(--surface);border:2px solid var(--edge);box-shadow:4px 4px 0 var(--shadow);border-radius:16px;padding:16px 18px;display:grid;gap:8px;min-width:0}
+.exo header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.exo h4{font-family:var(--font-display);font-size:1.15rem;margin:0}
+.exo .src{font-size:.8rem;color:var(--muted)}
+.lvl{font-size:.8rem;color:var(--c-cal);letter-spacing:2px}
+.exo-actions{display:flex;flex-wrap:wrap;gap:8px}
+.hints{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.hints:empty{display:none}
+.hints li{background:color-mix(in srgb,var(--c-jours) 28%,var(--surface));border-radius:10px;padding:8px 12px;max-width:none}
+.sol{border-top:2px dashed var(--line);padding-top:6px;max-width:none}
+.eca{border:2px dashed var(--muted);border-radius:14px;background:var(--sunken);padding:12px 14px;display:grid;gap:10px;min-width:0}
+.eca-q{font-weight:600;margin:0}
+.eca-grid{display:grid;gap:5px;overflow-x:auto;padding-bottom:2px}
+.eca-row{display:flex;align-items:center;gap:8px}
+.eca-lab{width:96px;flex:none;font-size:.7rem;color:var(--muted);font-family:var(--font-mono);text-align:right}
+.eca-boxes{display:flex;gap:4px}
+.eca-gap{width:12px}
+.eca-box{min-width:30px;height:26px;border-radius:13px;border:1.5px solid var(--muted);background:var(--surface);font-family:var(--font-mono);font-size:.75rem;color:var(--muted);cursor:pointer;padding:0 6px}
+.eca-box:hover{border-color:var(--ink)}
+.eca-box.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.eca-box.good{box-shadow:0 0 0 2.5px var(--ok)}
+.eca-box.miss{box-shadow:0 0 0 2.5px var(--bad)}
+.eca-sep{font-family:var(--font-mono);font-size:.7rem;color:var(--muted);padding-left:104px}
+.eca-res{margin:0;font-weight:700;min-height:1.2em}
+.eca-res.ok{color:var(--ok)}.eca-res.ko{color:var(--bad)}
+@media (max-width:480px){.eca-lab{width:58px}.eca-box{min-width:26px;height:24px;padding:0}.eca-boxes{gap:3px}.eca-sep{padding-left:66px}}
+.video-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:760px){.video-list{grid-template-columns:1fr}}
+.video{align-items:flex-start;border:2px solid var(--edge);box-shadow:3px 3px 0 var(--shadow);border-radius:14px}
+.thumb{position:relative;width:132px;flex:none;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:var(--sunken);display:grid;place-items:center}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.thumb .play{position:relative}
+.doc-ic{width:30px;height:36px;border:2px solid var(--muted);border-radius:4px}
+.video-txt{display:grid;gap:2px;min-width:0}
+.video-note{font-size:.8rem;color:var(--muted)}
+@media (max-width:420px){.thumb{width:100px}}
+.quiz-head{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between}
+.qz{gap:10px}
+.qz .options{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:600px){.qz .options{grid-template-columns:1fr}}
+.opt .katex{font-size:1.05em}
+.qz-exp{border-top:2px dashed var(--line);padding-top:4px;max-width:none}
+.deck{max-width:620px;width:100%;margin:0 auto;display:grid;gap:12px}
+.deck-top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.88rem}
+.deck .face{min-height:230px;justify-content:center;font-family:var(--font-body);font-size:1.08rem;font-weight:500;border:2px solid var(--edge);box-shadow:4px 4px 0 var(--shadow)}
+.deck .face .prose{max-width:none}
+.deck-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
@@ -503,7 +618,7 @@ input:focus-visible{outline:2px solid var(--pen);outline-offset:1px}
   </header>
 
   <main class="wrap main">
-    <p class="demo-note">Aperçu privé. Les dates d'examen viennent de ton planning. Il manque encore les horaires et les salles de PM et IF. Classements, messages et questions sont des exemples, en attendant tes vrais cours.</p>
+    <p class="demo-note">Mode démo : n’importe quel code ouvre le site et ta progression reste sur cet appareil.</p>
 
     <section id="tab-travail" role="tabpanel" aria-labelledby="tabbtn-travail" hidden></section>
 
@@ -566,6 +681,8 @@ input:focus-visible{outline:2px solid var(--pen);outline-offset:1px}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="lib/cours-lib.js"></script>
 <script>
 (function(){
   const $ = (s, el) => (el || document).querySelector(s);
@@ -574,7 +691,7 @@ input:focus-visible{outline:2px solid var(--pen);outline-offset:1px}
 
   /* ---------- Contenu d'exemple (remplacé par tes vrais cours plus tard) ---------- */
   const SUBJECTS = [
-    { id:'mt', color:'maths', name:'MT1A · Maths',
+    { id:'mt', data:'mt1d', nch:9, color:'maths', name:'MT1A · Maths',
       exam:{ date:'2027-01-11', start:'14:00', end:'16:00', room:'Salle I102' },
       chapters:['Dérivées','Intégrales','Suites numériques'],
       exercises:['Série 1 · Dérivées','Série 2 · Intégrales','Série 3 · Suites'],
@@ -583,7 +700,7 @@ input:focus-visible{outline:2px solid var(--pen);outline-offset:1px}
       cards:[['Dérivée de xⁿ','n·xⁿ⁻¹'],['Primitive de eˣ','eˣ + C']],
       cc:[ { q:'Calcule l\'intégrale de 0 à 2 de 3x² dx.', digits:2, answer:8 },
            { q:'Soit f(x) = x³. Calcule f′(4).', digits:2, answer:48 } ] },
-    { id:'ps', color:'physique', name:'PS1B · Physique',
+    { id:'ps', data:'ps1b', nch:6, color:'physique', name:'PS1B · Physique',
       exam:{ date:'2027-01-12', start:'08:00', end:'09:30', room:'A101, A201-202-203, A219, I102' },
       chapters:['Mécanique','Énergie','Électricité'],
       exercises:['Série 1 · Lois de Newton','Série 2 · Énergie','Série 3 · Circuits'],
@@ -601,7 +718,7 @@ input:focus-visible{outline:2px solid var(--pen);outline-offset:1px}
       cards:[['Nombre d\'Avogadro','6,02 × 10²³ mol⁻¹'],['Lien entre n, m et M','n = m / M']],
       cc:[ { q:'Quelle est la masse molaire de H₂O en g/mol ? (H = 1, O = 16)', digits:2, answer:18 },
            { q:'Combien d\'atomes au total dans une molécule de C₆H₁₂O₆ ?', digits:2, answer:24 } ] },
-    { id:'pm', color:'pm', name:'PM · Maths pour la physique',
+    { id:'pm', data:'pm1b', nch:10, color:'pm', name:'PM · Maths pour la physique',
       exam:{ date:'2027-01-04', start:null, end:null, room:'Salle à confirmer' },
       chapters:['Vecteurs et produit scalaire','Équations différentielles','Dérivées partielles'],
       exercises:['Série 1 · Vecteurs','Série 2 · Équations différentielles','Série 3 · Dérivées partielles'],
@@ -610,7 +727,7 @@ input:focus-visible{outline:2px solid var(--pen);outline-offset:1px}
       cards:[['Solution de y′ + a·y = 0','y = C·e^(−a·t)'],['Produit scalaire de u et v','u·v = ‖u‖·‖v‖·cos θ']],
       cc:[ { q:'Quelle est la norme du vecteur (3 ; 4) ?', digits:2, answer:5 },
            { q:'On a y′ = 2 et y(0) = 1. Calcule y(3).', digits:2, answer:7 } ] },
-    { id:'if', color:'if', name:'IF · Informatique',
+    { id:'if', data:'if1b', nch:2, color:'if', name:'IF · Informatique',
       exam:{ date:'2027-01-08', start:null, end:null, room:'Salle à confirmer' },
       chapters:['Binaire et codage','Algorithmes et boucles','Complexité'],
       exercises:['Série 1 · Conversions','Série 2 · Algorithmes','Série 3 · Complexité'],
@@ -659,7 +776,7 @@ input:focus-visible{outline:2px solid var(--pen);outline-offset:1px}
   const state = {
     name:'Moi', points:180, hoursPerDay:5,
     levels:{ mt:4, ps:3, cm:2, pm:4, if:3, ge0:2 },
-    tab:'jours', subject:null, subTab:'cours', calMonth:null, levelFrom:'login',
+    tab:'jours', subject:null, chapter:null, subTab:'cours', calMonth:null, levelFrom:'login',
     quizDone:{}, ccDone:{}, cardsSeen:{},
     equipped:{ tete:'cap', yeux:null, cou:null }, color:'av1'
   };
@@ -765,6 +882,7 @@ input:focus-visible{outline:2px solid var(--pen);outline-offset:1px}
     if (d.equipped) state.equipped = { ...state.equipped, ...d.equipped };
     if (d.color) state.color = d.color;
     state.lastSeen = d.lastSeen || 0;
+    state.prog = d.prog || {};
     state.messages = []; state.players = [];
     if (!d.name) saveProfile({ name:state.name, points:state.points });
     startLive();
@@ -854,146 +972,343 @@ input:focus-visible{outline:2px solid var(--pen);outline-offset:1px}
     selectTab(n); $('#tabbtn-' + n).focus();
   });
 
-  /* ---------- Travail ---------- */
+  /* ---------- Travail : cours, exercices, vidéos, quiz, flashcards, anciens CC ---------- */
+  const DATA = {};
+  async function loadData(file){
+    if (DATA[file]) return DATA[file];
+    const r = await fetch('data/' + file + '.json');
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return (DATA[file] = await r.json());
+  }
   const SUBTABS = [['cours','Cours'],['exos','Exercices'],['videos','Vidéos'],['quiz','Quiz'],['cartes','Flashcards'],['cc','Anciens CC']];
+  const md = s => (window.CL ? CL.md(s || '') : '<p>' + esc(s || '') + '</p>');
+  const mdInline = s => md(s).replace(/^<p>([\s\S]*)<\/p>$/, '$1');
+
+  /* progression : une clé par question réussie, flashcard vue, grille ECA juste ou exercice réussi */
+  function progLoad(){ try { return JSON.parse(localStorage.getItem('qg-prog') || '{}') || {}; } catch (e) { return {}; } }
+  state.prog = progLoad();
+  let progTimer;
+  function progSave(){
+    clearTimeout(progTimer);
+    progTimer = setTimeout(() => {
+      if (fb.on && state.uid) saveProfile({ prog:state.prog });
+      else { try { localStorage.setItem('qg-prog', JSON.stringify(state.prog)); } catch (e) {} }
+    }, 800);
+  }
+  function award(key, n, why){
+    if (state.prog[key]) return false;
+    state.prog[key] = 1; progSave(); addPoints(n, why); return true;
+  }
+  const exoList = ch => [...ch.warmup, ...ch.exos, ...ch.annales];
+  function chapKeys(s, ch){
+    const p = s.id + ':' + ch.id + ':', k = [];
+    ch.quiz.forEach((q,i) => k.push(p + 'q' + i));
+    ch.flash.forEach((f,i) => k.push(p + 'f' + i));
+    exoList(ch).forEach(e => { if (e.eca && e.eca.length) e.eca.forEach((x,j) => k.push(p + e.id + ':' + j)); else k.push(p + e.id + ':fait'); });
+    return k;
+  }
+  const chapPct = (s, ch) => { const k = chapKeys(s, ch); return k.length ? Math.round(k.filter(x => state.prog[x]).length / k.length * 100) : 0; };
+  const doneIn = s => Object.keys(state.prog).filter(k => k.startsWith(s.id + ':')).length;
+
+  /* lecture à voix haute (voix de l'appareil) */
+  const TTS = { playing:false, paused:false };
+  function pickVoice(){
+    try {
+      const v = speechSynthesis.getVoices().filter(x => /^fr/i.test(x.lang));
+      const score = x => (/natural|neural|online|premium|enhanced|google|amélie|thomas|denise|henri|vivienne|eloise/i.test(x.name) ? 0 : 1) + (/fr-FR/i.test(x.lang) ? 0 : .5);
+      return v.sort((a,b) => score(a) - score(b))[0];
+    } catch (e) { return null; }
+  }
+  function stopSpeak(){ TTS.playing = false; TTS.paused = false; try { speechSynthesis.cancel(); } catch (e) {} }
+  function speak(text, rate, onEnd){
+    stopSpeak();
+    if (!('speechSynthesis' in window)) { toast('La lecture à voix haute n’est pas disponible sur cet appareil.'); return; }
+    const parts = CL.toSentences(text, 200); let i = 0; const v = pickVoice();
+    const next = () => {
+      if (!TTS.playing) return;
+      if (i >= parts.length){ TTS.playing = false; onEnd && onEnd(); return; }
+      const u = new SpeechSynthesisUtterance(parts[i++]);
+      if (v) u.voice = v; u.lang = v ? v.lang : 'fr-FR'; u.rate = rate;
+      u.onend = () => setTimeout(next, 120); u.onerror = () => next();
+      speechSynthesis.speak(u);
+    };
+    TTS.playing = true; next();
+  }
 
   function renderTravail(){
+    stopSpeak();
     const root = $('#tab-travail');
-    if (!state.subject){
-      root.innerHTML = `
-        <div class="sec-head"><h2>Matières</h2><p class="muted">Choisis une matière pour ouvrir ses cours, exercices, vidéos, quiz, flashcards et anciens CC.</p></div>
-        <div class="subj-grid">${SUBJECTS.map(s => {
-          const d = parseDate(s.exam.date);
-          return `<button class="subj-card" type="button" data-id="${s.id}" style="--subj:var(--s-${s.color})">
-            <span class="subj-top"><span class="subj-name"><span class="dot"></span>${s.name}</span><span class="jchip">${jLabel(daysLeft(s))}</span></span>
-            <span class="subj-meta">Examen ${fmtDay(d)} · ${fmtRange(s.exam)}</span>
-            <span class="subj-foot"><span class="mini">${s.chapters.length} cours</span><span class="mini">${s.cc.length} questions de CC</span><span class="mini lvl">${levelLabel(state.levels[s.id])}</span></span>
-          </button>`; }).join('')}</div>`;
-      $$('.subj-card', root).forEach(b => b.addEventListener('click', () => { state.subject = b.dataset.id; state.subTab = 'cours'; renderTravail(); window.scrollTo(0,0); }));
+    if (!state.subject) return renderSubjects(root);
+    const s = SUBJECTS.find(x => x.id === state.subject);
+    if (!s.data){
+      root.innerHTML = subjHead(s, true) + `<div class="box empty"><h3>Le cours de ${esc(s.name)} n’est pas encore là</h3><p class="muted">Envoie-moi ton support (poly, diapos, anciens CC) et je remplis cette matière comme les autres : cours, exercices corrigés, vidéos, quiz et flashcards.</p></div>`;
+      bindBack(root); return;
+    }
+    if (!DATA[s.data]){
+      root.innerHTML = subjHead(s, true) + '<p class="muted">Chargement du cours…</p>';
+      bindBack(root);
+      loadData(s.data).then(() => { if (state.tab === 'travail' && state.subject === s.id) renderTravail(); })
+        .catch(() => { root.innerHTML = subjHead(s, true) + '<div class="box"><p>Le cours n’a pas pu être chargé. Vérifie ta connexion puis recharge la page.</p></div>'; bindBack(root); });
       return;
     }
-    const s = SUBJECTS.find(x => x.id === state.subject);
+    const D = DATA[s.data];
+    if (state.chapter == null) return renderChapters(root, s, D);
+    renderChapter(root, s, D, D.chapters[state.chapter]);
+  }
+
+  function renderSubjects(root){
+    root.innerHTML = `
+      <div class="sec-head"><h2>Matières</h2><p class="muted">Choisis une matière, puis un chapitre : cours, exercices corrigés, vidéos, quiz, flashcards et anciens CC.</p></div>
+      <div class="subj-grid">${SUBJECTS.map(s => {
+        const d = parseDate(s.exam.date); const n = doneIn(s);
+        return `<button class="subj-card" type="button" data-id="${s.id}" style="--subj:var(--s-${s.color})">
+          <span class="subj-top"><span class="subj-name"><span class="dot"></span>${s.name}</span><span class="jchip">${jLabel(daysLeft(s))}</span></span>
+          <span class="subj-meta">Examen ${fmtDay(d)}${s.exam.start ? ' · ' + fmtRange(s.exam) : ''}</span>
+          <span class="subj-foot"><span class="mini">${s.data ? s.nch + ' chapitres' : 'Cours à venir'}</span>${n ? `<span class="mini">${n} réussis</span>` : ''}<span class="mini lvl">${levelLabel(state.levels[s.id])}</span></span>
+        </button>`; }).join('')}</div>`;
+    $$('.subj-card', root).forEach(b => b.addEventListener('click', () => { state.subject = b.dataset.id; state.chapter = null; renderTravail(); window.scrollTo(0,0); }));
+  }
+  function subjHead(s, withBack){
     const d = parseDate(s.exam.date);
+    return `<div class="subj-head" style="--subj:var(--s-${s.color})">
+      ${withBack ? '<button class="back-link" type="button" id="back-btn">← Toutes les matières</button>' : ''}
+      <div class="subj-title"><span class="dot"></span><h2>${s.name}</h2><span class="jchip">${jLabel(daysLeft(s))}</span></div>
+      <p class="muted">Examen ${fmtLong(d)}${s.exam.start ? ', ' + fmtRange(s.exam) : ''} · ${s.exam.room}</p>
+    </div>`;
+  }
+  function bindBack(root){ const b = $('#back-btn', root); if (b) b.addEventListener('click', () => { state.subject = null; state.chapter = null; renderTravail(); window.scrollTo(0,0); }); }
+
+  function renderChapters(root, s, D){
+    root.innerHTML = subjHead(s, true) + `
+      <p class="muted chap-intro">${esc(D.title)} · ${D.chapters.length} chapitres. Chaque bonne réponse fait avancer ta barre et te rapporte des points.</p>
+      <div class="chap-list" style="--subj:var(--s-${s.color})">${D.chapters.map((ch,i) => {
+        const pct = chapPct(s, ch);
+        return `<button class="chap" type="button" data-c="${i}">
+          <span class="chap-num">${esc(ch.num)}</span>
+          <span class="chap-body">
+            <span class="chap-title">${esc(ch.title)}</span>
+            ${ch.short ? `<span class="chap-short">${esc(ch.short)}</span>` : ''}
+            <span class="chap-meta">${ch.exos.length + ch.warmup.length} exercices · ${ch.quiz.length} questions · ${ch.flash.length} flashcards${ch.annales.length ? ' · ' + ch.annales.length + ' de CC' : ''}</span>
+            <span class="bar-track"><span class="bar-fill" style="width:${pct}%"></span></span>
+            <span class="chap-pct">${pct} % réussi</span>
+          </span>
+        </button>`; }).join('')}</div>`;
+    bindBack(root);
+    $$('.chap', root).forEach(b => b.addEventListener('click', () => { state.chapter = +b.dataset.c; state.subTab = 'cours'; renderTravail(); window.scrollTo(0,0); }));
+  }
+
+  function renderChapter(root, s, D, ch){
+    const i = state.chapter, n = D.chapters.length;
+    const pct = chapPct(s, ch);
     root.innerHTML = `
       <div class="subj-head" style="--subj:var(--s-${s.color})">
-        <button class="back-link" type="button" id="back-btn">← Toutes les matières</button>
-        <div class="subj-title"><span class="dot"></span><h2>${s.name}</h2><span class="jchip">${jLabel(daysLeft(s))}</span></div>
-        <p class="muted">Examen ${fmtLong(d)}, ${fmtRange(s.exam)} · ${s.exam.room}</p>
+        <button class="back-link" type="button" id="chap-back">← ${s.name} : tous les chapitres</button>
+        <div class="subj-title"><span class="chap-num sm">${esc(ch.num)}</span><h2>${esc(ch.title)}</h2></div>
+        <div class="chap-prog"><span class="bar-track"><span class="bar-fill" style="width:${pct}%"></span></span><span class="chap-pct">${pct} % réussi</span></div>
       </div>
-      <div class="pills" role="tablist" aria-label="Contenu de ${s.name}">
-        ${SUBTABS.map(([k,l]) => `<button class="pill" role="tab" type="button" data-sub="${k}" aria-selected="${state.subTab === k}">${l}</button>`).join('')}
+      <div class="pills" role="tablist" aria-label="Contenu du chapitre">
+        ${SUBTABS.map(([k,l]) => `<button class="pill" role="tab" type="button" data-sub="${k}" aria-selected="${state.subTab === k}">${l}${badgeFor(ch,k)}</button>`).join('')}
       </div>
-      <div class="panel" id="subpanel" role="tabpanel"></div>`;
-    $('#back-btn').addEventListener('click', () => { state.subject = null; renderTravail(); });
+      <div class="panel" id="subpanel" role="tabpanel" style="--subj:var(--s-${s.color})"></div>
+      <div class="chap-nav">
+        ${i > 0 ? `<button class="btn ghost" type="button" data-go="${i-1}">← ${esc(D.chapters[i-1].title)}</button>` : '<span></span>'}
+        ${i < n-1 ? `<button class="btn ghost" type="button" data-go="${i+1}">${esc(D.chapters[i+1].title)} →</button>` : ''}
+      </div>`;
+    $('#chap-back').addEventListener('click', () => { state.chapter = null; renderTravail(); window.scrollTo(0,0); });
     $$('.pill', root).forEach(b => b.addEventListener('click', () => { state.subTab = b.dataset.sub; renderTravail(); }));
-    renderSubPanel(s);
+    $$('[data-go]', root).forEach(b => b.addEventListener('click', () => { state.chapter = +b.dataset.go; state.subTab = 'cours'; renderTravail(); window.scrollTo(0,0); }));
+    renderSubPanel(s, ch);
+  }
+  function badgeFor(ch, k){
+    const c = { exos:ch.exos.length + ch.warmup.length, videos:ch.videos.length, quiz:ch.quiz.length, cartes:ch.flash.length, cc:ch.annales.length }[k];
+    return c ? ` <span class="pill-n">${c}</span>` : '';
   }
 
-  function renderSubPanel(s){
-    const p = $('#subpanel');
-    const t = state.subTab;
-    if (t === 'cours' || t === 'exos'){
-      const list = t === 'cours' ? s.chapters : s.exercises;
-      const tag = t === 'cours' ? 'Ch.' : 'Série';
-      p.innerHTML = `<ul class="doc-list">${list.map((c,i) => `<li class="doc"><span class="doc-num">${tag} ${i+1}</span><span class="doc-title">${esc(c)}</span><span class="soon">À ajouter</span></li>`).join('')}</ul>
-        <p class="note">${t === 'cours' ? 'Ces chapitres sont des exemples. Quand tu m\'envoies tes cours, ils apparaîtront ici en fiches faciles à relire.' : 'Les exercices arriveront avec leurs corrigés, à afficher quand tu as fini.'}</p>`;
+  function renderSubPanel(s, ch){
+    const p = $('#subpanel'), t = state.subTab, key = s.id + ':' + ch.id + ':';
+    if (t === 'cours'){
+      p.innerHTML = `
+        ${ch.objectifs.length ? `<section class="objs"><h3>Ce qu’il faut savoir faire</h3><ul>${ch.objectifs.map(o => `<li>${mdInline(o)}</li>`).join('')}</ul></section>` : ''}
+        <div class="listen">
+          <button class="btn sm" type="button" id="tts-play">Écouter le cours</button>
+          <button class="btn ghost sm" type="button" id="tts-pause" hidden>Pause</button>
+          <button class="btn ghost sm" type="button" id="tts-stop" hidden>Arrêter</button>
+          <label class="tts-rate" for="tts-rate">Vitesse <select id="tts-rate"><option value="0.85">lente</option><option value="1" selected>normale</option><option value="1.2">rapide</option><option value="1.4">très rapide</option></select></label>
+          <span class="muted tts-note">Voix de ton appareil. Sur ordinateur, Edge a les voix françaises les plus naturelles.</span>
+        </div>
+        ${ch.rappels ? `<details class="rappels"><summary>Rappels de base avant de commencer</summary><div class="prose">${md(ch.rappels)}</div></details>` : ''}
+        <div class="prose">${md(ch.cours)}</div>
+        ${ch.liens.length ? `<section class="links-box"><h3>Pour aller plus loin</h3><ul>${ch.liens.map(l => `<li><a href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])}</a></li>`).join('')}</ul></section>` : ''}`;
+      const sync = () => { $('#tts-play').hidden = TTS.playing; $('#tts-pause').hidden = !TTS.playing; $('#tts-stop').hidden = !TTS.playing; $('#tts-pause').textContent = TTS.paused ? 'Reprendre' : 'Pause'; };
+      $('#tts-play').addEventListener('click', () => { speak(CL.speakable('Objectifs. ' + ch.objectifs.join('. ') + '.\n' + ch.cours), +$('#tts-rate').value, sync); sync(); });
+      $('#tts-pause').addEventListener('click', () => { try { if (TTS.paused){ speechSynthesis.resume(); TTS.paused = false; } else { speechSynthesis.pause(); TTS.paused = true; } } catch (e) {} sync(); });
+      $('#tts-stop').addEventListener('click', () => { stopSpeak(); sync(); });
     }
-    else if (t === 'videos'){
-      p.innerHTML = `<div class="video-list">${s.videos.map(v => `<a class="video" href="https://www.youtube.com/results?search_query=${encodeURIComponent(v)}" target="_blank" rel="noopener"><span class="play" aria-hidden="true"></span><span><span class="video-title">${esc(v.charAt(0).toUpperCase() + v.slice(1))}</span><span class="video-src">Recherche YouTube</span></span></a>`).join('')}</div>
-        <p class="note">Pour l'instant ce sont des recherches YouTube. Je les remplacerai par les meilleures vidéos, choisies une par une pour chaque chapitre.</p>`;
-    }
-    else if (t === 'quiz'){
-      const done = !!state.quizDone[s.id];
-      p.innerHTML = `<div class="box">
-        <p class="q-label">Quiz · question d'exemple</p>
-        <h3>${esc(s.quiz.q)}</h3>
-        <div class="options">${s.quiz.options.map((o,i) => `<button class="opt${done && i === s.quiz.answer ? ' ok' : ''}" type="button" data-i="${i}" ${done ? 'disabled' : ''}>${esc(o)}</button>`).join('')}</div>
-        <p class="feedback${done ? ' ok' : ''}" id="quiz-fb" aria-live="polite">${done ? 'Déjà réussi.' : ''}</p>
-      </div>`;
-      $$('.opt', p).forEach(b => b.addEventListener('click', () => {
-        const i = +b.dataset.i, fb = $('#quiz-fb');
-        if (i === s.quiz.answer){
-          b.classList.add('ok'); $$('.opt', p).forEach(x => x.disabled = true);
-          fb.className = 'feedback ok'; fb.textContent = 'Bonne réponse !';
-          if (!state.quizDone[s.id]){ state.quizDone[s.id] = true; addPoints(5, 'quiz réussi'); }
-        } else {
-          b.classList.add('bad'); fb.className = 'feedback bad'; fb.textContent = 'Pas tout à fait, réessaie.';
-        }
-      }));
-    }
-    else if (t === 'cartes'){
-      p.innerHTML = `<div class="cards">${s.cards.map(([f,b],i) => `<button class="flash" type="button" aria-pressed="false" data-i="${i}" aria-label="Carte ${i+1} : ${esc(f)}. Clique pour retourner.">
-          <span class="flash-inner"><span class="face"><span class="face-label">Question</span>${esc(f)}</span><span class="face face-back"><span class="face-label">Réponse</span>${esc(b)}</span></span></button>`).join('')}</div>
-        <p class="note">Clique sur une carte pour la retourner. +1 point la première fois.</p>`;
-      $$('.flash', p).forEach(b => b.addEventListener('click', () => {
-        const on = b.getAttribute('aria-pressed') !== 'true';
-        b.setAttribute('aria-pressed', on ? 'true' : 'false');
-        const key = s.id + '-' + b.dataset.i;
-        if (on && !state.cardsSeen[key]){ state.cardsSeen[key] = true; addPoints(1, 'flashcard révisée'); }
-      }));
+    else if (t === 'exos'){
+      p.innerHTML = (ch.warmup.length ? `<h3 class="part-h">Échauffement : les rappels utiles</h3>${ch.warmup.map(e => exoHTML(e, key)).join('')}` : '')
+        + `<h3 class="part-h">Exercices du chapitre</h3>` + (ch.exos.length ? ch.exos.map(e => exoHTML(e, key)).join('') : '<p class="muted">Pas d’exercice pour ce chapitre.</p>');
     }
     else if (t === 'cc'){
-      p.innerHTML = `<div class="cc-intro">
-          <p><strong>Format ECA.</strong> Fais le calcul sur ton brouillon, puis coche un chiffre de 0 à 9 dans chaque colonne. Le site te dit tout de suite si c'est juste.</p>
-          <p class="note">Sujet d'exemple · ${s.name}. Les vrais CC arriveront avec leurs corrections cachées.</p>
-        </div>
-        ${s.cc.map((q,qi) => ccQuestion(s,q,qi)).join('')}`;
-      p.addEventListener('change', e => {
-        const art = e.target.closest('.cc-q'); if (!art) return;
-        const qi = +art.dataset.q; const q = s.cc[qi];
-        $('.cc-readout .mono', art).textContent = readDigits(s, qi, q).map(d => d === null ? '_' : d).join('');
-        $$('.bubble span.key', art).forEach(x => x.classList.remove('key'));
-      });
+      p.innerHTML = (ch.annalesNote ? `<div class="note-box prose">${md(ch.annalesNote)}</div>` : '')
+        + `<div class="note-box"><p><strong>Format ECA.</strong> Fais le calcul au brouillon, puis colorie une case par ligne : le signe, chaque chiffre (avec les zéros de tête), la virgule est déjà placée. <strong>Vérifier</strong> te dit si la machine accepterait ton codage. Chaque grille juste rapporte 15 points.</p></div>`
+        + (ch.annales.length ? ch.annales.map(e => exoHTML(e, key)).join('') : '<p class="muted">Pas de sujet d’ancien CC rattaché à ce chapitre.</p>');
+    }
+    else if (t === 'videos'){
+      p.innerHTML = `<div class="video-list">${ch.videos.map(v => {
+          const m = String(v[2]).match(/[?&]v=([\w-]{11})/);
+          return `<a class="video" href="${esc(v[2])}" target="_blank" rel="noopener">
+            <span class="thumb">${m ? `<img src="https://i.ytimg.com/vi/${m[1]}/mqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">` : ''}<span class="${m ? 'play' : 'doc-ic'}" aria-hidden="true"></span></span>
+            <span class="video-txt"><span class="video-title">${esc(v[0])}</span><span class="video-src">${esc(v[1])}${v[3] ? ' · ' + esc(v[3]) : ''}</span>${v[4] ? `<span class="video-note">${esc(v[4])}</span>` : ''}</span>
+          </a>`; }).join('')}</div>
+        <p class="note">Les vidéos s’ouvrent sur YouTube dans un nouvel onglet.</p>`;
+    }
+    else if (t === 'quiz'){
+      let score = 0, answered = 0;
+      p.innerHTML = `<div class="quiz-head"><span>Score : <b id="qz-score">0</b> / ${ch.quiz.length}</span><span class="muted">+5 points par bonne réponse du premier coup</span></div>`
+        + ch.quiz.map((q,i) => `<article class="box qz" data-i="${i}">
+            <p class="q-label">Question ${i+1}${state.prog[key + 'q' + i] ? ' · déjà réussie' : ''}</p>
+            <div class="prose">${md(q.q)}</div>
+            <div class="options">${q.opts.map((o,j) => `<button class="opt" type="button" data-j="${j}">${mdInline(o)}</button>`).join('')}</div>
+            <div class="qz-exp prose" hidden></div>
+          </article>`).join('');
       p.addEventListener('click', e => {
-        const btn = e.target.closest('[data-act]'); if (!btn) return;
-        const art = btn.closest('.cc-q'); const qi = +art.dataset.q; const q = s.cc[qi];
-        const fb = $('.feedback', art);
-        if (btn.dataset.act === 'check'){
-          const ds = readDigits(s, qi, q);
-          if (ds.some(d => d === null)){ fb.className = 'feedback bad'; fb.textContent = 'Coche un chiffre dans chaque colonne.'; return; }
-          const val = parseInt(ds.join(''), 10);
-          if (val === q.answer){
-            fb.className = 'feedback ok'; fb.textContent = 'Juste !';
-            const key = s.id + '-' + qi;
-            if (!state.ccDone[key]){ state.ccDone[key] = true; addPoints(15, 'question de CC juste'); }
-          } else {
-            fb.className = 'feedback bad'; fb.textContent = 'Faux. Reprends ton calcul et réessaie.';
-          }
-        } else {
-          const sol = String(q.answer).padStart(q.digits, '0');
-          sol.split('').forEach((d,c) => { const inp = $('#cc-' + s.id + '-' + qi + '-' + c + '-' + d); if (inp) inp.nextElementSibling.classList.add('key'); });
-          fb.className = 'feedback'; fb.textContent = 'Correction : ' + q.answer + ' (cases entourées en vert).';
-        }
+        const b = e.target.closest('.opt'); if (!b) return;
+        const art = b.closest('.qz'), i = +art.dataset.i, q = ch.quiz[i], j = +b.dataset.j;
+        if (art.dataset.done) return;
+        art.dataset.done = '1'; answered++;
+        const ok = q.ok.includes(j);
+        $$('.opt', art).forEach(x => { x.disabled = true; if (q.ok.includes(+x.dataset.j)) x.classList.add('ok'); });
+        if (!ok) b.classList.add('bad'); else score++;
+        $('#qz-score').textContent = score;
+        const ex = $('.qz-exp', art); ex.hidden = false;
+        ex.innerHTML = `<p class="${ok ? 'feedback ok' : 'feedback bad'}">${ok ? 'Bonne réponse !' : 'Raté.'}</p>${md(q.exp)}`;
+        if (ok) award(key + 'q' + i, 5, 'bonne réponse au quiz');
+        if (answered === ch.quiz.length) toast('Quiz terminé : ' + score + ' / ' + ch.quiz.length);
       });
+    }
+    else if (t === 'cartes'){
+      const order = ch.flash.map((_,i) => i); let pos = 0, known = 0;
+      const draw = () => {
+        if (pos >= order.length){
+          p.innerHTML = `<div class="deck box"><h3>Paquet terminé</h3><p>${known} carte${known > 1 ? 's' : ''} sue${known > 1 ? 's' : ''} du premier coup sur ${ch.flash.length}.</p><button class="btn" type="button" id="fc-restart">Recommencer</button></div>`;
+          $('#fc-restart').addEventListener('click', () => { pos = 0; known = 0; order.splice(0, order.length, ...ch.flash.map((_,i) => i)); draw(); });
+          return;
+        }
+        const i = order[pos], [f, b] = ch.flash[i];
+        p.innerHTML = `<div class="deck">
+          <div class="deck-top"><span>Carte ${pos+1} / ${order.length}</span><span class="muted">Clique sur la carte pour la retourner</span></div>
+          <button class="flash big" type="button" aria-pressed="false" id="fc-card">
+            <span class="flash-inner"><span class="face"><span class="face-label">Question</span><span class="prose">${md(f)}</span></span><span class="face face-back"><span class="face-label">Réponse</span><span class="prose">${md(b)}</span></span></span>
+          </button>
+          <div class="deck-actions">
+            <button class="btn ghost" type="button" id="fc-again">À revoir</button>
+            <button class="btn" type="button" id="fc-know">Je savais</button>
+          </div>
+        </div>`;
+        $('#fc-card').addEventListener('click', e => {
+          const c = e.currentTarget; const on = c.getAttribute('aria-pressed') !== 'true';
+          c.setAttribute('aria-pressed', on ? 'true' : 'false');
+          if (on) award(key + 'f' + i, 1, 'flashcard révisée');
+        });
+        $('#fc-know').addEventListener('click', () => { known++; pos++; draw(); });
+        $('#fc-again').addEventListener('click', () => { order.push(i); pos++; draw(); });
+      };
+      draw();
+    }
+    if (t === 'exos' || t === 'cc') bindExos(p, ch, key);
+  }
+
+  function exoHTML(e, key){
+    const lvl = Math.max(1, Math.min(3, e.level || 1));
+    const hasEca = e.eca && e.eca.length;
+    const done = !hasEca && state.prog[key + e.id + ':fait'];
+    return `<article class="exo" data-exo="${esc(e.id)}">
+      <header><span class="lvl" title="Difficulté ${lvl} sur 3">${'●'.repeat(lvl)}${'○'.repeat(3-lvl)}</span><h4>${mdInline(e.title || '')}</h4>${e.src ? `<span class="src">${esc(e.src)}</span>` : ''}</header>
+      <div class="prose">${md(e.stmt)}</div>
+      ${hasEca ? e.eca.map((x,j) => ecaHTML(x, key + e.id + ':' + j)).join('') : ''}
+      <div class="exo-actions">
+        ${e.hints && e.hints.length ? `<button class="btn ghost sm" type="button" data-hint>Un indice (${e.hints.length})</button>` : ''}
+        <button class="btn ghost sm" type="button" data-sol>Voir la correction</button>
+        ${hasEca ? '' : `<button class="btn sm" type="button" data-done ${done ? 'disabled' : ''}>${done ? 'Réussi' : 'Je l’ai réussi (+5)'}</button>`}
+      </div>
+      <ol class="hints"></ol>
+      <div class="sol prose" hidden></div>
+    </article>`;
+  }
+  const ECA_LAB = id => ({ s:'signe', ms:'signe', es:'signe exp.', vf:'', q:'' })[id] ?? (/^d/.test(id) ? 'chiffre ' + (+id.slice(1) + 1) : /^i/.test(id) ? 'avant virgule' : /^f/.test(id) ? 'après virgule' : id === 'm0' ? 'mantisse' : /^m/.test(id) ? 'décimale' : /^e/.test(id) ? 'exposant' : '');
+  function ecaHTML(parts, k){
+    let spec, ex;
+    try { spec = CL.ecaParse(parts); ex = CL.ecaExpected(spec); } catch (err) { return ''; }
+    const multi = ex.rows.some(r => r.multi && r.multi.length > 1);
+    let h = `<div class="eca" data-key="${esc(k)}" data-spec="${esc(JSON.stringify(parts))}"${multi ? ' data-multi="1"' : ''}>
+      <p class="eca-q">${mdInline(spec.label)}${state.prog[k] ? ' <span class="mini">déjà réussie</span>' : ''}</p><div class="eca-grid">`;
+    const boxes = r => r.choices.map(c => `<button type="button" class="eca-box" data-r="${r.id}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+    for (let i = 0; i < ex.rows.length; i++){
+      const r = ex.rows[i];
+      if (r.comma){ h += '<div class="eca-sep">virgule</div>'; continue; }
+      if (r.x10){ h += '<div class="eca-sep">× 10 puissance</div>'; continue; }
+      if (r.unit){ const nx = ex.rows[i+1]; h += `<div class="eca-row"><span class="eca-lab">${esc(r.unit)}</span><div class="eca-boxes">${boxes(r)}<span class="eca-gap"></span>${boxes(nx)}</div></div>`; i++; continue; }
+      h += `<div class="eca-row"><span class="eca-lab">${esc(ECA_LAB(r.id))}</span><div class="eca-boxes">${boxes(r)}</div></div>`;
+    }
+    return h + `</div><div class="exo-actions"><button class="btn sm" type="button" data-eca-check>Vérifier</button><button class="btn ghost sm" type="button" data-eca-show>Voir le bon codage</button><button class="btn ghost sm" type="button" data-eca-clear>Effacer</button></div><p class="eca-res" aria-live="polite"></p></div>`;
+  }
+  function bindExos(p, ch, key){
+    const byId = {}; exoList(ch).forEach(e => byId[e.id] = e);
+    p.addEventListener('click', ev => {
+      const box = ev.target.closest('.eca');
+      if (box) return ecaClick(ev, box);
+      const art = ev.target.closest('.exo'); if (!art) return;
+      const e = byId[art.dataset.exo]; if (!e) return;
+      if (ev.target.closest('[data-hint]')){
+        const ol = $('.hints', art), n = ol.children.length;
+        if (n < e.hints.length){ const li = document.createElement('li'); li.className = 'prose'; li.innerHTML = '<b>Indice ' + (n+1) + '.</b> ' + mdInline(e.hints[n]); ol.appendChild(li); }
+        const b = ev.target.closest('[data-hint]'); const left = e.hints.length - ol.children.length;
+        b.textContent = left ? 'Un autre indice (' + left + ')' : 'Plus d’indice'; b.disabled = !left;
+      }
+      if (ev.target.closest('[data-sol]')){
+        const sol = $('.sol', art), b = ev.target.closest('[data-sol]');
+        if (!sol.innerHTML) sol.innerHTML = '<p class="q-label">Correction</p>' + md(e.sol);
+        sol.hidden = !sol.hidden; b.textContent = sol.hidden ? 'Voir la correction' : 'Cacher la correction';
+      }
+      if (ev.target.closest('[data-done]')){
+        const b = ev.target.closest('[data-done]');
+        award(key + e.id + ':fait', 5, 'exercice réussi'); b.disabled = true; b.textContent = 'Réussi';
+      }
+    });
+  }
+  function ecaClick(ev, box){
+    const b = ev.target.closest('.eca-box'), res = $('.eca-res', box);
+    if (b){
+      if (!box.dataset.multi) $$('.eca-box[data-r="' + b.dataset.r + '"]', box).forEach(x => { if (x !== b) x.classList.remove('on'); });
+      b.classList.toggle('on');
+      $$('.eca-box', box).forEach(x => x.classList.remove('good','miss')); res.textContent = ''; res.className = 'eca-res';
+      return;
+    }
+    const spec = CL.ecaParse(JSON.parse(box.dataset.spec)), ex = CL.ecaExpected(spec);
+    if (ev.target.closest('[data-eca-clear]')){ $$('.eca-box', box).forEach(x => x.classList.remove('on','good','miss')); res.textContent = ''; return; }
+    if (ev.target.closest('[data-eca-show]')){
+      $$('.eca-box', box).forEach(x => x.classList.remove('on','good','miss'));
+      ex.rows.forEach(r => { if (!r.id) return; (r.multi || [r.ans]).forEach(a => { const x = $('.eca-box[data-r="' + r.id + '"][data-c="' + CSS.escape(a) + '"]', box); if (x) x.classList.add('on','good'); }); });
+      res.className = 'eca-res'; res.textContent = 'Codage attendu : ' + ex.desc; return;
+    }
+    if (ev.target.closest('[data-eca-check]')){
+      const sel = r => new Set($$('.eca-box.on[data-r="' + r.id + '"]', box).map(x => x.dataset.c));
+      const match = X => X.rows.every(r => { if (!r.id) return true; const want = new Set(r.multi || [r.ans]); const s = sel(r); return s.size === want.size && [...want].every(w => s.has(w)); });
+      let ok = match(ex);
+      const altOk = !ok && (spec.o.alt ? String(spec.o.alt).split(';') : []).some(v => { try { return match(CL.ecaExpected(Object.assign({}, spec, { value:v }))); } catch (e) { return false; } });
+      if (altOk){ ok = true; $$('.eca-box', box).forEach(x => { x.classList.remove('miss'); x.classList.toggle('good', x.classList.contains('on')); }); }
+      else ex.rows.forEach(r => { if (!r.id) return; const want = new Set(r.multi || [r.ans]); $$('.eca-box[data-r="' + r.id + '"]', box).forEach(x => { const on = x.classList.contains('on'), w = want.has(x.dataset.c); x.classList.toggle('miss', on !== w); x.classList.toggle('good', on && w); }); });
+      res.className = 'eca-res ' + (ok ? 'ok' : 'ko');
+      res.textContent = altOk ? 'Accepté : c’est la valeur retenue par la correction officielle.' : ok ? 'Tout juste : la machine accepterait ce codage.' : 'Codage refusé. Les cases entourées de rouge sont à corriger.';
+      if (ok) award(box.dataset.key, 15, 'question de CC juste');
     }
   }
 
-  function ccQuestion(s, q, qi){
-    const cols = Array.from({ length:q.digits }, (_,c) => c);
-    return `<article class="cc-q" data-q="${qi}">
-      <div class="cc-text">
-        <p class="q-label">Question ${qi+1}</p>
-        <p class="cc-stmt">${esc(q.q)}</p>
-        <p class="cc-readout">Ta réponse : <span class="mono">${'_'.repeat(q.digits)}</span></p>
-        <div class="cc-actions">
-          <button class="btn" type="button" data-act="check">Vérifier</button>
-          <button class="btn ghost" type="button" data-act="show">Voir la correction</button>
-        </div>
-        <p class="feedback" aria-live="polite"></p>
-      </div>
-      <fieldset class="sheet">
-        <legend>Grille de réponse</legend>
-        <div class="sheet-cols">${cols.map(c => {
-          const place = PLACE[q.digits - 1 - c];
-          return `<div class="sheet-col" role="radiogroup" aria-label="Chiffre des ${place}"><span class="col-label">${place}</span>${
-            [0,1,2,3,4,5,6,7,8,9].map(d => `<label class="bubble"><input type="radio" name="cc-${s.id}-${qi}-${c}" id="cc-${s.id}-${qi}-${c}-${d}" value="${d}" aria-label="${d}"><span>${d}</span></label>`).join('')
-          }</div>`; }).join('')}</div>
-      </fieldset>
-    </article>`;
-  }
-  function readDigits(s, qi, q){
-    return Array.from({ length:q.digits }, (_,c) => { const r = $(`input[name="cc-${s.id}-${qi}-${c}"]:checked`); return r ? r.value : null; });
-  }
+  /* agrandir une figure */
+  document.addEventListener('click', e => {
+    const z = e.target.closest('[data-zoom]');
+    if (z){ const o = document.createElement('div'); o.className = 'lightbox'; o.innerHTML = '<img alt="" src="' + esc(z.dataset.zoom) + '"><button class="btn" type="button">Fermer</button>'; o.addEventListener('click', () => o.remove()); document.body.appendChild(o); }
+  });
 
   /* ---------- Calendrier ---------- */
   function renderCalendar(){
@@ -1167,8 +1482,8 @@ input:focus-visible{outline:2px solid var(--pen);outline-offset:1px}
       <div class="sec-head"><h2>Motivation</h2><p class="muted">Tu es <strong>${myRank}<sup>e</sup></strong> sur ${all.length} avec <strong class="mono">${state.points} points</strong>. Chaque palier de points débloque un cadeau pour ton perso. Rien ne se dépense : tes points restent dans le classement.</p></div>
       <div class="rules">
         <div class="rule"><span class="rule-pts">+10</span><span class="rule-txt">Pomodoro de travail terminé</span></div>
-        <div class="rule"><span class="rule-pts">+15</span><span class="rule-txt">Question de CC juste</span></div>
-        <div class="rule"><span class="rule-pts">+5</span><span class="rule-txt">Quiz réussi</span></div>
+        <div class="rule"><span class="rule-pts">+15</span><span class="rule-txt">Grille de CC juste</span></div>
+        <div class="rule"><span class="rule-pts">+5</span><span class="rule-txt">Bonne réponse au quiz ou exercice réussi</span></div>
         <div class="rule"><span class="rule-pts">+1</span><span class="rule-txt">Flashcard révisée</span></div>
       </div>
       <div class="moti-grid">
@@ -1356,7 +1671,7 @@ input:focus-visible{outline:2px solid var(--pen);outline-offset:1px}
     $('.login-card .hint').textContent = 'Ton prénom et ton code te sont donnés par l\'organisateur du groupe. Une fois connecté, tu restes connecté sur cet appareil.';
     $('#login-code').value = '';
     $$('.tag').forEach(t => t.hidden = true);
-    $('.demo-note').textContent = 'Les quiz, flashcards et questions de CC sont encore des exemples, en attendant tes vrais cours.';
+    $('.demo-note').hidden = true;
     fb.A.onAuthStateChanged(fb.auth, user => {
       if (user) loadProfile(user);
       else { stopLive(); show('login'); }
