@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
-<link rel="stylesheet" href="lib/cahier.css?v=4">
+<link rel="stylesheet" href="lib/cahier.css?v=5">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
 /* Layout : cahier à petits carreaux. En-tête collant (marque, points, 5 onglets), contenu sur 1080px max.
@@ -29,7 +29,8 @@
   --fluo-ink:#2B2100;
   --ok:#137A48; --ok-bg:#E2F4EA;
   --bad:#B3202D; --bad-bg:#FBE4E6;
-  --s-maths:#3D6BFF; --s-physique:#FF6B1A; --s-chimie:#0FA37A; --s-biologie:#E0408E; --s-pm:#8B5CF6; --s-if:#0EA5E9; --s-ge0:#D97706;
+  --s-maths:#3A5BD9; --s-physique:#D33A44; --s-chimie:#C42A78; --s-biologie:#E0408E; --s-pm:#0B7F77; --s-if:#1F7D35; --s-ge0:#A35F00;
+  --k-def:#2F6FE4; --k-meth:#0B7F5A; --k-ex:#A86200; --k-warn:#D93A3F; --k-tip:#8A6D00; --k-tip-fill:#FFD93D; --k-rem:#6F6596; --k-ink:#FFFFFF;
   --edge:#1E1640; --shadow:#1E1640; --on-subj:#FFFFFF;
   --c-travail:#5B8CFF; --c-cal:#FF8A3D; --c-jours:#FFD93D; --c-moti:#FF6FAE; --c-pomo:#2ED3A0; --c-msg:#B18CFF; --c-outils:#4FD1E8; --tc-ink:#1E1640;
   --av1:#7C8CFF; --av2:#FF9F6E; --av3:#3FBF9B; --av4:#EE79BB;
@@ -47,7 +48,8 @@
     --grid:rgba(168,139,255,.07); --pen:#A88BFF; --pen-ink:#140B2E; --pen-soft:#2C2254;
     --fluo:#FFD93D; --fluo-ink:#2B2100;
     --ok:#5ED49B; --ok-bg:#12301F; --bad:#FF8C95; --bad-bg:#3A181D;
-    --s-maths:#7FA0FF; --s-physique:#FF9A5C; --s-chimie:#3FD6A8; --s-biologie:#FF7BBE; --s-pm:#B79BFF; --s-if:#5CC8F5; --s-ge0:#F5B041;
+    --s-maths:#8FA4FF; --s-physique:#FF8A8F; --s-chimie:#FF85BF; --s-biologie:#FF7BBE; --s-pm:#52D6CB; --s-if:#74DC85; --s-ge0:#FFC24D;
+    --k-def:#86AEFF; --k-meth:#5FD9A8; --k-ex:#FFB45C; --k-warn:#FF8A8F; --k-tip:#FFD84D; --k-tip-fill:#FFD93D; --k-rem:#B9AEE6; --k-ink:#140B2E;
     --edge:#5B4C9E; --shadow:#06040F; --on-subj:#140B2E;
     color-scheme:dark;
   }
@@ -57,7 +59,8 @@
   --grid:rgba(168,139,255,.07); --pen:#A88BFF; --pen-ink:#140B2E; --pen-soft:#2C2254;
   --fluo:#FFD93D; --fluo-ink:#2B2100;
   --ok:#5ED49B; --ok-bg:#12301F; --bad:#FF8C95; --bad-bg:#3A181D;
-  --s-maths:#7FA0FF; --s-physique:#FF9A5C; --s-chimie:#3FD6A8; --s-biologie:#FF7BBE; --s-pm:#B79BFF; --s-if:#5CC8F5; --s-ge0:#F5B041;
+  --s-maths:#8FA4FF; --s-physique:#FF8A8F; --s-chimie:#FF85BF; --s-biologie:#FF7BBE; --s-pm:#52D6CB; --s-if:#74DC85; --s-ge0:#FFC24D;
+    --k-def:#86AEFF; --k-meth:#5FD9A8; --k-ex:#FFB45C; --k-warn:#FF8A8F; --k-tip:#FFD84D; --k-tip-fill:#FFD93D; --k-rem:#B9AEE6; --k-ink:#140B2E;
   --edge:#5B4C9E; --shadow:#06040F; --on-subj:#140B2E;
   color-scheme:dark;
 }
@@ -562,20 +565,65 @@ details.demo summary{cursor:pointer;font-weight:700}
 .aap-box{margin:0 0 14px}
 .cx .modal{z-index:40}
 
+/* pages de matière et de chapitre : bandeau coloré, cahier teinté */
+.chap-banner{position:relative;overflow:hidden;background:var(--subj);color:var(--on-subj);border:2px solid var(--edge);border-radius:22px;padding:16px 20px 18px;box-shadow:5px 5px 0 var(--shadow)}
+.chap-banner::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(color-mix(in srgb,var(--on-subj) 26%,transparent) 2px,transparent 2.6px);background-size:18px 18px;-webkit-mask-image:linear-gradient(105deg,transparent 40%,#000 95%);mask-image:linear-gradient(105deg,transparent 40%,#000 95%)}
+.chap-banner>*{position:relative;z-index:1}
+.chap-banner .back-link{color:var(--on-subj);opacity:.92}
+.chap-banner .back-link:hover{opacity:1;text-decoration:underline}
+.chap-banner h2{color:var(--on-subj)}
+.chap-banner .muted{color:color-mix(in srgb,var(--on-subj) 85%,transparent)}
+.chap-banner .dot{background:var(--on-subj)}
+.chap-banner .chap-num{background:var(--on-subj);color:var(--subj)}
+.chap-banner .chap-pct{color:var(--on-subj)}
+.chap-banner .bar-track{background:color-mix(in srgb,var(--on-subj) 22%,transparent)}
+.chap-banner .bar-fill{background:var(--fluo)!important}
+#cxpanel{background:color-mix(in srgb,var(--c) 6%,var(--surface));border:2px solid var(--edge);border-radius:22px;padding:22px clamp(14px,3vw,30px) 26px;box-shadow:6px 6px 0 color-mix(in srgb,var(--c) 45%,var(--shadow));margin-top:14px}
+.chap-list .chap{background:color-mix(in srgb,var(--subj) 7%,var(--surface))}
+.chap-list .chap-num{background:var(--subj);color:var(--on-subj)}
+.subj-card{background:linear-gradient(180deg,color-mix(in srgb,var(--subj) 22%,var(--surface)),color-mix(in srgb,var(--subj) 6%,var(--surface)));border-top:8px solid var(--subj)}
+
+/* personnages du groupe */
+.rank li{grid-template-columns:34px 40px minmax(0,1fr) auto}
+.rank-av{width:40px;height:auto}
+.group-box{margin-top:22px}
+.crew{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:12px}
+.crew-card{position:relative;margin:0;display:grid;justify-items:center;text-align:center;gap:4px;padding:14px 8px 12px;border:2px solid var(--edge);border-radius:16px;background:var(--surface);box-shadow:3px 3px 0 var(--shadow);min-width:0}
+.crew-card.me{background:color-mix(in srgb,var(--pen) 14%,var(--surface));box-shadow:4px 4px 0 var(--pen)}
+.crew-av{width:92px;height:auto}
+.crew-rank{position:absolute;top:8px;left:8px;font-family:var(--font-mono);font-weight:700;font-size:.78rem;width:26px;height:26px;display:grid;place-items:center;border-radius:50%;border:2px solid var(--edge);background:var(--surface)}
+.crew-card:nth-child(-n+3) .crew-rank{background:var(--fluo);color:var(--fluo-ink)}
+.crew-card figcaption{display:grid;gap:2px;min-width:0}
+.crew-card b{font-family:var(--font-display);font-weight:600;overflow-wrap:anywhere}
+.crew-card small{font-size:.75rem;color:var(--muted);font-weight:600}
+.crew-pts{font-family:var(--font-mono);font-size:.78rem}
+.msg-av{width:26px;height:auto;vertical-align:middle;margin-right:4px}
+
 /* bienvenue et au revoir */
-.hello{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px max(16px,env(safe-area-inset-right,0px)) 20px max(16px,env(safe-area-inset-left,0px));background:color-mix(in srgb,var(--ink) 45%,transparent)}
-.hello-card{position:relative;overflow:hidden;width:min(480px,100%);display:grid;gap:12px;justify-items:start;background:var(--surface);border:2px solid var(--edge);box-shadow:6px 6px 0 var(--shadow);border-radius:20px;padding:34px 26px 24px;animation:hello-pop .35s cubic-bezier(.2,1.4,.4,1)}
-.hello-card h2{font-size:clamp(1.5rem,4.5vw,2rem)}
-.hello-card .eyebrow{margin:0}
-.hello-card .muted{margin:0}
-.bye-card h1{font-size:clamp(1.6rem,5vw,2.2rem)}
-.bye-card{position:relative;overflow:hidden}
-.credit{margin:0;padding:12px 14px;border:2px dashed var(--line);border-radius:14px;background:var(--sunken);font-size:.95rem}
+.hello{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px max(16px,env(safe-area-inset-right,0px)) 20px max(16px,env(safe-area-inset-left,0px));background:radial-gradient(circle at 15% 20%,color-mix(in srgb,var(--c-moti) 55%,transparent),transparent 45%),radial-gradient(circle at 85% 25%,color-mix(in srgb,var(--c-travail) 55%,transparent),transparent 45%),radial-gradient(circle at 50% 90%,color-mix(in srgb,var(--c-pomo) 50%,transparent),transparent 50%),color-mix(in srgb,var(--ink) 35%,transparent)}
+.hello-card{position:relative;overflow:hidden;width:min(500px,100%);display:grid;background:var(--surface);border:3px solid var(--edge);box-shadow:8px 8px 0 var(--shadow);border-radius:24px;animation:hello-pop .45s cubic-bezier(.2,1.4,.4,1)}
+.fiesta{position:relative;overflow:hidden;display:grid;gap:10px;justify-items:start;padding:30px 26px 26px;background:linear-gradient(125deg,#6C3BFF 0%,#C2349E 55%,#F0603A 100%);color:#fff;border-bottom:3px solid var(--edge)}
+.fiesta-sunset{background:linear-gradient(125deg,#E03E78 0%,#F0603A 45%,#E89B00 100%)}
+.fiesta::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.28) 2px,transparent 2.6px);background-size:20px 20px;-webkit-mask-image:linear-gradient(110deg,transparent 35%,#000);mask-image:linear-gradient(110deg,transparent 35%,#000)}
+.fiesta h1,.fiesta h2{position:relative;color:#fff;font-size:clamp(1.6rem,5vw,2.2rem);line-height:1.1;text-shadow:2px 2px 0 rgba(30,22,64,.35)}
+.fiesta-chip{position:relative;margin:0;font-family:var(--font-display);font-weight:600;font-size:.85rem;background:var(--fluo);color:var(--fluo-ink);border:2px solid var(--edge);border-radius:999px;padding:3px 12px;box-shadow:2px 2px 0 var(--shadow);transform:rotate(-3deg)}
+.fiesta-body{display:grid;gap:14px;justify-items:start;padding:22px 26px 24px;background:linear-gradient(180deg,color-mix(in srgb,var(--fluo) 14%,var(--surface)),var(--surface))}
+.fiesta-body p{margin:0}
+.fiesta-btn{background:var(--fluo);color:var(--fluo-ink);border:2px solid var(--edge);box-shadow:3px 3px 0 var(--shadow);font-family:var(--font-display);font-size:1.05rem;padding:11px 22px}
+.fiesta-btn:hover{filter:none;transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--shadow)}
+.sh{position:absolute;pointer-events:none;border:3px solid rgba(255,255,255,.85)}
+.sh1{width:56px;height:56px;border-radius:50%;right:22px;top:-14px;background:var(--fluo);border-color:var(--edge)}
+.sh2{width:30px;height:30px;border-radius:50%;right:92px;top:26px;background:transparent}
+.sh3{width:26px;height:26px;right:34px;bottom:18px;background:#2ED3A0;border-color:var(--edge);transform:rotate(18deg);border-radius:6px}
+.sh4{width:16px;height:16px;border-radius:50%;right:130px;bottom:14px;background:#fff;border:0}
+.sh1,.sh3{animation:sh-float 3.2s ease-in-out infinite alternate}
+.sh2,.sh4{animation:sh-float 2.6s ease-in-out infinite alternate-reverse}
+.bye-card{width:min(520px,100%)}
+#screen-bye{background:radial-gradient(circle at 12% 18%,color-mix(in srgb,var(--c-moti) 40%,transparent),transparent 42%),radial-gradient(circle at 88% 22%,color-mix(in srgb,var(--c-cal) 40%,transparent),transparent 42%),radial-gradient(circle at 50% 95%,color-mix(in srgb,var(--c-travail) 35%,transparent),transparent 50%),var(--paper)}
+.credit{margin:0;padding:12px 14px;border:2px dashed var(--line);border-radius:14px;background:var(--surface);font-size:.95rem}
 .credit b{font-family:var(--font-display);font-weight:600}
-.confetti{position:absolute;inset:0 0 auto;height:14px;display:flex}
-.confetti i{flex:1}
-.confetti i:nth-child(1){background:var(--s-maths)}.confetti i:nth-child(2){background:var(--s-physique)}.confetti i:nth-child(3){background:var(--fluo)}.confetti i:nth-child(4){background:var(--s-chimie)}.confetti i:nth-child(5){background:var(--s-pm)}.confetti i:nth-child(6){background:var(--c-moti)}.confetti i:nth-child(7){background:var(--s-if)}
 @keyframes hello-pop{from{transform:scale(.85) rotate(-2deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes sh-float{from{translate:0 0}to{translate:0 -8px}}
 
 /* badges */
 .badges-box{margin-top:22px}
@@ -590,6 +638,7 @@ details.demo summary{cursor:pointer;font-weight:700}
 .bdg.got{border:2px solid var(--edge);box-shadow:4px 4px 0 var(--shadow);background:color-mix(in srgb,var(--bc) 12%,var(--surface));color:var(--ink)}
 .bdg.got .bdg-ic{border:3px solid var(--edge);background:var(--bc);color:var(--on-subj);transform:rotate(-8deg);box-shadow:2px 2px 0 var(--shadow)}
 
+@media (prefers-reduced-motion: reduce){.sh,.hello-card{animation:none!important}}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
@@ -626,14 +675,17 @@ details.demo summary{cursor:pointer;font-weight:700}
 <!-- =============== AU REVOIR =============== -->
 <section id="screen-bye" hidden>
   <div class="wrap login-wrap">
-    <div class="login-card bye-card">
-      <div class="confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <div style="display:grid;gap:10px">
+    <div class="hello-card bye-card">
+      <div class="fiesta fiesta-sunset">
+        <span class="sh sh1" aria-hidden="true"></span><span class="sh sh2" aria-hidden="true"></span><span class="sh sh3" aria-hidden="true"></span><span class="sh sh4" aria-hidden="true"></span>
+        <p class="fiesta-chip">À bientôt</p>
         <h1>Merci d’avoir visité le QG des Finaux !</h1>
-        <p class="muted" id="bye-sub">À bientôt. Bon courage pour les révisions, on lâche rien jusqu’aux finaux.</p>
       </div>
-      <p class="credit">Site écrit par <b>Nicolas</b> et <b>Timeo</b>, coécrit par <b>Claude</b> (IA).</p>
-      <button class="btn wide" type="button" id="bye-again">Se reconnecter</button>
+      <div class="fiesta-body">
+        <p id="bye-sub">Bon courage pour les révisions, on lâche rien jusqu’aux finaux.</p>
+        <p class="credit">Site écrit par <b>Nicolas</b> et <b>Timeo</b>, coécrit par <b>Claude</b> (IA).</p>
+        <button class="btn fiesta-btn wide" type="button" id="bye-again">Se reconnecter</button>
+      </div>
     </div>
   </div>
 </section>
@@ -748,18 +800,23 @@ details.demo summary{cursor:pointer;font-weight:700}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="hello" id="hello" hidden>
   <div class="hello-card" role="dialog" aria-modal="true" aria-labelledby="hello-t">
-    <div class="confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <p class="eyebrow">Code accepté</p>
-    <h2 id="hello-t">Bienvenue sur le site de révision !</h2>
-    <p class="muted" id="hello-sub">Cours, exercices, quiz, examens blancs et tout le groupe pour s’entraider. On s’y met ?</p>
-    <button class="btn" type="button" id="hello-go">C’est parti</button>
+    <div class="fiesta">
+      <span class="sh sh1" aria-hidden="true"></span><span class="sh sh2" aria-hidden="true"></span><span class="sh sh3" aria-hidden="true"></span><span class="sh sh4" aria-hidden="true"></span>
+      <p class="fiesta-chip">Code accepté</p>
+      <h2 id="hello-t">Bienvenue sur le site de révision !</h2>
+    </div>
+    <div class="fiesta-body">
+      <p id="hello-sub">Cours, exercices, quiz, examens blancs et tout le groupe pour s’entraider. On s’y met ?</p>
+      <button class="btn fiesta-btn" type="button" id="hello-go">C’est parti</button>
+    </div>
   </div>
 </div>
 <div class="cx"><div class="modal" id="modal" hidden><div class="modal-card" role="dialog" aria-modal="true" aria-label="Fenêtre"><div id="modalBody"></div></div></div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
-<script src="lib/cours-lib.js?v=4"></script>
-<script src="lib/cahier.js?v=4"></script>
+<script>window.QG_DATA_V = 2;</script>
+<script src="lib/cours-lib.js?v=5"></script>
+<script src="lib/cahier.js?v=5"></script>
 <script>
 (function(){
   const $ = (s, el) => (el || document).querySelector(s);
@@ -847,7 +904,7 @@ details.demo summary{cursor:pointer;font-weight:700}
     { id:'av5', name:'Soleil', unlock:550 }, { id:'av6', name:'Cerise', unlock:750 }
   ];
   const TITLES = [ { min:0, name:'Nouveau' }, { min:150, name:'Bosseur' }, { min:300, name:'Machine à réviser' }, { min:500, name:'Cerveau en feu' }, { min:800, name:'Légende du QG' } ];
-  const FRIENDS = [420,385,350,310,290,260,240,215,190,160,140,120,95,60].map((p,i) => ({ name:'Pote ' + (i+1), points:p }));
+  const FRIENDS = [420,385,350,310,290,260,240,215,190,160,140,120,95,60].map((p,i) => ({ name:'Pote ' + (i+1), points:p, demo:i }));
   const PLACE = ['unités','dizaines','centaines','milliers'];
 
   const state = {
@@ -934,14 +991,14 @@ details.demo summary{cursor:pointer;font-weight:700}
   function startLive(){
     stopLive();
     liveStops.push(fb.F.onSnapshot(fb.F.collection(fb.db, 'users'), snap => {
-      state.players = snap.docs.map(x => ({ uid:x.id, name:x.data().name || '?', points:x.data().points || 0, badges:x.data().badges || 0 }));
+      state.players = snap.docs.map(x => { const d = x.data(); return { uid:x.id, name:d.name || '?', points:d.points || 0, badges:d.badges || 0, equipped:d.equipped || { tete:'cap' }, color:d.color || 'av1' }; });
       if (state.tab === 'motivation' && !$('#screen-app').hidden) renderMotivation();
     }, e => console.error(e)));
     const q = fb.F.query(fb.F.collection(fb.db, 'messages'), fb.F.orderBy('createdAt', 'desc'), fb.F.limit(150));
     liveStops.push(fb.F.onSnapshot(q, snap => {
       state.messages = snap.docs.map(x => {
         const m = x.data(); const t = m.createdAt ? m.createdAt.toMillis() : Date.now();
-        return { from:m.name || '?', tag:m.tag || 'Général', text:m.text || '', ts:t, time:fmtMsgTime(t), me:m.uid === state.uid, unread:m.uid !== state.uid && t > (state.lastSeen || 0) };
+        return { uid:m.uid, from:m.name || '?', tag:m.tag || 'Général', text:m.text || '', ts:t, time:fmtMsgTime(t), me:m.uid === state.uid, unread:m.uid !== state.uid && t > (state.lastSeen || 0) };
       }).reverse();
       updateBadge();
       if (state.tab === 'messages' && !$('#screen-app').hidden) renderMessages();
@@ -1143,7 +1200,7 @@ details.demo summary{cursor:pointer;font-weight:700}
   }
   function subjHead(s){
     const d = parseDate(s.exam.date);
-    return `<div class="subj-head" style="--subj:var(--s-${s.color})">
+    return `<div class="subj-head chap-banner" style="--subj:var(--s-${s.color})">
       <button class="back-link" type="button" id="back-btn">← Toutes les matières</button>
       <div class="subj-title"><span class="dot"></span><h2>${s.name}</h2><span class="jchip">${jLabel(daysLeft(s))}</span></div>
       <p class="muted">Examen ${fmtLong(d)}${s.exam.start ? ', ' + fmtRange(s.exam) : ''} · ${s.exam.room}</p>
@@ -1187,7 +1244,7 @@ details.demo summary{cursor:pointer;font-weight:700}
     const list = D.chapters, i = list.indexOf(ch);
     const pct = Math.round(CX.chapProgress(u.id, ch) * 100);
     root.innerHTML = `
-      <div class="subj-head" style="--subj:var(--s-${s.color})">
+      <div class="subj-head chap-banner" style="--subj:var(--s-${s.color})">
         <button class="back-link" type="button" id="chap-back">← ${s.name} : tous les chapitres</button>
         <div class="subj-title"><span class="chap-num sm">${esc(ch.num)}</span><h2>${esc(ch.title)}</h2></div>
         <div class="chap-prog"><span class="bar-track"><span class="bar-fill" style="width:${pct}%;background:var(--s-${s.color})"></span></span><span class="chap-pct">${pct} % des onglets terminés</span></div>
@@ -1419,10 +1476,11 @@ details.demo summary{cursor:pointer;font-weight:700}
     book: `<rect x="116" y="116" width="38" height="30" rx="3" fill="var(--item-cap)" ${ST}/><path d="M135 116 V146" stroke="var(--av-line)" stroke-width="3"/><path d="M120 124 H131 M120 131 H131" stroke="var(--av-shine)" stroke-width="2"/>`,
     trophy: `<path d="M122 108 H154 V118 Q154 136 138 136 Q122 136 122 118 Z" fill="var(--item-gold)" ${ST}/><path d="M122 114 Q112 114 114 124 Q116 130 124 128" fill="none" stroke="var(--av-line)" stroke-width="3"/><path d="M154 114 Q164 114 162 124 Q160 130 152 128" fill="none" stroke="var(--av-line)" stroke-width="3"/><rect x="134" y="136" width="8" height="8" fill="var(--item-gold)" ${ST}/><rect x="127" y="144" width="22" height="7" rx="2" fill="var(--item-gold)" ${ST}/>`
   };
-  function avatarSVG(eq, color, cls){
+  function avatarSVG(eq, color, cls, label){
     eq = eq || state.equipped; color = color || state.color;
-    const part = k => eq[k] ? PARTS[eq[k]] : '';
-    return `<svg class="${cls || 'avatar'}" viewBox="0 0 160 180" role="img" aria-label="Personnage">
+    const part = k => (eq[k] && PARTS[eq[k]]) || '';
+    if (!COLORS.some(c => c.id === color)) color = 'av1';
+    return `<svg class="${cls || 'avatar'}" viewBox="0 0 160 180" role="img" aria-label="${esc(label || 'Personnage')}">
       ${part('fond')}
       <ellipse cx="80" cy="172" rx="48" ry="6" fill="var(--line)"/>
       <path d="M80 30 C122 30 142 62 142 102 C142 146 116 166 80 166 C44 166 18 146 18 102 C18 62 38 30 80 30 Z" fill="var(--${color})" stroke="var(--av-line)" stroke-width="3"/>
@@ -1432,6 +1490,25 @@ details.demo summary{cursor:pointer;font-weight:700}
       <path d="M66 114 Q80 127 94 114" fill="none" stroke="var(--av-line)" stroke-width="3" stroke-linecap="round"/>
       ${part('cou')}${part('yeux')}${part('tete')}${part('main')}
     </svg>`;
+  }
+  /* personnage d'un membre du groupe (les potes de la maquette reçoivent un look au hasard mais stable) */
+  function lookOf(p){
+    if (p.me) return { eq:state.equipped, color:state.color };
+    if (p.equipped) return { eq:p.equipped, color:p.color };
+    const i = p.demo || 0, pick = slot => { const L = ITEMS.filter(it => it.slot === slot && it.unlock <= p.points); return L.length ? L[(i * 7 + slot.length) % L.length].id : null; };
+    return { eq:{ tete:pick('tete'), yeux:i % 3 ? pick('yeux') : null, cou:i % 2 ? pick('cou') : null, main:pick('main'), fond:i % 4 === 1 ? pick('fond') : null }, color:COLORS[i % COLORS.length].id };
+  }
+  function avatarOf(p, cls){ const L = lookOf(p); return avatarSVG(L.eq, L.color, cls, 'Personnage de ' + p.name); }
+  function groupHTML(all){
+    return `<section class="box group-box">
+      <div class="badges-head"><h3>Les persos du groupe</h3><span class="badges-count">${all.length}</span></div>
+      <p class="muted" style="margin:0 0 14px">Chacun habille son perso avec les cadeaux débloqués par ses points. Le tien se met à jour pour tout le monde dès que tu changes un cadeau.</p>
+      <div class="crew">${all.map((p, i) => `<figure class="crew-card${p.me ? ' me' : ''}">
+        <span class="crew-rank">${i + 1}</span>
+        ${avatarOf(p, 'crew-av')}
+        <figcaption><b>${esc(p.name)}${p.me ? ' (toi)' : ''}</b><small>${titleFor(p.points)}</small><span class="crew-pts">${p.points} pts${p.badges ? ' · ' + p.badges + ' badge' + (p.badges > 1 ? 's' : '') : ''}</span></figcaption>
+      </figure>`).join('')}</div>
+    </section>`;
   }
   function renderMotivation(pop){
     const root = $('#tab-motivation');
@@ -1488,10 +1565,11 @@ details.demo summary{cursor:pointer;font-weight:700}
         </section>
         <section class="box">
           <h3>Classement du groupe</h3>
-          <ol class="rank">${all.map((p,i) => `<li class="${p.me ? 'me' : ''}"><span class="rank-pos">${i+1}</span><span class="rank-name">${esc(p.name)}${p.me ? ' (toi)' : ''}<small>${titleFor(p.points)}${p.badges ? ' · ' + p.badges + ' badge' + (p.badges > 1 ? 's' : '') : ''}</small></span><span class="rank-pts">${p.points} pts</span></li>`).join('')}</ol>
+          <ol class="rank">${all.map((p,i) => `<li class="${p.me ? 'me' : ''}"><span class="rank-pos">${i+1}</span>${avatarOf(p, 'rank-av')}<span class="rank-name">${esc(p.name)}${p.me ? ' (toi)' : ''}<small>${titleFor(p.points)}${p.badges ? ' · ' + p.badges + ' badge' + (p.badges > 1 ? 's' : '') : ''}</small></span><span class="rank-pts">${p.points} pts</span></li>`).join('')}</ol>
           <p class="note">Les paliers de titres : Bosseur à 150 pts, Machine à réviser à 300, Cerveau en feu à 500, Légende du QG à 800.</p>
         </section>
       </div>
+      ${groupHTML(all)}
       ${badgesHTML()}`;
     $$('.shop-cats .pill', root).forEach(b => b.addEventListener('click', () => { state.shopCat = b.dataset.cat; renderMotivation(); }));
     $$('.gift', root).forEach(b => b.addEventListener('click', () => {
@@ -1544,6 +1622,10 @@ details.demo summary{cursor:pointer;font-weight:700}
   ];
   const unreadCount = () => state.messages.filter(m => m.unread).length;
   function updateBadge(){ const n = unreadCount(); const b = $('#msg-badge'); b.textContent = n; b.hidden = !n; }
+  function msgAvatar(m){
+    const p = m.me ? { me:true, name:state.name } : (state.players || []).find(x => x.uid && x.uid === m.uid) || (fb.on ? null : FRIENDS.find(f => f.name === m.from));
+    return p ? avatarOf(p, 'msg-av') : '';
+  }
   function renderMessages(){
     const root = $('#tab-messages');
     const draft = $('#chat-input') ? $('#chat-input').value : '';
@@ -1554,7 +1636,7 @@ details.demo summary{cursor:pointer;font-weight:700}
       <div class="sec-head"><h2>Messages</h2><p class="muted">Une question ? Écris-la ici. Tout le groupe la verra en arrivant sur le site.</p></div>
       <div class="chat">
         <div class="chat-head"><h3>Tout le groupe</h3><span class="muted" style="font-size:.85rem">${members} membres</span></div>
-        <div class="chat-list" id="chat-list">${state.messages.length ? '' : '<p class="muted">Aucun message pour l\'instant. Lance la discussion !</p>'}${state.messages.map(m => `<div class="msg${m.me ? ' me' : ''}${m.unread ? ' new' : ''}"><span class="msg-meta">${m.me ? 'Toi' : esc(m.from)}<span class="msg-tag">${esc(m.tag)}</span>${esc(m.time)}</span><div class="msg-body">${esc(m.text)}</div></div>`).join('')}</div>
+        <div class="chat-list" id="chat-list">${state.messages.length ? '' : '<p class="muted">Aucun message pour l\'instant. Lance la discussion !</p>'}${state.messages.map(m => `<div class="msg${m.me ? ' me' : ''}${m.unread ? ' new' : ''}"><span class="msg-meta">${msgAvatar(m)}${m.me ? 'Toi' : esc(m.from)}<span class="msg-tag">${esc(m.tag)}</span>${esc(m.time)}</span><div class="msg-body">${esc(m.text)}</div></div>`).join('')}</div>
         <form class="chat-form" id="chat-form">
           <select id="chat-tag" aria-label="Sujet du message">${['Général', ...SUBJECTS.map(s => s.name)].map(t => `<option>${t}</option>`).join('')}</select>
           <input id="chat-input" type="text" placeholder="Écris ta question…" autocomplete="off" aria-label="Message">
