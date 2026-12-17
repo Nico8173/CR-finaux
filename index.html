@@ -693,6 +693,15 @@ html.pv-open, html.pv-open body{overflow:hidden}
 .sh1,.sh3{animation:sh-float 3.2s ease-in-out infinite alternate}
 .sh2,.sh4{animation:sh-float 2.6s ease-in-out infinite alternate-reverse}
 .bye-card{width:min(520px,100%)}
+.hello{overflow-y:auto;place-items:safe center}
+.hello-rules{list-style:none;margin:0;padding:0;display:grid;gap:10px;width:100%}
+.hello-rules li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;padding:10px 12px;border:2px solid var(--line);border-radius:14px;background:var(--surface);font-size:.95rem;line-height:1.4}
+.hello-rules li:first-child{border-color:color-mix(in srgb,var(--c-cal) 55%,var(--line))}
+.hello-rules li:last-child{border-color:color-mix(in srgb,var(--c-msg) 60%,var(--line))}
+.hr-ic{font-size:1.15rem;line-height:1.2}
+.hello-rules b{font-family:var(--font-display);font-weight:600}
+.hello-link{font:inherit;font-weight:700;color:inherit;background:color-mix(in srgb,var(--c-msg) 30%,transparent);border:0;border-radius:6px;padding:0 5px;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.hello-link:focus-visible{outline:2px solid var(--edge);outline-offset:2px}
 #screen-bye{background:radial-gradient(circle at 12% 18%,color-mix(in srgb,var(--c-moti) 40%,transparent),transparent 42%),radial-gradient(circle at 88% 22%,color-mix(in srgb,var(--c-cal) 40%,transparent),transparent 42%),radial-gradient(circle at 50% 95%,color-mix(in srgb,var(--c-travail) 35%,transparent),transparent 50%),var(--paper)}
 .credit{margin:0;padding:12px 14px;border:2px dashed var(--line);border-radius:14px;background:var(--surface);font-size:.95rem}
 .credit b{font-family:var(--font-display);font-weight:600}
@@ -907,6 +916,10 @@ html.pv-open, html.pv-open body{overflow:hidden}
     </div>
     <div class="fiesta-body">
       <p id="hello-sub">Cours, exercices, quiz, examens blancs et tout le groupe pour s’entraider. On s’y met ?</p>
+      <ul class="hello-rules">
+        <li><span class="hr-ic" aria-hidden="true">🔒</span><span><b>Déconnecte-toi après chaque utilisation</b> avec le bouton « Déconnexion » en haut. La prochaine fois, reconnecte-toi avec ton prénom et ton code.</span></li>
+        <li><span class="hr-ic" aria-hidden="true">🛠️</span><span><b>Tu vois une erreur dans un cours ?</b> Dis-le dans l’onglet <button type="button" class="hello-link" id="hello-msg">Messages</button> en précisant la matière et le chapitre, on la corrigera.</span></li>
+      </ul>
       <button class="btn fiesta-btn" type="button" id="hello-go">C’est parti</button>
     </div>
   </div>
@@ -1179,6 +1192,7 @@ html.pv-open, html.pv-open body{overflow:hidden}
   }
   function hideHello(){ const was = !$('#hello').hidden; $('#hello').hidden = true; if (was) maybeAskIf(); }
   $('#hello-go').addEventListener('click', hideHello);
+  $('#hello-msg').addEventListener('click', () => { selectTab('messages'); hideHello(); });
   $('#hello').addEventListener('click', e => { if (e.target.id === 'hello') hideHello(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#hello').hidden) hideHello(); });
   $('#bye-again').addEventListener('click', () => { show('login'); setTimeout(() => $($('#login-name').value ? '#login-code' : '#login-name').focus(), 50); });
