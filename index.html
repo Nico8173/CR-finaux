@@ -1101,10 +1101,13 @@ html.pv-open, html.pv-open body{overflow:hidden}
     const hm = d.toLocaleTimeString('fr-FR', { hour:'2-digit', minute:'2-digit' });
     return d.toDateString() === n.toDateString() ? hm : d.toLocaleDateString('fr-FR', { day:'numeric', month:'short' }) + ' ' + hm;
   };
+  /* joueurs masqués sur le site (le compte Firebase reste intact) */
+  const HIDDEN_PLAYERS = ['matthias'];
   function startLive(){
     stopLive();
     liveStops.push(fb.F.onSnapshot(fb.F.collection(fb.db, 'users'), snap => {
-      state.players = snap.docs.map(x => { const d = x.data(); return { uid:x.id, name:d.name || '?', points:d.points || 0, badges:d.badges || 0, equipped:d.equipped || { tete:'cap' }, color:d.color || 'av1' }; });
+      state.players = snap.docs.map(x => { const d = x.data(); return { uid:x.id, name:d.name || '?', points:d.points || 0, badges:d.badges || 0, equipped:d.equipped || { tete:'cap' }, color:d.color || 'av1' }; })
+        .filter(p => p.uid === state.uid || !HIDDEN_PLAYERS.includes(slugName(p.name)));
       if (state.tab === 'motivation' && !$('#screen-app').hidden) renderMotivation();
     }, e => console.error(e)));
     const q = fb.F.query(fb.F.collection(fb.db, 'messages'), fb.F.orderBy('createdAt', 'desc'), fb.F.limit(150));
